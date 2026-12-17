@@ -1,0 +1,90 @@
+import { lazy, Suspense, useEffect } from 'react';
+import { ErrorBoundary } from './ErrorBoundary';
+import { hideSplash } from './splash';
+import { HashRouter, Route, Routes } from 'react-router';
+import { useProfile, useSettings } from '@/db/hooks';
+import { ToastProvider } from '@/ui/Toast';
+import { AppShell } from './AppShell';
+import { UpdatePrompt } from './UpdatePrompt';
+import { useApplyAppearance } from './useApplyAppearance';
+import { Dashboard } from '@/modules/dashboard/Dashboard';
+import { PlannedPage } from '@/modules/planned/PlannedPage';
+import { ButtonLink } from '@/ui/Button';
+import { PageHeader } from '@/ui/PageHeader';
+
+// Secondary pages are code-split; the dashboard stays in the main bundle for a fast start.
+const Onboarding = lazy(() => import('@/modules/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })));
+const ProfilePage = lazy(() => import('@/modules/profile/ProfilePage').then((m) => ({ default: m.ProfilePage })));
+const SettingsPage = lazy(() => import('@/modules/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+const DataPage = lazy(() => import('@/modules/settings/DataPage').then((m) => ({ default: m.DataPage })));
+const InfoPage = lazy(() => import('@/modules/settings/InfoPage').then((m) => ({ default: m.InfoPage })));
+const AreasPage = lazy(() => import('@/modules/menu/AreasPage').then((m) => ({ default: m.AreasPage })));
+
+function NotFound() {
+  return (
+    <div>
+      <PageHeader eyebrow="404" title="Seite nicht gefunden">
+        Diese Adresse gibt es in PERFORMANCE X nicht.
+      </PageHeader>
+      <ButtonLink to="/" icon="home">
+        Zum Dashboard
+      </ButtonLink>
+    </div>
+  );
+}
+
+function PageFallback() {
+  return <div className="h-40 animate-pulse rounded-3xl bg-surface/60" aria-busy="true" aria-label="Lädt" />;
+}
+
+function AppRoutes() {
+  return (
+    <AppShell>
+      <Suspense fallback={<PageFallback />}>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/training" element={<PlannedPage moduleId="training" related={['calendar', 'exercises', 'programs']} />} />
+          <Route path="/coach" element={<PlannedPage moduleId="coach" />} />
+          <Route path="/analyse" element={<PlannedPage moduleId="performance" related={['health', 'rpg']} />} />
+          <Route path="/profil" element={<ProfilePage />} />
+          <Route path="/einstellungen" element={<SettingsPage />} />
+          <Route path="/einstellungen/daten" element={<DataPage />} />
+          <Route path="/info" element={<InfoPage />} />
+          <Route path="/bereiche" element={<AreasPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </AppShell>
+  );
+}
+
+/** Decides between onboarding and the app once the local profile has loaded. */
+function Gate() {
+  const profile = useProfile();
+  const settings = useSettings();
+  useApplyAppearance(settings);
+
+  useEffect(() => {
+    if (profile !== undefined) hideSplash();
+  }, [profile]);
+
+  if (profile === undefined) return null; // splash screen (index.html) stays visible
+  return (
+    <Suspense fallback={null}>
+      {profile === null ? <Onboarding /> : <AppRoutes />}
+      <UpdatePrompt />
+    </Suspense>
+  );
+}
+
+export function App() {
+  return (
+    <ErrorBoundary>
+      <ToastProvider>
+        <HashRouter>
+          <Gate />
+        </HashRouter>
+      </ToastProvider>
+    </ErrorBoundary>
+  );
+}

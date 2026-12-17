@@ -1,0 +1,37 @@
+# Sicherheit & Datenschutz – PERFORMANCE X
+
+## Grundsätze
+- **Lokal zuerst:** Alle persönlichen Daten liegen in IndexedDB auf dem jeweiligen Gerät. Kein Konto, keine Cloud, keine automatische Synchronisierung.
+- **Keine Tracker, keine Analytics, keine Werbung, keine Drittanbieter-CDNs.** Schriften und Icons sind lokal gebündelt.
+- **Nichts Persönliches im Repository:** Profil, Gesundheits-/Trainings-/Schlafdaten, Fotos, Videos, KI-Gespräche, GPS-Strecken, Zugangsdaten, API-Schlüssel, private Dokumente. `private/`, `.env.local`, `*.private.json` sind in `.gitignore`.
+- **Keine personenbezogenen Daten in URLs** (Hash, Query) oder Logs.
+
+## Externe Netzwerkverbindungen
+
+| Version | Ziel | Zweck | Daten | Status |
+|---|---|---|---|---|
+| V1 | eigene Origin (GitHub Pages / localhost) | App-Dateien, Service-Worker-Updates | keine Nutzerdaten | aktiv |
+| V4 | Kartenkachel-Anbieter (tbd, lizenzkonform) | Kartendarstellung | Kartenausschnitt (impliziert Standort) | geplant, abschaltbar |
+| V7 | Open Food Facts API | Produktdaten per Barcode | nur der Barcode | geplant, nur auf Aktion |
+| V8 | eigener KI-Gateway im privaten Netz | lokale KI | nur ausdrücklich freigegebene Kategorien | geplant, opt-in |
+
+Jede neue Verbindung: Eintrag hier, gezielte CSP-Erweiterung in `vite.config.ts`, Kennzeichnung in der App (App-Info).
+
+## Umgesetzte Maßnahmen (V1)
+- **Content Security Policy** (Produktions-Build, Meta-Tag): `default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'` u. a. Inline-Skripte sind nicht erlaubt. `style-src` erlaubt `'unsafe-inline'` für React-Style-Attribute und das Splash-CSS. (GitHub Pages erlaubt keine eigenen HTTP-Header; `frame-ancestors` ist per Meta-Tag nicht wirksam.)
+- `referrer: no-referrer`.
+- **Eingabevalidierung:** Alle gespeicherten Strukturen über Zod; unbekannte Felder werden verworfen; Größenlimit für Profil-Importdateien (64 KB); JSON-Parsing-Fehler werden abgefangen.
+- **Kein HTML aus Daten:** React escaped alle Texte; `dangerouslySetInnerHTML` wird nicht verwendet (Lint-Regel ab V3 geplant).
+- **Fehlergrenze** zeigt nur die Fehlermeldung, loggt keine Nutzerdaten.
+- **Löschen:** Vollständiges Löschen aller Daten eines Kanals nur nach Eingabe von „LÖSCHEN“.
+- **Updates** werden nur nach Bestätigung aktiviert.
+- **CI:** `npm audit --omit=dev --audit-level=high`, Lizenzprüfung der Produktionsabhängigkeiten.
+
+## Geplante Maßnahmen
+- V2+: Integritätsprüfungen für Trainingsdaten, Idempotenz-Schlüssel gegen Doppelbuchungen.
+- V6: Health-Import im Worker mit Größen-/Zeitlimits, Transaktionen in Batches, Abbruch ohne Teildaten.
+- V8: KI-Gateway mit Token-Auth (konstantzeitiger Vergleich), CORS-Allowlist, HTTPS im privaten Netz, Rate-Limit, nur freigegebene Ollama-Endpunkte; Ollama nur auf `127.0.0.1`; KI-Ausgaben gelten als nicht vertrauenswürdig – Aktionen nur als validiertes JSON nach Nutzerbestätigung, keine Code-/Shell-/SQL-Ausführung; Prompt-Injection aus Dokumenten wird als Daten behandelt.
+- V9: Kameraaufnahmen standardmäßig weder gespeichert noch übertragen.
+
+## Schwachstellen melden
+Privates Projekt. Sicherheitsprobleme bitte nicht als öffentliches Issue posten, sondern direkt an den Repository-Inhaber.

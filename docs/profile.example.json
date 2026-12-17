@@ -1,0 +1,19 @@
+{
+  "format": "performance-x-profile",
+  "version": 1,
+  "profile": {
+    "name": "Beispiel",
+    "age": null,
+    "occupation": "",
+    "workload": "medium",
+    "sessionMinutes": 30,
+    "sessionsPerWeek": 3,
+    "equipment": ["pullup-bar"],
+    "activities": ["jogging"],
+    "baseline": { "pushUps": null, "pullUps": null, "plankSeconds": null },
+    "goals": [
+      { "id": "strength", "priority": "high" },
+      { "id": "mobility", "priority": "low" }
+    ]
+  }
+}

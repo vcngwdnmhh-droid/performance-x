@@ -7,6 +7,7 @@ import { Badge } from '@/ui/Card';
 import { Icon } from '@/ui/Icon';
 import { useToast } from '@/ui/Toast';
 import { levelForXp, rankForLevel } from '@/modules/rpg/progression';
+import { useTotalXp } from '@/db/rpgHooks';
 import { moveItem, normalizeLayout, setVisibility } from './layout';
 import { WIDGET_IDS, widgetById, type WidgetContext } from './widgets';
 import type { DashboardItem } from '@/validation/settings';
@@ -46,10 +47,12 @@ export function Dashboard() {
   const [editing, setEditing] = useState(false);
   const now = useMemo(() => new Date(), []);
   const layout = useMemo(() => normalizeLayout(settings.dashboard, WIDGET_IDS), [settings.dashboard]);
+  const xp = useTotalXp();
 
   if (!profile) return null;
 
-  const totalXp = 0; // XP ledger starts with V5 – no invented progress.
+  // Sum of the XP ledger (V5); 0 while loading or before the first training – never invented.
+  const totalXp = xp ?? 0;
   const level = levelForXp(totalXp);
   const ctx: WidgetContext = { profile, settings, now, totalXp };
   const age = estimateCurrentAge(profile.age, profile.ageRecordedAt, now);

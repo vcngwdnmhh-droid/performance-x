@@ -17,7 +17,7 @@ export interface WidgetContext {
   profile: Profile;
   settings: Settings;
   now: Date;
-  /** Sum of booked XP. No XP transactions exist before V5, so this is 0. */
+  /** Sum of the XP ledger (V5) – derived from documented training only. */
   totalXp: number;
 }
 
@@ -136,7 +136,12 @@ function RankWidget({ totalXp }: WidgetContext) {
           {upcoming && <p className="mt-1 text-xs text-faint">Nächster Rang: {upcoming.name} ab Level {upcoming.minLevel}</p>}
         </div>
       </div>
-      <p className="mt-4 text-xs text-faint">XP gibt es ab V5 ausschließlich für dokumentierte Trainings, Rekorde und geplante Regeneration.</p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-faint">XP nur für dokumentiertes Training, Rekorde, Missionen und Skills – Pausen kosten nichts.</p>
+        <ButtonLink to="/rpg" variant="ghost" className="!min-h-10 !px-3 text-xs">
+          Zum Charakter
+        </ButtonLink>
+      </div>
     </Card>
   );
 }

@@ -41,6 +41,12 @@ const TracksPage = lazy(() => import('@/modules/performance/ui/TracksPages').the
 const TrackDetailPage = lazy(() => import('@/modules/performance/ui/TracksPages').then((m) => ({ default: m.TrackDetailPage })));
 const ExportPage = lazy(() => import('@/modules/performance/ui/ExportPages').then((m) => ({ default: m.ExportPage })));
 const ReportPage = lazy(() => import('@/modules/performance/ui/ExportPages').then((m) => ({ default: m.ReportPage })));
+const RpgHome = lazy(() => import('@/modules/rpg/ui/RpgHome').then((m) => ({ default: m.RpgHome })));
+const MissionsPage = lazy(() => import('@/modules/rpg/ui/MissionsAchievements').then((m) => ({ default: m.MissionsPage })));
+const AchievementsPage = lazy(() => import('@/modules/rpg/ui/MissionsAchievements').then((m) => ({ default: m.AchievementsPage })));
+const SkillTreePage = lazy(() => import('@/modules/rpg/ui/SkillTreePage').then((m) => ({ default: m.SkillTreePage })));
+const CharacterEditor = lazy(() => import('@/modules/rpg/ui/CharacterEditor').then((m) => ({ default: m.CharacterEditor })));
+const XpSync = lazy(() => import('@/modules/rpg/ui/XpSync'));
 const AreasPage = lazy(() => import('@/modules/menu/AreasPage').then((m) => ({ default: m.AreasPage })));
 
 function NotFound() {
@@ -90,6 +96,11 @@ function AppRoutes() {
           <Route path="/analyse/strecken/:id" element={<TrackDetailPage />} />
           <Route path="/analyse/export" element={<ExportPage />} />
           <Route path="/analyse/bericht" element={<ReportPage />} />
+          <Route path="/rpg" element={<RpgHome />} />
+          <Route path="/rpg/missionen" element={<MissionsPage />} />
+          <Route path="/rpg/erfolge" element={<AchievementsPage />} />
+          <Route path="/rpg/skills" element={<SkillTreePage />} />
+          <Route path="/rpg/charakter" element={<CharacterEditor />} />
           <Route path="/profil" element={<ProfilePage />} />
           <Route path="/einstellungen" element={<SettingsPage />} />
           <Route path="/einstellungen/daten" element={<DataPage />} />
@@ -118,6 +129,7 @@ function Gate() {
       {profile === null ? <Onboarding /> : <AppRoutes />}
       <UpdatePrompt />
       {profile !== null && <GpsIndicator />}
+      {profile !== null && <XpSync />}
     </Suspense>
   );
 }

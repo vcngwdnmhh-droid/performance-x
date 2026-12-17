@@ -40,6 +40,7 @@ export function ButtonLink({
   iconRight,
   className = '',
   children,
+  onClick,
 }: {
   to: string;
   variant?: Variant;
@@ -47,9 +48,10 @@ export function ButtonLink({
   iconRight?: IconName;
   className?: string;
   children: ReactNode;
+  onClick?: () => void;
 }) {
   return (
-    <Link to={to} className={`${base} ${variants[variant]} ${className}`}>
+    <Link to={to} onClick={onClick} className={`${base} ${variants[variant]} ${className}`}>
       {icon && <Icon name={icon} size={20} />}
       {children}
       {iconRight && <Icon name={iconRight} size={20} />}

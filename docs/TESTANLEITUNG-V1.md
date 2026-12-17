@@ -28,12 +28,8 @@ Ziel: Prüfen, ob V1 die Abnahmekriterien auf deinem **PC** und deinem **iPhone*
 
 Eine PWA lässt sich auf dem iPhone nur über **HTTPS** installieren; `localhost` vom PC funktioniert dort nicht. Zwei kostenlose Wege:
 
-**Weg 1 (empfohlen): GitHub Pages** – braucht deine Zustimmung, weil damit etwas veröffentlicht wird:
-1. Auf GitHub ein Repository `performance-x` anlegen (öffentlich oder privat; GitHub Pages für private Repos erfordert einen bezahlten Plan → **öffentlich**, persönliche Daten sind ohnehin nicht im Repository).
-2. Code pushen, unter *Settings → Pages → Source* „GitHub Actions“ wählen.
-3. *Actions → Deploy GitHub Pages → Run workflow*. Danach ist Development unter `https://<dein-name>.github.io/performance-x/dev/` erreichbar.
-
-**Weg 2: nur im Heimnetz** über einen HTTPS-Tunnel/Reverse-Proxy – aufwendiger, nicht nötig für V1.
+Die Development-Version ist veröffentlicht: **https://vcngwdnmhh-droid.github.io/performance-x/dev/**
+Neue Versionen werden über *Actions → Deploy GitHub Pages → Run workflow* veröffentlicht (nur manuell).
 
 Dann auf dem iPhone:
 1. Adresse in **Safari** öffnen.

@@ -4,7 +4,7 @@
 |---|---|
 | Version | 0.1.0 (V1 – Foundation) |
 | Datum | 17.12.2026 |
-| Kanal | Development (lokal) – noch nicht veröffentlicht |
+| Kanal | Development – veröffentlicht unter https://vcngwdnmhh-droid.github.io/performance-x/dev/ |
 | Status | **Automatisierte Tests bestanden. iPhone-Praxistests ausstehend. Wartet auf Abnahme.** |
 
 ## Implementierte Funktionen
@@ -34,6 +34,9 @@ Ein Paket statt Monorepo (ADR-001), HashRouter für GitHub Pages (ADR-002), gro�
 | Lizenzprüfung | ✅ 12 Produktionsabhängigkeiten, alle MIT/Apache-2.0/OFL-1.1 |
 | npm audit (Produktion) | ✅ 0 Schwachstellen |
 | Konsolenfehler im Produktions-Build (inkl. CSP) | ✅ keine |
+| CI-Workflow auf GitHub (inkl. E2E) | ✅ grün |
+| Pages-Deployment-Workflow | ✅ erfolgreich |
+| Live-Seite (Chromium/Playwright): Service Worker, Offline-Start, Konsole | ✅ registriert, startet offline, keine Fehler |
 
 Fehlgeschlagene Tests: keine im finalen Lauf.
 
@@ -43,6 +46,9 @@ Fehlgeschlagene Tests: keine im finalen Lauf.
 3. **E2E-Test-Race:** Test lud die Seite neu, bevor die letzte Einstellung geschrieben war. App-Logik geprüft (neuer Test für gleichzeitige Änderungen besteht), Test wartet jetzt auf den angewendeten Zustand.
 4. Splash wurde im Render statt im Effect ausgeblendet → in Effect verschoben, Fehlergrenze ergänzt (kein hängender Splash bei DB-Fehlern).
 5. Typ-Konfiguration für Tests mit Node-APIs getrennt (`tsconfig.test.json`).
+6. GitHub Actions liefen mit veralteter Node-20-Laufzeit → auf aktuelle Hauptversionen aktualisiert.
+
+Hinweis: Im in Claude eingebauten Browser schlägt die Service-Worker-Registrierung für die Live-Seite fehl („unknown error fetching the script“), obwohl die Datei korrekt ausgeliefert wird. In normalem Chromium funktioniert sie – Einschränkung dieses Vorschau-Browsers, kein App-Fehler.
 
 ## Performance (lokal, PC, Produktions-Build)
 - Haupt-JS 492 KB (153 KB gzip), CSS 45 KB (8 KB gzip); Unterseiten per Code-Splitting je 2–6 KB.
@@ -65,12 +71,9 @@ Fehlgeschlagene Tests: keine im finalen Lauf.
 
 ## Nicht praktisch getestete Funktionen
 - **Alle iPhone-Tests P1–P8** (Installation, Standalone, Safe Areas, Tastatur, Persistenz, Flugmodus, Update, Backup in „Dateien“).
-- GitHub-Pages-Deployment-Workflow (läuft erst nach Anlegen des Repositories; lokal nur der Pages-Build mit korrektem Pfad und Manifest geprüft).
-- CI-Workflow auf GitHub (lokal sind dieselben Schritte grün).
 - Installation als App in Chrome/Edge am PC.
 
 ## Offene Aufgaben
-- GitHub-Repository anlegen, pushen, Pages aktivieren, Deployment auslösen (deine Zustimmung erforderlich).
 - iPhone-Praxistests P1–P8 durchführen.
 
 ## Starten

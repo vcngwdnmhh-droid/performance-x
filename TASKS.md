@@ -10,7 +10,10 @@ Legende: [x] erledigt & getestet · [~] erledigt, Praxistest ausstehend · [ ] o
 - [x] ESLint, Vitest, Playwright, Lizenzprüfung, Icon-Generator
 - [x] GitHub Actions: CI (Typen, Lint, Tests, Lizenzen, Audit, Build, E2E)
 - [x] GitHub Actions: manuelles Pages-Deployment für 3 Kanäle
-- [ ] Repository auf GitHub anlegen und erstes Deployment (wartet auf Zustimmung)
+- [x] Repository https://github.com/vcngwdnmhh-droid/performance-x (öffentlich, Commits mit GitHub-noreply-Adresse)
+- [x] GitHub Pages (Quelle: GitHub Actions), Development live unter https://vcngwdnmhh-droid.github.io/performance-x/dev/
+- [x] CI auf GitHub grün; Live-Seite: Service Worker + Offline-Start mit Chromium geprüft
+- [x] GitHub Actions auf aktuelle Hauptversionen (Node-24-Laufzeit)
 
 ### Design & Identität
 - [x] Design-Tokens, 3 Themes, 5 Akzentfarben, 2 Kartenstile, Motion-Modi

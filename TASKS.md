@@ -47,5 +47,42 @@ Legende: [x] erledigt & getestet · [~] erledigt, Praxistest ausstehend · [ ] o
 - [ ] TypeScript 7 sobald typescript-eslint es unterstützt (ADR-004)
 - [ ] Bundle: Zod-Import prüfen (`zod/mini`) falls Hauptbundle > 200 KB gzip
 
-## V2 – Training Engine — Status: nicht begonnen (wartet auf Freigabe von V1)
-Aufgaben siehe ROADMAP.md → V2.
+## V2 + V3 – Training Engine & Übungsbibliothek (Version 0.3.0) — Status: umgesetzt, wartet auf Abnahme
+
+### Daten
+- [x] Schema v2 (8 Tabellen), Migration v1→v2 getestet, Zod-Schemas mit `schemaVersion`
+- [x] Repository mit Validierung, Hooks; Backup enthält Trainingsdaten, Medien nur als Metadaten (ADR-016)
+
+### Training (V2)
+- [x] Startplan aus Profil (Vorschau, neu erstellen, übernehmen, Begründungen)
+- [x] Trainingsmodi: Standard, Zirkel, Supersatz, Isometrisch, HIIT, Skill, Frei, Quick, Mobility, Outdoor
+- [x] Live-Training: Sätze (Wdh./Zeit/kg/RPE/RIR/Tempo/Strecke), Satzpausen-, Halte- und Intervall-Timer auf Zeitstempelbasis, Pause/Fortsetzen, Ersetzen/Überspringen/Hinzufügen/Verschieben/Entfernen, Notizen, Schmerz melden, Signalton, Wake Lock, Autosave, Wiederherstellung, Zusammenfassung
+- [x] Check-in mit begründeten Anpassungen (nur diese Einheit), Mobility-Empfehlung bei Schmerzen
+- [x] Fortschrittsvorschläge mit Bestätigung, Änderungsprotokoll, Undo
+- [x] Kalender: Monat, Pausen, Verschieben, Auslassen, Zusatztraining; Plan nicht rückwirkend
+- [x] Verlauf, Details, Löschen, Nachtragen; Korrektur erledigter Sätze im Live-Modus
+- [x] Vorlagen-Editor, Wochenplan-Editor (mind. 1 Ruhetag)
+- [x] Dashboard-Karten mit echten Daten, Wochenserie ohne Strafe für Pausen
+- [~] Timer bei gesperrtem iPhone, Signalton im Hintergrund, Wake Lock – Praxistest P9 ausstehend
+- [ ] Vibration (iOS Safari unterstützt die Vibration API nicht – erneut prüfen)
+- [ ] Korrektur von Sätzen **nach** Abschluss einer Einheit (derzeit nur während des Trainings bzw. löschen + nachtragen)
+- [ ] Rekorde aus echten Sätzen → mit V4 (Performance Center)
+
+### Bibliothek & Programme (V3)
+- [x] 312 Übungen mit allen Pflichtfeldern, Progressionsketten, Schema-Test
+- [x] Suche (DE/EN, Umlaute), Filter (Kategorie, Muskel, Schwierigkeit, Messung, Ausrüstung, eigene)
+- [x] Persönlicher Verlauf je Übung, Hinweis auf fehlende Medien
+- [x] Eigene Übungen mit Fotos/Videos (lokal, 50 MB), Löschen mit Referenzschutz (Archiv)
+- [x] 8 Programme (nur passend zur Ausrüstung), Generator, Travel Mode, Quick Training (5/10/15/20/30 min + Generator für jede Dauer), Leistungstests ohne Maximalzwang
+- [ ] Favoriten
+- [ ] Eigene Übung duplizieren / einzeln exportieren
+- [ ] Weitere Programme: Handstand-, L-Sit-, Muscle-up-, Front-Lever-Vorbereitung, Jogging, MTB-Ergänzung (Übungen sind vorhanden, Programme noch nicht)
+- [ ] Rekorde je Übung → V4
+
+### Tests
+- [x] 101 Unit-/Integrationstests
+- [x] 30 E2E-Tests (15 Szenarien × Desktop/Mobil)
+- [ ] iPhone-Praxistests (durch Nutzer, siehe docs/TESTANLEITUNG-V2-V3.md)
+
+## V4 – Performance Center — Status: nicht begonnen (wartet auf Freigabe von V2/V3)
+Aufgaben siehe ROADMAP.md → V4.

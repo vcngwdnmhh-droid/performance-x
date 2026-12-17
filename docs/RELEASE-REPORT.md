@@ -1,3 +1,68 @@
+# Release Report – V2 Training Engine + V3 Übungsbibliothek
+
+| | |
+|---|---|
+| Version | 0.3.0 (V2 + V3, gemeinsam freigegeben – ADR-011) |
+| Datum | 17.12.2026 |
+| Kanal | Development – https://vcngwdnmhh-droid.github.io/performance-x/dev/ |
+| Status | **Automatisierte Tests bestanden. iPhone-Praxistests nicht durchgeführt. Wartet auf Abnahme.** |
+
+## Implementierte Funktionen
+- **Startplan** aus Profil (Häufigkeit, Dauer, Ausrüstung, Ausgangswerte, Belastung im Beruf) mit Vorschau, Begründungen, „Neu erstellen“ und Übernehmen; Wochenplan- und Vorlagen-Editor (Blöcke, Sätze, Wdh.-Bereiche, Sekunden, Pausen, Gruppen, Reihenfolge, Duplizieren).
+- **Live-Training** für 10 Trainingsmodi: Sätze mit Wdh./Zeit/Zusatzgewicht/RPE/RIR/Tempo/Strecke, Satzpausen-, Halte- und HIIT-Intervall-Timer auf Zeitstempelbasis, Pause/Fortsetzen, Übung ersetzen (mit passenden Alternativen), überspringen, hinzufügen, verschieben, entfernen, erledigte Sätze korrigieren, Notizen, Schmerz melden, Signalton, Bildschirm anlassen, Speicherung nach jeder Eingabe, Wiederherstellung nach Neustart, Zusammenfassung (fehlende Werte „–“, nie 0).
+- **Check-in** (freiwillig): Energie, Muskelkater, harter Arbeitstag, Schmerzen, Zeit, fehlende Ausrüstung → begründete Anpassungen nur für diese Einheit; bei Schmerzen Mobility-Empfehlung.
+- **Fortschrittsvorschläge** nach dem Training (konservativ, ADR-014), nur per „Übernehmen“, Änderungsprotokoll mit Rückgängig.
+- **Kalender** (Monat): Pausen (Krankheit/Urlaub/Pause), Verschieben, Auslassen, Zusatztraining, Start aus dem Kalender.
+- **Verlauf**: Liste mit Suche, Details, Löschen, Nachtragen vergangener Einheiten.
+- **Übungsbibliothek**: 312 Übungen (Ausführung, Fehler, Sicherheit, Muskeln, Ausrüstung, Schwierigkeit, Progressionsketten), Suche DE/EN, Filter, persönlicher Verlauf je Übung, eigene Übungen mit Fotos/Videos (lokal), Löschen mit Referenzschutz.
+- **Programme** (8), **Workout Generator** mit Travel Mode, **Quick Training** (5–30 min), freiwillige **Leistungstests** ohne Maximalzwang.
+- Dashboard: Nächstes Training, Diese Woche, Trainingsserie (Pausen neutral), Letzte Einheiten mit echten Daten.
+
+## Nicht umgesetzt / bewusst verschoben (ehrlich)
+- Rekorde aus echten Sätzen und je Übung → V4 (Performance Center).
+- Favoriten; eigene Übung duplizieren/einzeln exportieren.
+- Programme für Handstand, L-Sit, Muscle-up, Front Lever, Jogging, MTB-Ergänzung (die Übungen dazu existieren).
+- Korrektur von Sätzen nach Abschluss einer Einheit (während des Trainings möglich).
+- Vibration (wird von iOS Safari nicht unterstützt).
+- Übungsinhalte sind redaktionell erstellt, **nicht** von Fachleuten geprüft (in jeder Übung als Quelle vermerkt).
+
+## Wichtige Entscheidungen
+ADR-011 bis ADR-018 in docs/DECISIONS.md: gemeinsames Release, Übungsdaten als typisierte Module, Möbel/Körpergewicht immer verfügbar, konservative Regeln mit Bestätigung, Zeitstempel-Timer, Medien nicht im JSON-Backup, Pläne nicht rückwirkend, selbstschließender Offline-Hinweis.
+
+## Testergebnisse (17.12.2026, Windows 11)
+| Prüfung | Ergebnis |
+|---|---|
+| TypeScript strict | ✅ 0 Fehler |
+| ESLint | ✅ 0 Fehler (1 begründete Ausnahme: Objekt-URL im Effekt) |
+| Unit-/Integrationstests (Vitest) | ✅ 101/101 |
+| E2E (Playwright, Desktop + Mobil 390×844) | ✅ 30/30 (15 Szenarien × 2 Viewports) |
+| Lizenzen | ✅ 12 Produktionsabhängigkeiten, keine neue Abhängigkeit |
+| npm audit (Produktion) | ✅ 0 Schwachstellen |
+| Build | ✅ |
+
+### Während der Tests gefundene und behobene Fehler
+- „Offline bereit“-Hinweis verdeckte auf dem Handy Buttons (z. B. „Speichern“) → schließt sich nach 6 s (ADR-018).
+- Generator und Übungsliste waren auf dem Handy breiter als der Bildschirm (Safari zoomt dann heraus) → Rasterspalten begrenzt; neuer E2E-Test prüft alle neuen Seiten.
+- Ein neuer Plan zeigte geplante Einheiten in der Vergangenheit („verpasst“) → Plan gilt ab Erstellungstag (ADR-017), Unit-Test.
+- Sitzungsname und Übungsnamen wurden im Live-Modus auf dem Handy stark abgeschnitten → Umbruch statt Abschneiden.
+- Dauer unter 1 Minute wurde als „0 min“ angezeigt → „< 1 min“.
+- Update-Button während eines laufenden Trainings war nicht gesperrt (in ADR-007 für V2 zugesagt) → gesperrt.
+
+## Performance
+- Start-Bundle 161 KB gzip (V1: 153 KB). Die Übungsbibliothek (35 KB gzip) wird erst mit den Trainingsseiten geladen; jede Trainingsseite 3–7 KB gzip.
+- Zunächst lag die Bibliothek im Start-Bundle (194 KB gzip) – durch Aufteilen der Hooks/Kalenderlogik behoben.
+
+## Praxistests iPhone – **nicht durchgeführt**
+Keiner der Punkte aus docs/TESTANLEITUNG-V2-V3.md wurde auf einem echten iPhone getestet. Besonders offen: Timer nach Sperren (B3), Wiederherstellung nach App-Schließen (B4), Signalton im Hintergrund (B6), Wake Lock (B7), Foto-Upload aus der Mediathek (D3). Automatisierte Tests laufen in Chromium, nicht in Safari.
+Die V1-Praxistests P1–P8 stehen ebenfalls noch aus.
+
+## Bekannte Grenzen
+- Signalton bei gesperrtem Bildschirm kann iOS unterdrücken; der Timer selbst stimmt trotzdem (Zeitstempel).
+- Medien eigener Übungen sind nicht im JSON-Backup (V10).
+- Pläne wirken ab dem Erstellungstag; spätere Änderungen am Wochenplan gelten auch für bereits vergangene Wochen dieses Plans in der Anzeige (abgeschlossene Einheiten bleiben unverändert).
+
+---
+
 # Release Report – V1 Foundation
 
 | | |

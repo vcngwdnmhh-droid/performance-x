@@ -2,6 +2,23 @@
 
 Format angelehnt an „Keep a Changelog“. Versionen: 0.x = Entwicklungsversionen V1–V9, 1.0.0 = V10 Final Release.
 
+## [0.3.0] – 2026-12-17 – V2 Training Engine + V3 Übungsbibliothek
+### Neu
+- **Training:** persönlicher Startplan aus dem Profil (Vorschau, neu würfeln, übernehmen), Wochenplan-Editor, Vorlagen mit Blöcken (Aufwärmen/Haupt/Cooldown), Sätzen, Wiederholungsbereichen, Pausen und Gruppen (Supersatz/Zirkel).
+- **Live-Training:** Sätze mit Wdh./Zeit/Zusatzgewicht/RPE/RIR/Tempo/Strecke, Satzpausen- und Halte-Timer auf Zeitstempelbasis, HIIT-Intervalle, Pause/Fortsetzen, Übung ersetzen/überspringen/hinzufügen/verschieben, Notizen, Schmerz melden, Signalton, Bildschirm anlassen (Wake Lock), Speichern nach jeder Eingabe, Wiederherstellung nach Neustart, Zusammenfassung.
+- **Check-in vor dem Training** (optional) mit begründeten Anpassungen nur für diese Einheit; Mobility-Empfehlung bei Schmerzen.
+- **Fortschrittsvorschläge** nach der Einheit (konservativ, nur mit Bestätigung, Änderungsprotokoll mit Rückgängig).
+- **Kalender:** Monatsansicht, Pausen (Krankheit/Urlaub/Pause), Verschieben, Auslassen, Zusatztraining.
+- **Verlauf:** Einheiten mit Details, Löschen, Nachtragen vergangener Einheiten.
+- **Übungsbibliothek:** 312 Übungen mit Ausführung, Fehlern, Sicherheit, Muskeln, Ausrüstung und Progressionsketten; Suche (DE/EN, umlauttolerant) und Filter; eigene Übungen mit Fotos/Videos (lokal).
+- **Programme** (8), **Workout Generator** mit Travel Mode, **Quick Training**, freiwillige **Leistungstests** ohne Maximalzwang.
+- Dashboard-Karten „Nächstes Training“, „Diese Woche“, „Trainingsserie“, „Letzte Einheiten“ zeigen echte Daten.
+- Datenbank-Schema v2 (8 neue Tabellen), verlustfreie Migration von v1.
+### Geändert
+- Hinweis „Offline bereit“ schließt sich nach 6 s selbst (verdeckte auf dem Handy Bedienelemente).
+- Update-Hinweis ist während eines laufenden Trainings gesperrt.
+- Ausrüstungskatalog um Möbel, niedrige Stange, Stange/Pfosten und Langhantel erweitert (bestehende IDs unverändert).
+
 ## [0.1.0] – 2026-12-17 – V1 Foundation
 ### Neu
 - Projektgrundlage: Vite, React, TypeScript (strict), Tailwind, Dexie, Zod, PWA (Workbox).

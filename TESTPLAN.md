@@ -17,8 +17,13 @@
 - **Integration:** DB-Schema v1, Kanal-DB-Name, Wiederöffnen ohne Datenverlust, Profil speichern/aktualisieren/ablehnen, Einstellungen inkl. gleichzeitiger Änderungen, Backup-Format, Löschen. App-Komponententests: Onboarding (Pflichtfeld, Speicherung), ehrliche Leerzustände, Dashboard-Karte ausblenden.
 - **E2E:** Onboarding → Dashboard → Reload, Einstellungen persistent, Profil bearbeiten, alle Hauptnavigationsziele, JSON-Export, Löschen mit Bestätigung, Manifest/Icons/CSP, **Offline-Start nach erstem Besuch** (Service Worker).
 
-### Ab V2 zusätzlich geplant
-Timer (Zeitstempel, Hintergrund, Wiederherstellung), Rekordberechnung, Streaks, Progressionsregeln, Zeitzonen, Einheiten, Migrationen v1→vN mit Echtdaten-Fixtures, Health-Import (große Dateien, Duplikate), Backup/Restore, KI-Action-Validierung (manipulierte Antworten, unzulässige Aktionen), Performance (große Historien, 3D-Speicher).
+### V2/V3-Abdeckung
+- **Unit:** Bibliothek (≥ 300 Übungen schema-gültig, eindeutige IDs/Namen, gültige Progressionsreferenzen, keine doppelten Muskeln), Filter (Umlaute), Alternativen, Live-Engine (Sätze, Supersatz/Zirkel-Reihenfolge, Pausen-/Halte-Timer auf Zeitstempelbasis, Pause/Fortsetzen, Ersetzen, Überspringen, Reihenfolge, Zusammenfassung mit `null` statt 0, Intervalle), Generator (alle Schwerpunkte, Zeitbudget, Ausrüstung, Determinismus), Startplan, Kalender (Pause/Verschieben/Auslassen/Zusatz, kein Plan vor Erstellungsdatum), Wochenserie (Pausen neutral), Check-in-Regeln, Fortschrittsvorschläge (Sperre bei Schmerz/hoher Anstrengung), Leistungstests.
+- **Integration:** Schema v2 + Migration v1→v2 ohne Datenverlust, Repository (Validierung, Vorlage löschen, eigene Übung archivieren statt löschen, Medienlimit, Undo), Backup ohne Medien-Blobs.
+- **E2E:** Startplan → Vorlagen/Kalender, Quick Training → Sätze → Neuladen während des Trainings → Beenden → Verlauf/Dashboard, Bibliothek (Suche, Details, Verlauf, fehlende Medien), eigene Übung mit Validierung, Generator → Vorlage, Kalender-Pause, **kein horizontales Überlaufen** aller neuen Seiten im Mobil-Viewport.
+
+### Ab V4 zusätzlich geplant
+Rekordberechnung, Zeitzonen, Einheiten, Migrationen v1→vN mit Echtdaten-Fixtures, Health-Import (große Dateien, Duplikate), Backup/Restore, KI-Action-Validierung (manipulierte Antworten, unzulässige Aktionen), Performance (große Historien, 3D-Speicher).
 
 ## Manuelle iPhone-Praxistests
 Automatisierte Tests in Chromium ersetzen **keine** Tests in Safari auf einem echten iPhone. Ergebnis wird im Release Report je Punkt als *bestanden / fehlgeschlagen / nicht durchgeführt* eingetragen – nie geschätzt.
@@ -33,7 +38,7 @@ Automatisierte Tests in Chromium ersetzen **keine** Tests in Safari auf einem ec
 | P6 | Flugmodus → App startet und zeigt lokale Daten | V1 |
 | P7 | Update-Hinweis erscheint nach neuem Deployment, Daten bleiben | V1 |
 | P8 | JSON-Backup speichern (Dateien-App) | V1 |
-| P9 | Timer nach Sperren des Geräts, Wake Lock | V2 |
+| P9 | Timer nach Sperren des Geräts, Wake Lock, Signalton (Details: docs/TESTANLEITUNG-V2-V3.md) | V2 |
 | P10 | Kamera, Barcode, OCR | V7/V9 |
 | P11 | Pose-Erkennung, 3D-Anatomie, Charakteranimation (FPS, Wärme, Speicher) | V5/V9 |
 | P12 | Große Health-Importe | V6 |

@@ -46,3 +46,36 @@ Format: Kontext → Entscheidung → Konsequenzen. Neue Entscheidungen anhängen
 ## ADR-010 – Ehrliche Platzhalter statt Attrappen (17.12.2026)
 **Entscheidung:** Navigationsziele noch nicht gebauter Module zeigen `PlannedPage` (Beschreibung + Version, keine Bedienelemente außer Navigation). Dashboard-Karten zeigen leere Zustände mit Versionshinweis.
 **Konsequenzen:** Die vorgegebene Navigation (Home/Training/Coach/Analyse/Profil) ist ab V1 stabil; kein Bedienelement täuscht eine Funktion vor.
+
+## ADR-011 – V2 und V3 als gemeinsames Release 0.3.0 (17.12.2026)
+**Kontext:** Der Nutzer hat V2 (Training Engine) und V3 (Übungsbibliothek) gemeinsam freigegeben („V2 und V3 … in einem … gleiche Qualität“).
+**Entscheidung:** Beide Versionen werden zusammen umgesetzt, getestet und als 0.3.0 dokumentiert; 0.2.0 entfällt.
+**Konsequenzen:** Ein Release Report und eine Testanleitung für beide Versionen.
+
+## ADR-012 – Übungsdaten als typisierte Module statt JSON (17.12.2026)
+**Entscheidung:** Die 312 eingebauten Übungen liegen als TypeScript-Familien (`src/modules/exercises/data/*`) mit einem Builder vor, der leichter/schwerer aus der Reihenfolge ableitet. Ein Schema-Test prüft jeden Datensatz (Zod), eindeutige IDs/Namen und alle Referenzen.
+**Konsequenzen:** Tippfehler in IDs/Muskeln fallen beim Typecheck auf; Versionierung über Git und `schemaVersion` der eigenen Übungen. Inhalte sind redaktionell erstellt und **nicht** fachlich extern geprüft – das steht in jeder Übung als Quelle.
+
+## ADR-013 – Möbel und Körpergewicht gelten immer als verfügbar (17.12.2026)
+**Entscheidung:** `none` (Körpergewicht) und `furniture` (Stuhl, Tisch, Tür, Wand) werden der Ausrüstung immer hinzugefügt, außer der Nutzer markiert sie im Check-in als heute nicht verfügbar.
+**Konsequenzen:** Generator und Pläne finden auch ohne Geräte sinnvolle Übungen (z. B. Rudern mit Handtuch an der Tür).
+
+## ADR-014 – Regeln konservativ, Vorschläge nur mit Bestätigung (17.12.2026)
+**Entscheidung:** Steigerung nur nach **zwei** aufeinanderfolgenden Einheiten mit allen Sätzen am oberen Ende des Bereichs; blockiert bei gemeldeten Schmerzen oder RPE ≥ 9 / RIR ≤ 1. Reduktion bei Müdigkeit, Muskelkater, hartem Arbeitstag: ein Satz weniger, nie unter 2, Pausen werden nie gekürzt. Schmerzen → Empfehlung Mobility statt Training plus Hinweis zur ärztlichen Abklärung. Alle Vorlagen-Änderungen nur per „Übernehmen“, mit Begründung im Änderungsprotokoll und Undo. Check-in-Anpassungen gelten nur für die eine Einheit.
+**Konsequenzen:** Passt zu den Jugend-Regeln (keine aggressive Progression, keine Maximaltests).
+
+## ADR-015 – Timer auf Zeitstempelbasis, aktive Einheit sofort gespeichert (17.12.2026)
+**Entscheidung:** Timer speichern absolute Startzeitpunkte (`startedAt`, Pause über `pausedAt`/`pausedMs`). Jede Eingabe im Live-Modus schreibt die ganze Einheit (Zod-validiert) in IndexedDB. Es gibt höchstens eine aktive Einheit.
+**Konsequenzen:** Nach Sperren, App-Wechsel oder Neustart zeigt der Timer die richtige Zeit und das Training läuft weiter. Ein Signalton kann bei gesperrtem iPhone technisch **nicht** garantiert werden (Browser-Beschränkung) – Praxistest P9.
+
+## ADR-016 – Medien eigener Übungen lokal, nicht im JSON-Backup (17.12.2026)
+**Entscheidung:** Fotos/Videos eigener Übungen werden als Blob in IndexedDB gespeichert (nur Bild/Video, max. 50 MB je Datei). Das JSON-Backup enthält nur ihre Metadaten.
+**Konsequenzen:** Backups bleiben klein und lesbar; ein vollständiger Export inkl. Medien folgt mit V10. In „Daten & Speicher“ wird darauf hingewiesen.
+
+## ADR-017 – Pläne wirken nicht rückwirkend; Serie straft keine Pausen (17.12.2026)
+**Entscheidung:** Ein Plan gilt erst ab seinem Erstellungstag. Die Wochenserie zählt Wochen mit erreichter Routine; Wochen ohne Plan-Soll oder mit überwiegender Pause sind neutral. Die laufende Woche unterbricht nie.
+**Konsequenzen:** Keine „verpassten“ Einheiten vor dem Planstart, Krankheit und Urlaub kosten keine Serie.
+
+## ADR-018 – Hinweis „Offline bereit“ schließt sich selbst (17.12.2026)
+**Kontext:** Der Hinweis lag auf kleinen Bildschirmen über Bedienelementen (z. B. „Speichern“), gefunden durch E2E-Tests.
+**Entscheidung:** Der reine Info-Hinweis verschwindet nach 6 s; der Update-Hinweis bleibt bis zur Entscheidung und ist während eines laufenden Trainings gesperrt (ADR-007).

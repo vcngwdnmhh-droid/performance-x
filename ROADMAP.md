@@ -11,7 +11,7 @@ Projektstruktur · Dev-Umgebung · Architektur · Designsystem · Logo · App-Ic
 
 **Abnahme:** fehlerfreier Start · Mobil + Desktop · Profil/Einstellungen gespeichert · PWA installierbar · Offline-Start nach erstem Laden · keine funktionslosen Bedienelemente in implementierten Bereichen.
 
-## V2 – TRAINING ENGINE
+## V2 – TRAINING ENGINE ✅ umgesetzt (0.3.0, zusammen mit V3), wartet auf Abnahme – offene Punkte: TASKS.md
 - DB v2: `exercises` (Basisset für Startplan), `programs`, `workoutPlans`, `workoutSessions`, `workoutSets`, `calendarEvents`, `activeSession` (Wiederherstellung).
 - Startplan aus Onboarding-Daten erzeugen (Mo Push/Schultern/Beine, Mi Pull/Rücken/Rumpf, Fr Ganzkörper/Skills; Aufwärmen, Pausen, Cooldown; 2–3 RIR) – als bearbeitbare Vorlage.
 - Trainingsmodi: Standard, Zirkel, Supersatz, Isometrisch, HIIT, Skill, Frei, Quick, Mobility, Outdoor (Datenmodell + Live-Modus).
@@ -23,7 +23,7 @@ Projektstruktur · Dev-Umgebung · Architektur · Designsystem · Logo · App-Ic
 - Historie, Korrektur von Sätzen/Wdh., Rekorde aus echten Sätzen.
 **Abnahme:** vollständiges Training durchführbar · Wiederherstellung nach Unterbrechung · Timer korrekt nach Sperren/Wechseln · zuverlässige Speicherung · Korrekturen möglich.
 
-## V3 – EXERCISE LIBRARY
+## V3 – EXERCISE LIBRARY ✅ umgesetzt (0.3.0), wartet auf Abnahme – offene Punkte: TASKS.md
 - ≥ 300 echte, unterscheidbare Übungen/Varianten mit allen Feldern (ID, DE/EN-Name, Beschreibung, Schwierigkeit, Kategorie, Bewegungsmuster, primäre/sekundäre Muskeln, Ausrüstung, Schritte, Fehler, Sicherheit, leichter/schwerer, Progressionen, Wdh./Zeit, Quellen). Datensätze als versionierte JSON-Dateien mit Schema-Test (Eindeutigkeit, Referenzen).
 - Suche, Filter (Muskel, Ausrüstung, Schwierigkeit, Modus), Favoriten, persönliche Historie/Rekorde je Übung.
 - Übungseditor: eigene Übungen inkl. Bild/Video-Import (lokal, Größenlimit), Duplizieren, Export, Löschen mit Referenzschutz.

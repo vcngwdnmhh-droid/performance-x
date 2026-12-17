@@ -34,6 +34,11 @@ export const EQUIPMENT = [
   { id: 'bench', label: 'Bank' },
   { id: 'mat', label: 'Trainingsmatte' },
   { id: 'jump-rope', label: 'Springseil' },
+  // V2/V3 additions – appended, never renamed.
+  { id: 'furniture', label: 'Stuhl / Stufe / stabiles Möbel' },
+  { id: 'low-bar', label: 'Niedrige Stange (Reck)' },
+  { id: 'pole', label: 'Senkrechte Stange / Sprossenwand' },
+  { id: 'barbell', label: 'Langhantel' },
 ] as const;
 
 export const ACTIVITIES = [

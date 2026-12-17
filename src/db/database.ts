@@ -2,6 +2,16 @@ import Dexie, { type EntityTable } from 'dexie';
 import { APP_CHANNEL } from '@/core/env';
 import type { Profile } from '@/validation/profile';
 import type { Settings } from '@/validation/settings';
+import type {
+  CalendarEvent,
+  ChangeLogEntry,
+  CustomExercise,
+  MediaAsset,
+  Plan,
+  Session,
+  TestResult,
+  WorkoutTemplate,
+} from '@/validation/training';
 
 export interface MetaEntry {
   key: string;
@@ -20,6 +30,15 @@ export class PxDatabase extends Dexie {
   profiles!: EntityTable<Profile, 'id'>;
   settings!: EntityTable<Settings, 'id'>;
   meta!: EntityTable<MetaEntry, 'key'>;
+  // V2/V3 (schema v2)
+  customExercises!: EntityTable<CustomExercise, 'id'>;
+  media!: EntityTable<MediaAsset, 'id'>;
+  templates!: EntityTable<WorkoutTemplate, 'id'>;
+  plans!: EntityTable<Plan, 'id'>;
+  sessions!: EntityTable<Session, 'id'>;
+  calendarEvents!: EntityTable<CalendarEvent, 'id'>;
+  testResults!: EntityTable<TestResult, 'id'>;
+  changeLog!: EntityTable<ChangeLogEntry, 'id'>;
 
   constructor(name: string) {
     super(name);
@@ -28,11 +47,22 @@ export class PxDatabase extends Dexie {
       settings: 'id',
       meta: 'key',
     });
+    // v2 (V2 Training Engine + V3 Exercise Library): purely additive – v1 tables are untouched.
+    this.version(2).stores({
+      customExercises: 'id, archived, updatedAt',
+      media: 'id, exerciseId',
+      templates: 'id, updatedAt',
+      plans: 'id',
+      sessions: 'id, status, date, startedAt, templateId',
+      calendarEvents: 'id, type',
+      testResults: 'id, testId, date',
+      changeLog: 'id, at, targetId',
+    });
   }
 }
 
 /** One database per release channel – development data never touches stable data. */
 export const DB_NAME = `performance-x-${APP_CHANNEL}`;
-export const DB_SCHEMA_VERSION = 1;
+export const DB_SCHEMA_VERSION = 2;
 
 export const db = new PxDatabase(DB_NAME);

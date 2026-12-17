@@ -17,9 +17,40 @@ describe('database', () => {
     expect(DB_NAME).toBe('performance-x-development');
   });
 
-  it('opens schema v1 with the expected tables', async () => {
-    expect(db.verno).toBe(1);
-    expect(db.tables.map((t) => t.name).sort()).toEqual(['meta', 'profiles', 'settings']);
+  it('opens schema v2 with the expected tables', async () => {
+    expect(db.verno).toBe(2);
+    expect(db.tables.map((t) => t.name).sort()).toEqual([
+      'calendarEvents',
+      'changeLog',
+      'customExercises',
+      'media',
+      'meta',
+      'plans',
+      'profiles',
+      'sessions',
+      'settings',
+      'templates',
+      'testResults',
+    ]);
+  });
+
+  it('migrates a v1 database to v2 without losing data', async () => {
+    const name = 'px-migration-test';
+    const v1 = new Dexie(name);
+    v1.version(1).stores({ profiles: 'id', settings: 'id', meta: 'key' });
+    await v1.open();
+    await v1.table('profiles').put({ id: 'primary', name: 'Alt' });
+    await v1.table('meta').put({ key: 'x', value: '1' });
+    v1.close();
+
+    const v2 = new PxDatabase(name);
+    await v2.open();
+    expect(v2.verno).toBe(2);
+    expect((await v2.profiles.get('primary'))?.name).toBe('Alt');
+    expect((await v2.meta.get('x'))?.value).toBe('1');
+    expect(await v2.sessions.count()).toBe(0);
+    v2.close();
+    await Dexie.delete(name);
   });
 
   it('keeps existing data when an old database is reopened (no destructive upgrade)', async () => {
@@ -91,9 +122,9 @@ describe('backup & reset', () => {
     await updateSettings({ accent: 'cyan' });
     const backup = await createBackup(new Date('2026-03-01T00:00:00Z'));
     expect(backup.format).toBe(BACKUP_FORMAT);
-    expect(backup.dbSchemaVersion).toBe(1);
+    expect(backup.dbSchemaVersion).toBe(2);
     expect(backup.exportedAt).toBe('2026-03-01T00:00:00.000Z');
-    expect(Object.keys(backup.tables).sort()).toEqual(['meta', 'profiles', 'settings']);
+    expect(Object.keys(backup.tables).sort()).toEqual(db.tables.map((t) => t.name).sort());
     expect(backup.tables.profiles).toHaveLength(1);
     expect(JSON.parse(JSON.stringify(backup))).toEqual(backup);
   });

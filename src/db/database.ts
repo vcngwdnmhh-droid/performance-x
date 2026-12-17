@@ -13,6 +13,7 @@ import type {
   WorkoutTemplate,
 } from '@/validation/training';
 import type { Goal, ManualRecord, Track } from '@/validation/performance';
+import type { RpgProfile, SkillConfirmation, XpTransaction } from '@/validation/rpg';
 
 export interface MetaEntry {
   key: string;
@@ -44,6 +45,10 @@ export class PxDatabase extends Dexie {
   goals!: EntityTable<Goal, 'id'>;
   manualRecords!: EntityTable<ManualRecord, 'id'>;
   tracks!: EntityTable<Track, 'id'>;
+  // V5 (schema v4)
+  xpTransactions!: EntityTable<XpTransaction, 'sourceKey'>;
+  skillConfirmations!: EntityTable<SkillConfirmation, 'id'>;
+  rpgProfile!: EntityTable<RpgProfile, 'id'>;
 
   constructor(name: string) {
     super(name);
@@ -69,11 +74,17 @@ export class PxDatabase extends Dexie {
       manualRecords: 'id, exerciseId, date',
       tracks: 'id, sessionId, startedAt, recording',
     });
+    // V5 – additive only: XP ledger (primary key = unique source key), skill confirmations, character profile.
+    this.version(4).stores({
+      xpTransactions: 'sourceKey, kind, date, status',
+      skillConfirmations: 'id',
+      rpgProfile: 'id',
+    });
   }
 }
 
 /** One database per release channel – development data never touches stable data. */
 export const DB_NAME = `performance-x-${APP_CHANNEL}`;
-export const DB_SCHEMA_VERSION = 3;
+export const DB_SCHEMA_VERSION = 4;
 
 export const db = new PxDatabase(DB_NAME);

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/ui/Button';
 import { Icon } from '@/ui/Icon';
 import { LogoMark } from '@/ui/Logo';
@@ -105,10 +105,18 @@ export function Onboarding() {
 
   const current = STEPS[step] ?? STEPS[0];
 
+  const stepChanged = useRef(false);
   const go = (next: number) => {
+    stepChanged.current = true;
     setStep(next);
-    requestAnimationFrame(() => headingRef.current?.focus());
   };
+  // Move focus to the new step's heading as part of the render commit – a later
+  // (animation-frame) focus could steal focus from a field the user already tapped.
+  useEffect(() => {
+    if (!stepChanged.current) return;
+    stepChanged.current = false;
+    headingRef.current?.focus();
+  }, [step]);
 
   const handleImport = async (file: File) => {
     try {

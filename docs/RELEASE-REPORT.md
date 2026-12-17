@@ -40,6 +40,7 @@
 - Auswahl mit vielen Optionen (Zeitraum) war auf dem Handy gequetscht → umbrechend.
 - Heatmap begann auf dem Handy beim ältesten Monat → startet jetzt bei „heute“.
 - Ein Unit-Test war unter Last zeitkritisch (1 s Wartezeit) → Testumgebung auf 3 s, Verhalten unverändert.
+- **Onboarding (gefunden durch die CI auf GitHub):** Beim Schrittwechsel wurde der Fokus erst ein Bild später auf die Überschrift gesetzt; wer in diesem Moment schon ein Feld angetippt hatte, verlor die Eingabe. Fokus wird jetzt direkt beim Anzeigen des Schritts gesetzt.
 
 ## Performance
 Start-Bundle 163 KB gzip (V3: 161 KB; +GPS-Hinweis). Jede Analyse-Seite wird erst beim Öffnen geladen (4–5 KB gzip). Statistiken werden bei jeder Anzeige aus den Einheiten berechnet; mit großen Historien (tausende Einheiten) auf dem iPhone **nicht** gemessen.

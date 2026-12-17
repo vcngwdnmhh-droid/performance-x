@@ -15,6 +15,7 @@ Format angelehnt an „Keep a Changelog“. Versionen: 0.x = Entwicklungsversion
 ### Behoben
 - „Nachtragen“ konnte bei schnellem erneutem Aufruf den alten Inhalt zeigen (Gefahr doppelter Einträge).
 - Auswahlfelder mit vielen Optionen werden auf dem Handy umgebrochen statt gequetscht.
+- Onboarding: sehr schnelle Eingaben direkt nach „Weiter“ konnten verloren gehen (Fokuswechsel).
 
 ## [0.3.0] – 2026-12-17 – V2 Training Engine + V3 Übungsbibliothek
 ### Neu

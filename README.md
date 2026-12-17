@@ -4,7 +4,7 @@
 
 Persönliches Fitness-, Gesundheits- und Calisthenics-System als Progressive Web App – für iPhone und PC, ohne Abo, ohne Konto, ohne Werbung, ohne Tracker. Alle persönlichen Daten bleiben lokal auf dem Gerät.
 
-> **Status:** V2 Training Engine + V3 Übungsbibliothek (0.3.0, in Abnahme): Startplan, Live-Training mit Timern, Kalender, Verlauf, 311 Übungen, Programme, Generator. Statistiken, RPG, Health, Ernährung, KI und 3D folgen in V4–V10, siehe [ROADMAP.md](ROADMAP.md) und [TASKS.md](TASKS.md).
+> **Status:** V4 Performance Center (0.4.0, in Abnahme) auf Basis von V2/V3: Training mit Live-Modus, 311 Übungen, Programme, Generator, dazu Statistiken, Rekorde, Ziele, Rückblick, GPS/GPX und Exporte. RPG, Health, Ernährung, KI und 3D folgen in V5–V10, siehe [ROADMAP.md](ROADMAP.md) und [TASKS.md](TASKS.md).
 
 ## Schnellstart (PC)
 
@@ -33,7 +33,7 @@ Beim ersten E2E-Lauf einmalig: `npx playwright install chromium`.
 
 ## Auf dem iPhone installieren
 
-Siehe [docs/TESTANLEITUNG-V1.md](docs/TESTANLEITUNG-V1.md), für Training und Bibliothek [docs/TESTANLEITUNG-V2-V3.md](docs/TESTANLEITUNG-V2-V3.md). Kurz: Adresse in **Safari** öffnen → **Teilen** → **Zum Home-Bildschirm** → **Als Web-App öffnen** aktiviert lassen → **Hinzufügen**.
+Siehe [docs/TESTANLEITUNG-V1.md](docs/TESTANLEITUNG-V1.md), für Training und Bibliothek [docs/TESTANLEITUNG-V2-V3.md](docs/TESTANLEITUNG-V2-V3.md), für die Analyse [docs/TESTANLEITUNG-V4.md](docs/TESTANLEITUNG-V4.md). Kurz: Adresse in **Safari** öffnen → **Teilen** → **Zum Home-Bildschirm** → **Als Web-App öffnen** aktiviert lassen → **Hinzufügen**.
 
 ## Persönliches Profil
 

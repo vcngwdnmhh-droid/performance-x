@@ -2,6 +2,20 @@
 
 Format angelehnt an „Keep a Changelog“. Versionen: 0.x = Entwicklungsversionen V1–V9, 1.0.0 = V10 Final Release.
 
+## [0.4.0] – 2026-12-17 – V4 Performance Center
+### Neu
+- **Analyse:** Zeiträume 7/30/90/365 Tage, Gesamt und frei wählbar; Karten Übersicht, Verlauf (Minuten/Einheiten/Sätze), Muskelgruppen, Skills, Outdoor & Ausdauer, Belastung (Session-RPE), Trainingstage-Heatmap, neueste Rekorde, Ziele; Karten ein-/ausblendbar und sortierbar.
+- **Rekorde:** automatisch aus den besten Sätzen (Wiederholungen, Haltezeit, Zusatzgewicht) mit Verlauf, manuelle Rekorde.
+- **Ziele:** Übungs-, Häufigkeits-, Test- und eigene Ziele mit Zwischenzielen, optionalem Zeitrahmen und Verlauf – ohne Gewichts- oder Körperziele.
+- **Rückblick** für Woche, Monat und Jahr als animierte Folien.
+- **Strecken & GPS:** Aufzeichnung im Vordergrund, GPX-Import, Streckenbild ohne Online-Karte, GPS-Lücken, Höhenprofil, Anstieg/Abstieg, Tempo.
+- **Export:** CSV (Sätze, Einheiten), JSON (Leistungsdaten), PDF-Bericht über die Druckfunktion.
+- Sätze lassen sich nach Abschluss einer Einheit korrigieren; Rekorde und Statistiken folgen sofort.
+- Datenbank-Schema v3 (Ziele, manuelle Rekorde, Strecken), verlustfreie Migration.
+### Behoben
+- „Nachtragen“ konnte bei schnellem erneutem Aufruf den alten Inhalt zeigen (Gefahr doppelter Einträge).
+- Auswahlfelder mit vielen Optionen werden auf dem Handy umgebrochen statt gequetscht.
+
 ## [0.3.0] – 2026-12-17 – V2 Training Engine + V3 Übungsbibliothek
 ### Neu
 - **Training:** persönlicher Startplan aus dem Profil (Vorschau, neu würfeln, übernehmen), Wochenplan-Editor, Vorlagen mit Blöcken (Aufwärmen/Haupt/Cooldown), Sätzen, Wiederholungsbereichen, Pausen und Gruppen (Supersatz/Zirkel).

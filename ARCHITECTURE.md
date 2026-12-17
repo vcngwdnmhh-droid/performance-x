@@ -1,6 +1,6 @@
 # Architektur – PERFORMANCE X
 
-Stand: V2 Training Engine + V3 Übungsbibliothek (0.3.0)
+Stand: V4 Performance Center (0.4.0)
 
 ## Überblick
 
@@ -77,18 +77,20 @@ docs/             Entscheidungen, Machbarkeit, Release Reports, Testanleitungen
 - **Kataloge** (`src/validation/profile.ts`, `settings.ts`): stabile IDs + deutsche Labels; erweiterbar durch Anhängen.
 - **Abhängigkeitsrichtung:** `modules → (db, validation, core, ui)`; `db → validation, core`; `ui → core` (nur Typen). Module importieren voneinander nur öffentliche Funktionen/Typen.
 - **Training (V2/V3):** reine Logik ohne React in `src/modules/training/` (`session.ts` Live-Engine, `calendar.ts` Kalender/Serie, `plan.ts` Startplan, `generator.ts`, `rules.ts` Anpassungen, `programs.ts`, `perfTests.ts`), alle Funktionen mit `now`-Parameter und Unit-Tests; Oberfläche in `ui/`. Übungsdaten (311) in `src/modules/exercises/data/` – nur über Lazy-Routen geladen, damit das Start-Bundle klein bleibt (`calendar.ts` und `trainingHooks.ts` importieren keine Übungsdaten).
+- **Performance Center (V4):** reine Logik in `src/modules/performance/` (`stats.ts`, `records.ts` – Rekorde werden berechnet, nicht gespeichert, `goals.ts`, `wrapped.ts`, `gps.ts`, `exportData.ts`), GPS-Recorder als Singleton (`gpsRecorder.ts`, läuft über Seitenwechsel weiter). Diagramme als eigene SVG-Komponenten (`src/ui/charts.tsx`, ADR-019). Routen unter `/analyse/…`.
 - **Erweiterungspunkte für spätere Versionen:** Sportarten/Übungen/Programme als Daten mit Schema; Gesundheitsmesswerte als generische `healthSamples` mit Typ-Katalog und Einheit; KI-Anbieter hinter einer Provider-Schnittstelle; i18n über Text-Kataloge (UI ist bereits zentral formuliert, Datum via `Intl`).
 
 ## Routing
 
-`HashRouter` (`#/profil`). Grund (ADR-002): GitHub Pages kennt keine SPA-Rewrites; Hash-Routen funktionieren mit Deep Links, Offline-Start und Service-Worker-Scope ohne 404-Tricks. Routen: `/`, `/training` (+ `/live`, `/verlauf`, `/nachtrag`, `/einheit/:id`, `/kalender`, `/vorlagen`, `/vorlagen/:id`, `/programme`, `/generator`, `/tests`), `/uebungen` (+ `/neu`, `/:id`, `/:id/bearbeiten`), `/coach`, `/analyse`, `/profil`, `/einstellungen`, `/einstellungen/daten`, `/info`, `/bereiche`, `*` (404).
+`HashRouter` (`#/profil`). Grund (ADR-002): GitHub Pages kennt keine SPA-Rewrites; Hash-Routen funktionieren mit Deep Links, Offline-Start und Service-Worker-Scope ohne 404-Tricks. Routen: `/`, `/training` (+ `/live`, `/verlauf`, `/nachtrag`, `/einheit/:id`, `/kalender`, `/vorlagen`, `/vorlagen/:id`, `/programme`, `/generator`, `/tests`), `/uebungen` (+ `/neu`, `/:id`, `/:id/bearbeiten`), `/analyse` (+ `/rekorde`, `/ziele`, `/rueckblick`, `/strecken`, `/strecken/:id`, `/export`, `/bericht`), `/coach`, `/analyse`, `/profil`, `/einstellungen`, `/einstellungen/daten`, `/info`, `/bereiche`, `*` (404).
 
 ## Datenbank
 
 - Eine IndexedDB **pro Kanal**: `performance-x-development|testing|stable`.
 - Schema v1: `profiles` (id = `primary`), `settings` (id = `app`), `meta` (key/value).
 - Schema v2 (V2/V3, additiv, Migration getestet): `customExercises`, `media` (Blobs eigener Übungen), `templates`, `plans`, `sessions` (inkl. der einen aktiven Einheit), `calendarEvents` (Pause/Verschieben/Auslassen/Zusatz), `testResults`, `changeLog` (übernommene Vorschläge mit Vorher-Zustand für Undo). Aktiver Plan: `meta.activePlanId`.
-- Zugriff ausschließlich über `src/db/trainingRepository.ts` (validiert jeden Schreibvorgang) und Hooks (`trainingHooks.ts`, `exerciseHooks.ts`).
+- Schema v3 (V4, additiv, Migration getestet): `goals`, `manualRecords`, `tracks` (GPS/GPX-Punkte). Layout der Analyse-Karten: `meta.statsLayout` (JSON, Zod, tolerant gelesen).
+- Zugriff ausschließlich über `src/db/trainingRepository.ts`, `performanceRepository.ts` (validiert jeden Schreibvorgang) und Hooks (`trainingHooks.ts`, `exerciseHooks.ts`).
 - Jeder Datensatz: Zod-Schema, `schemaVersion`, ISO-Zeitstempel. Lesen ist tolerant (`coerceSettings` fällt feldweise auf Standardwerte zurück), Schreiben ist strikt (ungültige Daten werden nicht gespeichert).
 - Schreibzugriffe in Transaktionen (`db.transaction('rw', …)`), Lesen-Ändern-Schreiben atomar → keine verlorenen Updates (getestet).
 - **Migrationen:** neue Tabellen/Indizes nur über `this.version(n+1).stores({...}).upgrade(tx => …)`. Released Versionen werden nie geändert. Geplante Tabellen (V2+): `workouts`, `workoutSessions`, `workoutSets`, `exercises`, `programs`, `calendarEvents`, `xpTransactions`, `healthSamples`, `sleepSessions`, `recipes`, `aiMemories` … (vollständige Liste: ROADMAP.md).

@@ -79,3 +79,23 @@ Format: Kontext → Entscheidung → Konsequenzen. Neue Entscheidungen anhängen
 ## ADR-018 – Hinweis „Offline bereit“ schließt sich selbst (17.12.2026)
 **Kontext:** Der Hinweis lag auf kleinen Bildschirmen über Bedienelementen (z. B. „Speichern“), gefunden durch E2E-Tests.
 **Entscheidung:** Der reine Info-Hinweis verschwindet nach 6 s; der Update-Hinweis bleibt bis zur Entscheidung und ist während eines laufenden Trainings gesperrt (ADR-007).
+
+## ADR-019 – Eigene SVG-Diagramme statt ECharts (17.12.2026)
+**Kontext:** Die Roadmap nennt ECharts für V4. ECharts kostet selbst mit Tree-Shaking ca. 150 KB gzip, die meisten Funktionen würden nicht genutzt.
+**Entscheidung:** Balken-, Linien-, Verteilungs- und Heatmap-Diagramme als kleine eigene React-SVG-Komponenten (`src/ui/charts.tsx`). Jedes Diagramm hat eine Textalternative (Tabelle für Screenreader).
+**Konsequenzen:** Keine neue Abhängigkeit, offline, Designsystem-Farben, barrierefrei. Komplexe Interaktionen (Zoom, Brushing) gibt es nicht; bei Bedarf später neu bewerten.
+
+## ADR-020 – PDF über die Druckansicht (17.12.2026)
+**Entscheidung:** Der PDF-Export ist eine druckoptimierte Berichtsseite; gespeichert wird über „Drucken → Als PDF sichern“ (iPhone: Teilen/Drucken, PC: Drucken → PDF). CSV und JSON werden direkt als Datei erzeugt.
+**Konsequenzen:** Keine PDF-Bibliothek (~300 KB), Text im PDF bleibt durchsuchbar. Der Nutzer löst das Speichern selbst aus.
+
+## ADR-021 – GPS nur im Vordergrund, Strecken ohne Kartenkacheln (17.12.2026)
+**Entscheidung:** Aufzeichnung über die Geolocation API nur, solange die App sichtbar ist (Web-Apps können im Hintergrund nicht zuverlässig orten). Pausen > 30 s ohne Messpunkt werden als GPS-Lücke markiert und nicht als Strecke gezählt. Strecken werden als SVG ohne Kartenhintergrund gezeichnet – keine Verbindung zu Kachel-Servern, der Standort verlässt das Gerät nie. Eine optionale Karte (z. B. OpenStreetMap) wäre eine neue externe Verbindung und wird nur nach Zustimmung des Nutzers ergänzt (SECURITY.md, CSP, Kennzeichnung).
+**Konsequenzen:** Datenschutz maximal; ohne Kacheln fehlen Straßen/Orientierung.
+
+## ADR-022 – Rekorde werden berechnet, nicht gespeichert (17.12.2026)
+**Entscheidung:** Automatische Rekorde entstehen bei jeder Anzeige aus den abgeschlossenen Einheiten (bester Satz je Übung: Wiederholungen, Haltezeit, Zusatzgewicht). Korrigierte Sätze ändern die Rekorde dadurch sofort. Manuelle Rekorde (z. B. vor der App) werden separat gespeichert und gekennzeichnet. Nachgetragene Einheiten zählen, sind aber markiert.
+**Konsequenzen:** Keine veralteten Rekordtabellen; Kosten sind bei realistischen Datenmengen gering (getestet).
+
+## ADR-023 – Ziele ohne Körpergewicht, Fortschritt nur aus echten Daten (17.12.2026)
+**Entscheidung:** Zielarten: Übung (Wiederholungen/Haltezeit), Trainingshäufigkeit, Leistungstest, eigenes Ziel (manuell abhaken). Keine Gewichts-, Körperfett- oder Körperziele. Fortschritt wird nur aus vorhandenen Daten berechnet; fehlt er, steht „noch keine Daten“. Zeitrahmen sind optional und erzeugen keinen Druck (kein „verfehlt“).

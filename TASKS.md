@@ -65,8 +65,8 @@ Legende: [x] erledigt & getestet · [~] erledigt, Praxistest ausstehend · [ ] o
 - [x] Dashboard-Karten mit echten Daten, Wochenserie ohne Strafe für Pausen
 - [~] Timer bei gesperrtem iPhone, Signalton im Hintergrund, Wake Lock – Praxistest P9 ausstehend
 - [ ] Vibration (iOS Safari unterstützt die Vibration API nicht – erneut prüfen)
-- [ ] Korrektur von Sätzen **nach** Abschluss einer Einheit (derzeit nur während des Trainings bzw. löschen + nachtragen)
-- [ ] Rekorde aus echten Sätzen → mit V4 (Performance Center)
+- [x] Korrektur von Sätzen nach Abschluss einer Einheit (mit V4)
+- [x] Rekorde aus echten Sätzen (mit V4)
 
 ### Bibliothek & Programme (V3)
 - [x] 311 Übungen mit allen Pflichtfeldern, Progressionsketten, Schema-Test
@@ -77,12 +77,42 @@ Legende: [x] erledigt & getestet · [~] erledigt, Praxistest ausstehend · [ ] o
 - [ ] Favoriten
 - [ ] Eigene Übung duplizieren / einzeln exportieren
 - [ ] Weitere Programme: Handstand-, L-Sit-, Muscle-up-, Front-Lever-Vorbereitung, Jogging, MTB-Ergänzung (Übungen sind vorhanden, Programme noch nicht)
-- [ ] Rekorde je Übung → V4
+- [x] Rekorde je Übung (mit V4)
 
 ### Tests
 - [x] 101 Unit-/Integrationstests
 - [x] 30 E2E-Tests (15 Szenarien × Desktop/Mobil)
 - [ ] iPhone-Praxistests (durch Nutzer, siehe docs/TESTANLEITUNG-V2-V3.md)
 
-## V4 – Performance Center — Status: nicht begonnen (wartet auf Freigabe von V2/V3)
-Aufgaben siehe ROADMAP.md → V4.
+## V4 – Performance Center (Version 0.4.0) — Status: umgesetzt, wartet auf Abnahme
+
+### Daten
+- [x] Schema v3 (goals, manualRecords, tracks), Migration v2→v3 getestet, Zod-Schemas
+- [x] Rekorde berechnet statt gespeichert (ADR-022); Kartenlayout in `meta`
+
+### Statistik
+- [x] Zeiträume 7/30/90/365/Gesamt/frei; Übersicht, Verlauf, Muskelgruppen, Skills, Outdoor, Belastung, Heatmap, Rekorde, Ziele, XP-Hinweis (V5)
+- [x] Karten ein-/ausblenden und sortieren
+- [x] Eigene SVG-Diagramme mit Screenreader-Tabellen (ADR-019)
+- [x] Fehlende Daten „–“, nie 0
+
+### Rekorde, Ziele, Rückblick
+- [x] Rekordarchiv mit Verlauf, manuelle Rekorde, Neuberechnung nach Korrektur
+- [x] Goal Manager: Arten, Zwischenziele, Zeitrahmen ohne Druck, Verlauf, Archiv – keine Gewichtsziele
+- [x] Rückblick Woche/Monat/Jahr, animiert, Reduced Motion respektiert
+
+### GPS & Export
+- [x] GPS-Aufzeichnung im Vordergrund, globaler Hinweis, Fortsetzen nach Neuladen
+- [x] GPX-Import (validiert, Limits), Streckenbild ohne Kacheln, Lücken, Höhenprofil
+- [x] CSV (Sätze, Einheiten), JSON, PDF über Druckansicht
+- [~] GPS auf dem iPhone (Genauigkeit, Sperrbildschirm) – Praxistest P14 ausstehend
+- [ ] Optionale Online-Karte (OpenStreetMap o. ä.) – wartet auf Entscheidung des Nutzers (neue externe Verbindung)
+- [ ] Kalender-Heatmap im Trainingskalender selbst (derzeit in der Analyse)
+
+### Tests
+- [x] 136 Unit-/Integrationstests
+- [x] 44 E2E-Tests (22 Szenarien × Desktop/Mobil)
+- [ ] iPhone-Praxistests (docs/TESTANLEITUNG-V4.md)
+
+## V5 – RPG-System — Status: nicht begonnen (wartet auf Freigabe von V4)
+Aufgaben siehe ROADMAP.md → V5.

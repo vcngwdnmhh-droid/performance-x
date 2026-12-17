@@ -22,8 +22,13 @@
 - **Integration:** Schema v2 + Migration v1→v2 ohne Datenverlust, Repository (Validierung, Vorlage löschen, eigene Übung archivieren statt löschen, Medienlimit, Undo), Backup ohne Medien-Blobs.
 - **E2E:** Startplan → Vorlagen/Kalender, Quick Training → Sätze → Neuladen während des Trainings → Beenden → Verlauf/Dashboard, Bibliothek (Suche, Details, Verlauf, fehlende Medien), eigene Übung mit Validierung, Generator → Vorlage, Kalender-Pause, **kein horizontales Überlaufen** aller neuen Seiten im Mobil-Viewport.
 
-### Ab V4 zusätzlich geplant
-Rekordberechnung, Zeitzonen, Einheiten, Migrationen v1→vN mit Echtdaten-Fixtures, Health-Import (große Dateien, Duplikate), Backup/Restore, KI-Action-Validierung (manipulierte Antworten, unzulässige Aktionen), Performance (große Historien, 3D-Speicher).
+### V4-Abdeckung
+- **Unit:** Zeiträume und Buckets (Tag/Woche/Monat), Übersicht mit `null` statt 0, Belastung (sRPE, unbekannt ≠ 0), Muskelverteilung, Outdoor-Strecke ohne Doppelzählung, Heatmap; Rekorde (Wdh./Haltezeit/Zusatzgewicht, Neuberechnung nach Korrektur, manuelle Rekorde); Ziele (Validierung, Fortschritt, Zwischenziele, „keine Daten“); Rückblick (Zeiträume, Vergleich nur mit trainierten Zeiträumen); GPS (Haversine, Lücken je Quelle, Genauigkeitsfilter, Höhen-Glättung, Ausdünnen mit sichtbaren Lücken), GPX-Parser inkl. bösartiger/kaputter Dateien; CSV-Escaping inkl. Formel-Injection; Layout-Normalisierung.
+- **Integration:** Schema v3 + Migration v2→v3, GPS-Aufzeichnung (atomar anhängen, Punktlimit, Verwerfen < 2 Punkte, nur eine Aufzeichnung), GPX-Import, Ziele mit Verlauf, Backup enthält V4-Tabellen.
+- **E2E:** Analyse/Rekorde/Satzkorrektur/Rückblick mit echten Daten, Ziele (Validierung, Zwischenziel, erledigt), GPX-Import mit Strecke/Höhenprofil/Löschen, ungültige GPX-Datei, CSV-Download + Bericht, Kartenlayout speichern, kein horizontales Überlaufen aller V4-Seiten.
+
+### Ab V5 zusätzlich geplant
+ Zeitzonen, Einheiten, Migrationen v1→vN mit Echtdaten-Fixtures, Health-Import (große Dateien, Duplikate), Backup/Restore, KI-Action-Validierung (manipulierte Antworten, unzulässige Aktionen), Performance (große Historien, 3D-Speicher).
 
 ## Manuelle iPhone-Praxistests
 Automatisierte Tests in Chromium ersetzen **keine** Tests in Safari auf einem echten iPhone. Ergebnis wird im Release Report je Punkt als *bestanden / fehlgeschlagen / nicht durchgeführt* eingetragen – nie geschätzt.
@@ -43,7 +48,7 @@ Automatisierte Tests in Chromium ersetzen **keine** Tests in Safari auf einem ec
 | P11 | Pose-Erkennung, 3D-Anatomie, Charakteranimation (FPS, Wärme, Speicher) | V5/V9 |
 | P12 | Große Health-Importe | V6 |
 | P13 | Kurzbefehle, Scriptable-Widgets (Home/Sperrbildschirm), Erinnerungen | V6/V10 |
-| P14 | GPS im Vordergrund und mit gesperrtem Display | V4 |
+| P14 | GPS im Vordergrund und mit gesperrtem Display (Details: docs/TESTANLEITUNG-V4.md) | V4 |
 | P15 | Verbindung zur lokalen PC-KI | V8 |
 
 ## PC-Praxistests (Windows)

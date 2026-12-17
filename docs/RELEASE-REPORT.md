@@ -1,3 +1,59 @@
+# Release Report – V4 Performance Center
+
+| | |
+|---|---|
+| Version | 0.4.0 (V4 – Performance Center) |
+| Datum | 17.12.2026 |
+| Kanal | Development (Deployment erst nach Zustimmung) |
+| Status | **Automatisierte Tests bestanden. iPhone-Praxistests nicht durchgeführt (auch V1–V3 noch offen). Wartet auf Abnahme.** |
+
+## Implementierte Funktionen
+- **Analyse** mit Zeiträumen (7/30/90/365 Tage, Gesamt, frei), Karten für Übersicht, Verlauf, Muskelgruppen, Skills, Outdoor & Ausdauer, Belastung (Session-RPE), Trainingstage-Heatmap (12 Monate), neueste Rekorde, Ziele; Karten ein-/ausblend- und sortierbar.
+- **Rekordarchiv**: automatisch aus den besten Sätzen (Wiederholungen ohne Zusatzgewicht, Haltezeit, Zusatzgewicht × Wdh.), Verlauf je Übung, manuelle Rekorde; Korrektur eines Satzes → sofortige Neuberechnung.
+- **Satzkorrektur nach Abschluss** einer Einheit (offen seit V2).
+- **Goal Manager**: Übungs-, Häufigkeits-, Test- und eigene Ziele, Zwischenziele, optionaler Zeitrahmen ohne „verfehlt“, Verlauf, Archiv. Keine Gewichts- oder Körperziele.
+- **Rückblick** (Performance Wrapped) für Woche/Monat/Jahr, animiert, nur echte Daten; Vergleich nur, wenn der Vorzeitraum Training enthielt.
+- **Strecken & GPS**: Aufzeichnung im Vordergrund (läuft über Seitenwechsel weiter, Hinweis in der Kopfzeile, Fortsetzen nach Neuladen), GPX-Import, Streckenbild ohne Online-Karte, GPS-Lücken markiert und nicht gezählt, Höhenprofil, Anstieg/Abstieg, Tempo.
+- **Export**: CSV (Sätze, Einheiten; Excel-tauglich, Formel-Injection entschärft), JSON (Leistungsdaten), PDF-Bericht über die Druckansicht.
+
+## Abweichungen von der Roadmap (begründet)
+- **ADR-019:** eigene SVG-Diagramme statt ECharts (keine neue Abhängigkeit, ~150 KB gzip gespart).
+- **ADR-020:** PDF über „Drucken → Als PDF sichern“ statt PDF-Bibliothek.
+- **ADR-021:** Strecken **ohne Kartenhintergrund** – eine Online-Karte würde deinen Standort an einen Kachel-Server senden. Wartet auf deine Entscheidung.
+- Die Heatmap liegt in der Analyse, nicht im Trainingskalender; die Kalenderzustände (geplant/erledigt/Pause) gibt es seit V2.
+
+## Testergebnisse (17.12.2026, Windows 11)
+| Prüfung | Ergebnis |
+|---|---|
+| TypeScript strict | ✅ 0 Fehler |
+| ESLint | ✅ 0 Fehler |
+| Unit-/Integrationstests | ✅ 136/136 (davon V4: 27 Logik, 7 Datenbank, 1 Migration) |
+| E2E (Desktop + Mobil 390×844) | ✅ 44/44 |
+| Lizenzen | ✅ 12 Produktionsabhängigkeiten, keine neue |
+| npm audit (Produktion) | ✅ 0 Schwachstellen |
+| Build | ✅ |
+
+### Während der Tests gefundene und behobene Fehler
+- **GPX-Import:** Dateien mit „Smart Recording“ (ein Punkt alle 30–60 s) wurden komplett als GPS-Lücke gewertet → Strecke 0 km. Jetzt gilt für GPX 5 min als Lücke, für eigene Aufzeichnungen 30 s. Unit-Test ergänzt.
+- **Lange Strecken:** beim Ausdünnen fürs Zeichnen wären echte Lücken verschwunden → erst an Lücken teilen, dann ausdünnen. Unit-Test ergänzt.
+- **Nachtragen:** bei schnellem erneutem Aufruf blieb der alte Formularinhalt stehen (Gefahr doppelter Einträge) → Formular wird nach dem Speichern geleert.
+- Auswahl mit vielen Optionen (Zeitraum) war auf dem Handy gequetscht → umbrechend.
+- Heatmap begann auf dem Handy beim ältesten Monat → startet jetzt bei „heute“.
+- Ein Unit-Test war unter Last zeitkritisch (1 s Wartezeit) → Testumgebung auf 3 s, Verhalten unverändert.
+
+## Performance
+Start-Bundle 163 KB gzip (V3: 161 KB; +GPS-Hinweis). Jede Analyse-Seite wird erst beim Öffnen geladen (4–5 KB gzip). Statistiken werden bei jeder Anzeige aus den Einheiten berechnet; mit großen Historien (tausende Einheiten) auf dem iPhone **nicht** gemessen.
+
+## Praxistests iPhone – **nicht durchgeführt**
+Insbesondere offen: GPS-Genauigkeit und Verhalten bei gesperrtem Bildschirm (D1–D4), GPX aus der Dateien-App (D5), CSV in Numbers (E1), PDF über Drucken (E2). Automatisierte Tests laufen in Chromium, nicht in Safari.
+
+## Bekannte Grenzen
+- GPS nur bei geöffneter App; iOS kann die Ortung bei gesperrtem Bildschirm anhalten (wird als Lücke angezeigt).
+- Höhenwerte vom Handy sind oft ungenau; Anstieg wird mit 3-m-Schwelle geglättet.
+- XP erscheinen erst mit V5.
+
+---
+
 # Release Report – V2 Training Engine + V3 Übungsbibliothek
 
 | | |

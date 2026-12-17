@@ -31,7 +31,7 @@ Projektstruktur · Dev-Umgebung · Architektur · Designsystem · Logo · App-Ic
 - Workout Generator (offline, regelbasiert), Quick Training (5/10/15/20/30/x min, Ruhetag als Option), Travel Mode, Ausrüstungsverwaltung, Leistungstests (ohne Maximalzwang, Testhistorie, Intervalle).
 - Fehlende Medien sichtbar kennzeichnen.
 
-## V4 – PERFORMANCE CENTER
+## V4 – PERFORMANCE CENTER ✅ umgesetzt (0.4.0), wartet auf Abnahme – Abweichungen: ADR-019 (SVG statt ECharts), ADR-020 (PDF über Druck), ADR-021 (Strecken ohne Online-Karte)
 - Statistikzentrum mit ECharts (lazy geladen): Einheiten, Dauer, Häufigkeit, Wdh., Sätze, Haltezeiten, Volumen, Muskelgruppenverteilung, Skills, Outdoor, XP, Belastung; Zeiträume 7/30/90/365/individuell/gesamt; konfigurierbare Karten; fehlende Daten ≠ 0.
 - Rekordarchiv (Historie, manuelle Rekorde, Korrektur → Neuberechnung).
 - Kalender mit Heatmap, Nachtragen, Zuständen (geplant/erledigt/Ruhe/Krank/Urlaub).

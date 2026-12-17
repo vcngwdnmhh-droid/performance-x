@@ -11,7 +11,7 @@
 | Version | Ziel | Zweck | Daten | Status |
 |---|---|---|---|---|
 | V1 | eigene Origin (GitHub Pages / localhost) | App-Dateien, Service-Worker-Updates | keine Nutzerdaten | aktiv |
-| V4 | Kartenkachel-Anbieter (tbd, lizenzkonform) | Kartendarstellung | Kartenausschnitt (impliziert Standort) | geplant, abschaltbar |
+| V4 | Kartenkachel-Anbieter (z. B. OpenStreetMap) | optionale Karte unter Strecken | Kartenausschnitt (verrät den Standort) | **nicht umgesetzt** – Strecken werden ohne Karte gezeichnet (ADR-021); nur nach Zustimmung des Nutzers |
 | V7 | Open Food Facts API | Produktdaten per Barcode | nur der Barcode | geplant, nur auf Aktion |
 | V8 | eigener KI-Gateway im privaten Netz | lokale KI | nur ausdrücklich freigegebene Kategorien | geplant, opt-in |
 
@@ -26,6 +26,14 @@ Jede neue Verbindung: Eintrag hier, gezielte CSP-Erweiterung in `vite.config.ts`
 - **Löschen:** Vollständiges Löschen aller Daten eines Kanals nur nach Eingabe von „LÖSCHEN“.
 - **Updates** werden nur nach Bestätigung aktiviert.
 - **CI:** `npm audit --omit=dev --audit-level=high`, Lizenzprüfung der Produktionsabhängigkeiten.
+
+## Umgesetzte Maßnahmen (V2–V4)
+- **Standort (GPS):** nur nach Aktion „Aufzeichnung starten“ und Freigabe durch das Betriebssystem; nur im Vordergrund; Punkte bleiben in IndexedDB auf dem Gerät, keine Kartenkacheln, keine Übertragung.
+- **GPX-Import (nicht vertrauenswürdig):** max. 15 MB, max. 50 000 Punkte, Parsing als XML (keine Skripte), jeder Punkt per Zod geprüft, ungültige Punkte verworfen.
+- **CSV-Export:** Zellen, die eine Tabellenkalkulation als Formel deuten könnte (`= + - @`), werden entschärft (CSV-Injection).
+- **Medien eigener Übungen:** nur Bild/Video, max. 50 MB je Datei, nur lokal.
+- **Exporte und Bericht** entstehen vollständig auf dem Gerät; der PDF-Bericht wird vom Nutzer über die Druckfunktion gespeichert.
+- **Datenintegrität:** jede Schreiboperation Zod-validiert; Schreibzugriffe in Transaktionen; Nachtragen setzt das Formular nach dem Speichern zurück (keine versehentlichen Doppel-Einträge).
 
 ## Geplante Maßnahmen
 - V2+: Integritätsprüfungen für Trainingsdaten, Idempotenz-Schlüssel gegen Doppelbuchungen.

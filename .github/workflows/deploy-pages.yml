@@ -1,0 +1,77 @@
+# Deployment to GitHub Pages – ONLY started manually (Actions → "Deploy GitHub Pages" → Run workflow).
+# Layout of the single Pages site:
+#   /<repo>/          ← branch "stable"   (only after explicit release approval)
+#   /<repo>/testing/  ← branch "testing"
+#   /<repo>/dev/      ← branch "main"
+# Every channel has its own base path, service-worker scope, caches and IndexedDB.
+# Branches that do not exist yet are skipped.
+name: Deploy GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Alle Kanäle bauen
+        shell: bash
+        run: |
+          set -euo pipefail
+          REPO="${GITHUB_REPOSITORY#*/}"
+          mkdir -p site
+          build_channel () {
+            local branch="$1" mode="$2" target="$3"
+            if ! git rev-parse --verify --quiet "origin/$branch" >/dev/null; then
+              echo "Branch $branch existiert nicht – Kanal übersprungen."; return 0
+            fi
+            rm -rf "work-$branch" && git worktree add "work-$branch" "origin/$branch"
+            pushd "work-$branch" >/dev/null
+            # Base path follows the repository name.
+            sed -i "s#^VITE_BASE=/[^/]*/#VITE_BASE=/$REPO/#" ".env.$mode"
+            npm ci
+            npx tsc -b
+            npx vite build --mode "$mode"
+            popd >/dev/null
+            mkdir -p "site/$target"
+            cp -r "work-$branch/dist/." "site/$target"
+          }
+          build_channel stable pages-stable ""
+          build_channel testing pages-testing "testing"
+          build_channel main pages-dev "dev"
+          if [ -z "$(ls -A site)" ]; then echo "Nichts gebaut"; exit 1; fi
+          # Root without a stable build: simple pointer page instead of a 404.
+          if [ ! -f site/index.html ]; then
+            printf '<!doctype html><meta charset="utf-8"><title>PERFORMANCE X</title><p>Noch keine Stable-Version freigegeben. <a href="testing/">Testing</a> · <a href="dev/">Development</a></p>' > site/index.html
+          fi
+          touch site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

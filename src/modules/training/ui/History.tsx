@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { dayKey, formatDateTime } from '@/core/dates';
 import { createId } from '@/core/ids';
 import { useCompletedSessions, useSession, useTemplate } from '@/db/trainingHooks';
@@ -86,6 +86,7 @@ export function SessionDetail() {
   const navigate = useNavigate();
   const toast = useToast();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [fix, setFix] = useState<{ itemId: string; setId: string; n: number } | null>(null);
   if (s === undefined || !index || !history || tpl === undefined) return <Loading />;
   if (s === null) return <EmptyState icon="history" title="Einheit nicht gefunden">Sie wurde eventuell gelöscht.</EmptyState>;
   const sum = summarize(s);
@@ -133,8 +134,11 @@ export function SessionDetail() {
                         </p>
                         <ol className="mt-1 flex flex-col gap-0.5 text-sm text-muted">
                           {it.sets.filter((x) => x.done).map((x, i) => (
-                            <li key={x.id}>
-                              Satz {i + 1}: {setText(x, it.measure)}
+                            <li key={x.id} className="flex min-h-11 items-center gap-2">
+                              <span className="flex-1">
+                                Satz {i + 1}: {setText(x, it.measure)}
+                              </span>
+                              <IconButton icon="edit" label={`${it.exerciseName}, Satz ${i + 1} korrigieren`} onClick={() => setFix({ itemId: it.id, setId: x.id, n: i + 1 })} />
                             </li>
                           ))}
                           {!it.sets.some((x) => x.done) && <li>Kein Satz erledigt</li>}
@@ -165,6 +169,7 @@ export function SessionDetail() {
           </Card>
         </div>
       </div>
+      {fix && <FixSetDialog key={fix.setId} session={s} fix={fix} onClose={() => setFix(null)} />}
       <Dialog
         open={confirmDelete}
         onClose={() => setConfirmDelete(false)}
@@ -192,6 +197,61 @@ export function SessionDetail() {
         <p className="text-sm text-muted">Die Einheit „{s.name}“ vom {formatDateTime(s.startedAt)} wird dauerhaft gelöscht.</p>
       </Dialog>
     </div>
+  );
+}
+
+/** Correction of a completed set after the session (V4). Records are derived, so they update automatically. */
+function FixSetDialog({ session, fix, onClose }: { session: Session; fix: { itemId: string; setId: string; n: number }; onClose: () => void }) {
+  const toast = useToast();
+  const item = session.items.find((i) => i.id === fix.itemId);
+  const set = item?.sets.find((x) => x.id === fix.setId);
+  const [reps, setReps] = useState<number | null>(set?.reps ?? null);
+  const [seconds, setSeconds] = useState<number | null>(set?.seconds ?? null);
+  const [kg, setKg] = useState<number | null>(set?.weightKg ?? null);
+  const [rpe, setRpe] = useState<number | null>(set?.rpe ?? null);
+  if (!item || !set) return null;
+  const save = async (remove: boolean) => {
+    const iso = new Date().toISOString();
+    const items = session.items.map((i) =>
+      i.id !== item.id
+        ? i
+        : {
+            ...i,
+            sets: remove ? i.sets.map((x) => (x.id === set.id ? { ...x, done: false, completedAt: null } : x)) : i.sets.map((x) => (x.id === set.id ? { ...x, reps, seconds, weightKg: kg, rpe } : x)),
+          },
+    );
+    const fixed = items.map((i) => (i.id === item.id && !i.sets.some((x) => x.done) ? { ...i, status: 'skipped' as const } : i));
+    try {
+      await saveSession({ ...session, items: fixed, updatedAt: iso });
+      toast(remove ? 'Satz als nicht erledigt markiert.' : 'Satz korrigiert – Rekorde und Statistiken sind aktualisiert.', 'success');
+      onClose();
+    } catch {
+      toast('Ungültige Werte – bitte prüfen.', 'error');
+    }
+  };
+  return (
+    <Dialog
+      open
+      onClose={onClose}
+      title={`${item.exerciseName}, Satz ${fix.n} korrigieren`}
+      footer={
+        <>
+          <Button variant="ghost" onClick={() => void save(true)}>
+            Satz entfernen
+          </Button>
+          <Button icon="check" onClick={() => void save(false)}>
+            Speichern
+          </Button>
+        </>
+      }
+    >
+      <div className="grid grid-cols-2 gap-3">
+        {item.measure === 'reps' ? <NumberField label="Wiederholungen" value={reps} onChange={setReps} min={0} max={1000} /> : <NumberField label="Sekunden" value={seconds} onChange={setSeconds} min={0} max={36000} />}
+        <NumberField label="Zusatzgewicht" unit="kg" value={kg} onChange={setKg} min={0} max={500} />
+        <NumberField label="RPE (1–10)" value={rpe} onChange={setRpe} min={1} max={10} />
+      </div>
+      <p className="mt-3 text-xs text-faint">Leere Felder werden als „nicht erfasst“ gespeichert.</p>
+    </Dialog>
   );
 }
 
@@ -240,7 +300,13 @@ function Suggestions({ s, tplId, history, index }: { s: Session; tplId: string; 
 
 /* ───────────── Log a past session (Nachtrag) ───────────── */
 
+/** Every visit starts with an empty form (keyed by the navigation entry). */
 export function LogSessionPage() {
+  const location = useLocation();
+  return <LogSessionForm key={location.key} />;
+}
+
+function LogSessionForm() {
   const list = useExerciseList();
   const index = useExerciseIndex();
   const equipment = useEquipment();
@@ -272,6 +338,8 @@ export function LogSessionPage() {
     const session: Session = { ...base, name: name.trim() || 'Training', mode, date, startedAt: start.toISOString(), endedAt: end.toISOString(), status: 'completed', logged: true, items: doneItems, currentItemId: null, timer: null };
     try {
       await saveSession(session);
+      // Clear the form right away so it can never be saved twice by accident.
+      setDraft(null);
       toast('Einheit nachgetragen.', 'success');
       navigate(`/training/einheit/${session.id}`);
     } catch {

@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
 
 export function Field({ label, hint, error, children, htmlFor }: { label: string; hint?: ReactNode; error?: string | undefined; children: ReactNode; htmlFor: string }) {
@@ -58,6 +58,65 @@ export function TextField({
 }
 
 /** Numeric input that allows an empty value (null) – missing data is never coerced to 0. */
+/* ───────────── Numbers ───────────── */
+
+const fmtNum = (v: number) => String(v).replace('.', ',');
+
+/**
+ * Parses what the user typed. Pure and tolerant: "," and "." both work as
+ * decimal separator; nothing is clamped – out-of-range input is reported, so
+ * typing "1" on the way to "17" never turns into the minimum.
+ */
+export function parseNumberText(raw: string, min: number, max: number, decimals = 0): { value: number | null; error: string | null } {
+  const t = raw.trim().replace(',', '.');
+  if (t === '') return { value: null, error: null };
+  const ok = decimals > 0 ? /^\d+(\.\d*)?$/.test(t) || /^\.\d+$/.test(t) : /^\d+$/.test(t);
+  if (!ok) return { value: null, error: decimals > 0 ? 'Bitte eine Zahl eingeben (z. B. 2,5).' : 'Bitte eine ganze Zahl eingeben.' };
+  const f = 10 ** decimals;
+  const v = Math.round(Number(t) * f) / f;
+  if (v < min || v > max) return { value: null, error: `Bitte einen Wert von ${fmtNum(min)} bis ${fmtNum(max)} eingeben.` };
+  return { value: v, error: null };
+}
+
+export const formatNumberText = (v: number | null) => (v === null ? '' : fmtNum(v));
+
+/**
+ * Keeps the typed text locally and reports valid values (or null) upwards.
+ * External value changes (e.g. +/− buttons) replace the text.
+ */
+export function useNumberText(value: number | null, onChange: (v: number | null) => void, min: number, max: number, decimals = 0) {
+  const [text, setText] = useState(() => formatNumberText(value));
+  const [seen, setSeen] = useState(value);
+  const [focused, setFocused] = useState(false);
+  if (value !== seen) {
+    // Derived state: adopt values that did not come from typing in this field.
+    setSeen(value);
+    if (parseNumberText(text, min, max, decimals).value !== value) setText(formatNumberText(value));
+  }
+  const parsed = parseNumberText(text, min, max, decimals);
+  return {
+    text,
+    /** Shown only after leaving the field, never while typing. */
+    error: focused ? null : parsed.error,
+    inputProps: {
+      type: 'text' as const,
+      inputMode: decimals > 0 ? ('decimal' as const) : ('numeric' as const),
+      autoComplete: 'off',
+      value: text,
+      'aria-invalid': !focused && parsed.error !== null ? true : undefined,
+      onFocus: () => setFocused(true),
+      onBlur: () => setFocused(false),
+      onChange: (e: { target: { value: string } }) => {
+        const raw = e.target.value;
+        setText(raw);
+        const p = parseNumberText(raw, min, max, decimals);
+        // Invalid or incomplete input counts as "nicht angegeben" until it is valid.
+        onChange(p.error === null ? p.value : null);
+      },
+    },
+  };
+}
+
 export function NumberField({
   label,
   value,
@@ -67,6 +126,7 @@ export function NumberField({
   unit,
   hint,
   placeholder = '–',
+  decimals = 0,
 }: {
   label: string;
   value: number | null;
@@ -76,28 +136,15 @@ export function NumberField({
   unit?: string;
   hint?: ReactNode;
   placeholder?: string;
+  /** Allowed decimal places (e.g. 1 for kg, 2 for km). */
+  decimals?: number;
 }) {
   const id = useId();
+  const num = useNumberText(value, onChange, min, max, decimals);
   return (
-    <Field label={label} hint={hint} htmlFor={id}>
+    <Field label={label} hint={hint} htmlFor={id} error={num.error ?? undefined}>
       <div className="relative">
-        <input
-          id={id}
-          className={`${inputClass} ${unit ? 'pr-16' : ''}`}
-          type="number"
-          inputMode="numeric"
-          min={min}
-          max={max}
-          step={1}
-          placeholder={placeholder}
-          value={value ?? ''}
-          onChange={(e) => {
-            const raw = e.target.value;
-            if (raw === '') return onChange(null);
-            const n = Math.round(Number(raw));
-            if (Number.isFinite(n)) onChange(Math.min(max, Math.max(min, n)));
-          }}
-        />
+        <input id={id} className={`${inputClass} ${unit ? 'pr-16' : ''}`} placeholder={placeholder} {...num.inputProps} />
         {unit && <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-faint">{unit}</span>}
       </div>
     </Field>

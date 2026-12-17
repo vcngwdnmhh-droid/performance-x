@@ -247,8 +247,8 @@ function FixSetDialog({ session, fix, onClose }: { session: Session; fix: { item
     >
       <div className="grid grid-cols-2 gap-3">
         {item.measure === 'reps' ? <NumberField label="Wiederholungen" value={reps} onChange={setReps} min={0} max={1000} /> : <NumberField label="Sekunden" value={seconds} onChange={setSeconds} min={0} max={36000} />}
-        <NumberField label="Zusatzgewicht" unit="kg" value={kg} onChange={setKg} min={0} max={500} />
-        <NumberField label="RPE (1–10)" value={rpe} onChange={setRpe} min={1} max={10} />
+        <NumberField label="Zusatzgewicht" unit="kg" value={kg} onChange={setKg} min={0} max={500} decimals={2} />
+        <NumberField label="RPE (1–10)" value={rpe} onChange={setRpe} min={1} max={10} decimals={1} />
       </div>
       <p className="mt-3 text-xs text-faint">Leere Felder werden als „nicht erfasst“ gespeichert.</p>
     </Dialog>
@@ -392,7 +392,7 @@ function LogSessionForm() {
                   {it.sets.map((x, i) => (
                     <div key={x.id} className="grid grid-cols-2 gap-2">
                       <NumberField label={`Satz ${i + 1} ${it.measure === 'reps' ? 'Wdh.' : 'Sek.'}`} value={it.measure === 'reps' ? x.reps : x.seconds} onChange={(v) => updateSet(it.id, x.id, it.measure === 'reps' ? 'reps' : 'seconds', v)} min={0} max={it.measure === 'reps' ? 1000 : 36000} />
-                      <NumberField label="kg (opt.)" value={x.weightKg} onChange={(v) => updateSet(it.id, x.id, 'weightKg', v)} min={0} max={500} />
+                      <NumberField label="kg (opt.)" value={x.weightKg} onChange={(v) => updateSet(it.id, x.id, 'weightKg', v)} min={0} max={500} decimals={2} />
                     </div>
                   ))}
                 </div>

@@ -9,7 +9,7 @@ import { Button, ButtonLink, IconButton } from '@/ui/Button';
 import { Badge, Card, EmptyState } from '@/ui/Card';
 import { Dialog } from '@/ui/Dialog';
 import { Icon } from '@/ui/Icon';
-import { Switch } from '@/ui/Form';
+import { Switch, useNumberText } from '@/ui/Form';
 import { useToast } from '@/ui/Toast';
 import { ExerciseInfoButton, ExercisePicker } from '@/modules/exercises/ui';
 import { findAlternatives } from '@/modules/exercises/library';
@@ -349,9 +349,11 @@ function DoneSetRow({ n, set, item, mutate }: { n: number; set: SetEntry; item: 
   );
 }
 
-function QuickNumber({ label, value, onChange, min, max, step = 1, unit, big }: { label: string; value: number | null; onChange: (v: number | null) => void; min: number; max: number; step?: number; unit?: string; big?: boolean }) {
+function QuickNumber({ label, value, onChange, min, max, step = 1, unit, big, decimals = 0 }: { label: string; value: number | null; onChange: (v: number | null) => void; min: number; max: number; step?: number; unit?: string; big?: boolean; decimals?: number }) {
   const id = useId();
-  const clamp = (v: number) => Math.min(max, Math.max(min, Math.round(v / step) * step));
+  const num = useNumberText(value, onChange, min, max, decimals);
+  const f = 10 ** decimals;
+  const clamp = (v: number) => Math.min(max, Math.max(min, Math.round((Math.round(v / step) * step) * f) / f));
   return (
     <div className="flex flex-col gap-1">
       <label htmlFor={id} className="text-xs text-faint">
@@ -362,25 +364,19 @@ function QuickNumber({ label, value, onChange, min, max, step = 1, unit, big }: 
         <div className="relative flex-1">
           <input
             id={id}
-            type="number"
-            inputMode="decimal"
-            min={min}
-            max={max}
-            step={step}
-            value={value ?? ''}
             placeholder="–"
-            onChange={(e) => {
-              const raw = e.target.value.replace(',', '.');
-              if (raw === '') return onChange(null);
-              const v = Number(raw);
-              if (Number.isFinite(v)) onChange(Math.min(max, Math.max(min, v)));
-            }}
-            className={`min-h-12 w-full rounded-xl border border-line-strong bg-bg/60 px-3 text-center tabular-nums outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 ${big ? 'px-display text-2xl' : 'text-base'}`}
+            {...num.inputProps}
+            className={`min-h-12 w-full rounded-xl border border-line-strong bg-bg/60 px-3 text-center tabular-nums outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 aria-[invalid=true]:border-danger ${big ? 'px-display text-2xl' : 'text-base'}`}
           />
           {unit && <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-faint">{unit}</span>}
         </div>
         <IconButton icon="plus" label={`${label} erhöhen`} className="border border-line-strong" onClick={() => onChange(clamp((value ?? 0) + step))} />
       </div>
+      {num.error && (
+        <p className="text-xs text-danger" role="alert">
+          {num.error}
+        </p>
+      )}
     </div>
   );
 }
@@ -396,11 +392,11 @@ function DraftFields({ draft, setDraft, item, isOutdoor, more }: { draft: Draft;
         ) : (
           <QuickNumber big label={item.perSide ? 'Sekunden je Seite' : 'Sekunden'} value={draft.seconds} onChange={(v) => setDraft({ ...draft, seconds: v === null ? null : Math.round(v) })} min={0} max={36000} step={isOutdoor ? 60 : 5} unit="s" />
         )}
-        <QuickNumber label="Zusatzgewicht (optional)" value={draft.weightKg} onChange={(v) => setDraft({ ...draft, weightKg: v })} min={0} max={500} step={0.5} unit="kg" />
+        <QuickNumber label="Zusatzgewicht (optional)" value={draft.weightKg} onChange={(v) => setDraft({ ...draft, weightKg: v })} min={0} max={500} step={0.5} decimals={2} unit="kg" />
       </div>
       {more && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <QuickNumber label="RPE – Anstrengung 1–10 (optional)" value={draft.rpe} onChange={(v) => setDraft({ ...draft, rpe: v })} min={1} max={10} step={0.5} />
+          <QuickNumber label="RPE – Anstrengung 1–10 (optional)" value={draft.rpe} onChange={(v) => setDraft({ ...draft, rpe: v })} min={1} max={10} step={0.5} decimals={1} />
           <QuickNumber label="RIR – Wdh. in Reserve (optional)" value={draft.rir} onChange={(v) => setDraft({ ...draft, rir: v === null ? null : Math.round(v) })} min={0} max={10} />
           <label className="flex flex-col gap-1 text-xs text-faint">
             Tempo (optional, z. B. 3-1-1)
@@ -411,7 +407,7 @@ function DraftFields({ draft, setDraft, item, isOutdoor, more }: { draft: Draft;
               className="min-h-12 rounded-xl border border-line-strong bg-bg/60 px-3 text-base text-text outline-none focus:border-accent"
             />
           </label>
-          {isOutdoor && <QuickNumber label="Strecke (optional)" value={draft.distanceKm} onChange={(v) => setDraft({ ...draft, distanceKm: v })} min={0} max={1000} step={0.1} unit="km" />}
+          {isOutdoor && <QuickNumber label="Strecke (optional)" value={draft.distanceKm} onChange={(v) => setDraft({ ...draft, distanceKm: v })} min={0} max={1000} step={0.1} decimals={2} unit="km" />}
         </div>
       )}
     </div>

@@ -206,7 +206,7 @@ function ManualRecordDialog({ onClose }: { onClose: () => void }) {
         </div>
         <TextField label="Bezeichnung" value={label} onChange={setLabel} placeholder={ex?.name ?? 'z. B. Klimmzüge am Spielplatz'} maxLength={80} />
         <div className="grid grid-cols-2 gap-3">
-          <NumberField label="Wert" value={value} onChange={setValue} min={0} max={100000} />
+          <NumberField label="Wert" value={value} onChange={setValue} min={0} max={100000} decimals={2} />
           <label className="flex flex-col gap-1.5 text-sm font-medium">
             Einheit
             <select value={unit} onChange={(e) => setUnit(e.target.value as RecordUnit)} className={inputCls}>

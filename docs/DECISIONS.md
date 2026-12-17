@@ -122,3 +122,12 @@ Format: Kontext → Entscheidung → Konsequenzen. Neue Entscheidungen anhängen
 
 ## ADR-029 – Belohnungen nur kosmetisch, keine Zufallsmechanik (17.12.2026)
 **Entscheidung:** Inventar (Farben, Kopfbedeckung, Aura, Titel) wird ausschließlich durch Level, Erfolge und Skills freigeschaltet – feste, sichtbare Bedingungen. Keine Lootboxen, keine Zufallsbelohnungen, keine Käufe.
+
+## ADR-030 – Zahlenfelder ohne Sofort-Begrenzung (17.12.2026)
+**Kontext:** Nutzer-Rückmeldung: Beim Alter ließ sich auf dem Handy nur 10 oder 99 eingeben – jedes Zeichen wurde sofort auf Minimum/Maximum begrenzt („1“ → 10, „17“ → 107 → 99).
+**Entscheidung:** Zahlenfelder halten den getippten Text, prüfen ihn ohne zu verändern und zeigen eine Meldung erst beim Verlassen des Felds. Ungültiges zählt als „nicht angegeben“. Komma und Punkt sind erlaubt, wo Nachkommastellen sinnvoll sind (kg, km, RPE, Rekordwerte). Ziffernblock über `inputmode`.
+
+## ADR-031 – Einrichtung zwischenspeichern, iPhone-Speicher erklären (17.12.2026)
+**Kontext:** Nutzer-Rückmeldung: Nach dem erneuten Öffnen musste man neu anfangen. Ursachen: (1) iOS beendet Web-Apps im Hintergrund – die unfertige Einrichtung lag nur im Arbeitsspeicher; (2) auf dem iPhone haben Safari und die App vom Home-Bildschirm getrennte Speicher.
+**Entscheidung:** (1) Die Einrichtung wird nach jeder Änderung lokal gespeichert (Zod-geprüft, nach Abschluss gelöscht) und kann fortgesetzt werden. (2) In Safari auf iPhone/iPad erklärt ein Hinweis die Speichertrennung und empfiehlt, die App immer über das Home-Bildschirm-Symbol zu öffnen.
+**Konsequenzen:** Gespeicherte Profile und Trainings waren und sind dauerhaft in IndexedDB; der Hinweis verhindert, dass Daten „verschwunden“ wirken, weil sie im anderen Speicher liegen.

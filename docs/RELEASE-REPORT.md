@@ -1,3 +1,24 @@
+# Release Report – 0.5.1 (Korrekturen nach Nutzertest)
+
+| | |
+|---|---|
+| Version | 0.5.1 |
+| Datum | 17.12.2026 |
+| Anlass | Rückmeldung vom iPhone: Alter nur 10 oder 99; nach erneutem Öffnen musste man neu anfangen |
+| Status | **Automatisierte Tests bestanden (159 Unit, 60 E2E). Bestätigung auf dem iPhone ausstehend.** |
+
+## Ursachen und Behebung
+- **Alter 10/99:** Das gemeinsame Zahlenfeld begrenzte jede Eingabe sofort auf Minimum/Maximum. Jetzt freie Eingabe, Prüfung erst beim Verlassen („Bitte einen Wert von 10 bis 99 eingeben.“), Ziffernblock, Kommazahlen für kg/km/RPE (ADR-030). Gleicher Fehler im Live-Training-Zahlenfeld ebenfalls behoben; außerdem wurden Kommawerte (2,5 kg) dort bisher gerundet.
+- **Neu anfangen müssen:** (1) Die unfertige Einrichtung lag nur im Arbeitsspeicher – wird jetzt laufend gespeichert und lässt sich fortsetzen. (2) Auf dem iPhone speichern Safari und die Home-Bildschirm-App getrennt; ein Hinweis erklärt das in Safari (ADR-031). Abgeschlossene Profile und Trainings wurden schon vorher dauerhaft gespeichert (E2E: Neuladen nach Einrichtung).
+
+## Tests
+Neu: Zahlenfeld (Unit + Komponententest „17 bei Minimum 10“), Einrichtungs-Entwurf (speichern, fortsetzen, kaputte Daten), iPhone-Erkennung, E2E: Alter tippen, Fortsetzen nach Neuladen, Hinweis bei iPhone-Safari. Gesamt: 159/159 Unit, 60/60 E2E, Lizenzen ok, 0 Schwachstellen.
+
+## Nicht geprüft
+Auf einem echten iPhone (Safari/Home-Bildschirm) noch nicht getestet.
+
+---
+
 # Release Report – V5 RPG-System
 
 | | |

@@ -2,6 +2,13 @@
 
 Format angelehnt an „Keep a Changelog“. Versionen: 0.x = Entwicklungsversionen V1–V9, 1.0.0 = V10 Final Release.
 
+## [0.5.1] – 2026-12-17 – Korrekturen nach Nutzertest
+### Behoben
+- Alter (und alle anderen Zahlenfelder) ließ sich auf dem Handy nicht frei eingeben – es sprang auf 10 oder 99. Jetzt freie Eingabe, Prüfung beim Verlassen des Felds, Kommazahlen wo sinnvoll (z. B. 2,5 kg).
+- Unfertige Einrichtung ging verloren, wenn das iPhone die App im Hintergrund schloss. Sie wird jetzt laufend gespeichert und lässt sich fortsetzen.
+### Neu
+- Hinweis in Safari auf iPhone/iPad: Safari und die App auf dem Home-Bildschirm speichern getrennt – immer über das Symbol öffnen.
+
 ## [0.5.0] – 2026-12-17 – V5 RPG-System
 ### Neu
 - **XP-Ledger** mit eindeutigen Quellen (keine Doppelbuchung), sichtbarer Verlauf mit Begründung, Korrekturen und Stornierungen; Level, Ränge (Rookie … Ascendant), Level-Historie und Level-up-Feier.

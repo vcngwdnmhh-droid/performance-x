@@ -135,5 +135,11 @@ Legende: [x] erledigt & getestet · [~] erledigt, Praxistest ausstehend · [ ] o
 - [x] 54 E2E-Tests (27 Szenarien × Desktop/Mobil)
 - [ ] iPhone-Praxistests (docs/TESTANLEITUNG-V5.md)
 
+## Korrekturen 0.5.1 (Nutzertest auf dem iPhone)
+- [x] Zahlenfelder: freie Eingabe ohne Sofort-Begrenzung, Meldung beim Verlassen, Kommazahlen (ADR-030)
+- [x] Einrichtung wird laufend gespeichert und lässt sich fortsetzen (ADR-031)
+- [x] Hinweis auf getrennte Speicher Safari ↔ Home-Bildschirm-App (ADR-031)
+- [~] Bestätigung auf dem iPhone durch den Nutzer ausstehend
+
 ## V6 – Health Center — Status: nicht begonnen (wartet auf Freigabe von V5)
 Aufgaben siehe ROADMAP.md → V6.

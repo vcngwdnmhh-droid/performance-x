@@ -8,6 +8,7 @@ import { Icon } from '@/ui/Icon';
 import { useToast } from '@/ui/Toast';
 import { levelForXp, rankForLevel } from '@/modules/rpg/progression';
 import { useTotalXp } from '@/db/rpgHooks';
+import { IosStorageHint } from '@/ui/IosStorageHint';
 import { moveItem, normalizeLayout, setVisibility } from './layout';
 import { WIDGET_IDS, widgetById, type WidgetContext } from './widgets';
 import type { DashboardItem } from '@/validation/settings';
@@ -63,6 +64,7 @@ export function Dashboard() {
 
   return (
     <div>
+      <IosStorageHint className="mb-6" />
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div className="px-rise">
           <p className="px-eyebrow mb-2">{formatLongDate(now)}</p>

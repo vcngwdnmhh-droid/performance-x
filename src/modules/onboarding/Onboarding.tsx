@@ -10,6 +10,8 @@ import { requestPersistentStorage } from '@/db/storage';
 import { emptyProfileInput, labelOf, EQUIPMENT, TRAINING_GOALS, WORKLOAD_LEVELS, type ProfileInput } from '@/validation/profile';
 import { AboutSection, BaselineSection, GoalsSection, TrainingSection, PRIORITY_RANK } from '@/modules/profile/ProfileFields';
 import { readProfileFile } from '@/modules/profile/importProfileFile';
+import { clearOnboardingDraft, readOnboardingDraft, saveOnboardingDraft, type OnboardingDraft } from '@/db/onboardingDraft';
+import { IosStorageHint } from '@/ui/IosStorageHint';
 
 const STEPS = [
   { id: 'about', title: 'Über dich', subtitle: 'Damit PERFORMANCE X zu deinem Alltag passt.' },
@@ -19,7 +21,7 @@ const STEPS = [
   { id: 'summary', title: 'Bereit', subtitle: 'Prüfe deine Angaben. Alles bleibt später änderbar.' },
 ] as const;
 
-function Welcome({ onStart, onImport }: { onStart: () => void; onImport: (file: File) => void }) {
+function Welcome({ onStart, onImport, resume, onResume }: { onStart: () => void; onImport: (file: File) => void; resume: OnboardingDraft | null; onResume: () => void }) {
   const fileRef = useRef<HTMLInputElement>(null);
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-6 py-[max(2rem,env(safe-area-inset-top))] text-center">
@@ -36,9 +38,15 @@ function Welcome({ onStart, onImport }: { onStart: () => void; onImport: (file: 
       <p className="px-rise mt-8 max-w-sm text-sm text-muted" style={{ animationDelay: '240ms' }}>
         Dein persönliches Trainingssystem. Keine Konten, keine Werbung, keine Abos – alle Daten bleiben lokal auf diesem Gerät.
       </p>
+      <IosStorageHint className="mt-8 max-w-sm" />
       <div className="px-rise mt-10 flex w-full max-w-xs flex-col gap-3" style={{ animationDelay: '320ms' }}>
-        <Button onClick={onStart} iconRight="chevronRight" block>
-          Einrichtung starten
+        {resume && (
+          <Button onClick={onResume} iconRight="chevronRight" block>
+            Einrichtung fortsetzen ({resume.step + 1}/{STEPS.length})
+          </Button>
+        )}
+        <Button variant={resume ? 'secondary' : 'primary'} onClick={onStart} iconRight={resume ? undefined : 'chevronRight'} block>
+          {resume ? 'Neu beginnen' : 'Einrichtung starten'}
         </Button>
         <Button variant="ghost" icon="upload" onClick={() => fileRef.current?.click()} block>
           Profil aus Datei importieren
@@ -102,6 +110,26 @@ export function Onboarding() {
   const [nameError, setNameError] = useState<string>();
   const [saving, setSaving] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const [saved, setSaved] = useState<OnboardingDraft | null>(null);
+
+  // Restore an unfinished setup (e.g. after iOS closed the app in the background).
+  useEffect(() => {
+    let alive = true;
+    readOnboardingDraft()
+      .then((d) => {
+        if (alive) setSaved(d);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // Save every change of a started setup immediately.
+  useEffect(() => {
+    if (!started) return;
+    saveOnboardingDraft(step, draft).catch(() => undefined);
+  }, [started, step, draft]);
 
   const current = STEPS[step] ?? STEPS[0];
 
@@ -140,6 +168,7 @@ export function Onboarding() {
     setSaving(true);
     try {
       await saveProfile(draft);
+      await clearOnboardingDraft().catch(() => undefined);
       await updateSettings({});
       void requestPersistentStorage();
     } catch (e) {
@@ -149,7 +178,26 @@ export function Onboarding() {
     }
   };
 
-  if (!started) return <Welcome onStart={() => setStarted(true)} onImport={(f) => void handleImport(f)} />;
+  if (!started)
+    return (
+      <Welcome
+        resume={saved}
+        onResume={() => {
+          if (!saved) return;
+          setDraft(saved.draft);
+          setStep(Math.min(saved.step, STEPS.length - 1));
+          setStarted(true);
+        }}
+        onStart={() => {
+          void clearOnboardingDraft().catch(() => undefined);
+          setSaved(null);
+          setDraft(emptyProfileInput());
+          setStep(0);
+          setStarted(true);
+        }}
+        onImport={(f) => void handleImport(f)}
+      />
+    );
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">

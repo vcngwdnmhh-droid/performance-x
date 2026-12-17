@@ -12,6 +12,7 @@ import type {
   TestResult,
   WorkoutTemplate,
 } from '@/validation/training';
+import type { Goal, ManualRecord, Track } from '@/validation/performance';
 
 export interface MetaEntry {
   key: string;
@@ -39,6 +40,10 @@ export class PxDatabase extends Dexie {
   calendarEvents!: EntityTable<CalendarEvent, 'id'>;
   testResults!: EntityTable<TestResult, 'id'>;
   changeLog!: EntityTable<ChangeLogEntry, 'id'>;
+  // V4 (schema v3)
+  goals!: EntityTable<Goal, 'id'>;
+  manualRecords!: EntityTable<ManualRecord, 'id'>;
+  tracks!: EntityTable<Track, 'id'>;
 
   constructor(name: string) {
     super(name);
@@ -58,11 +63,17 @@ export class PxDatabase extends Dexie {
       testResults: 'id, testId, date',
       changeLog: 'id, at, targetId',
     });
+    // V4 – additive only: goals, manual records and GPS/GPX tracks.
+    this.version(3).stores({
+      goals: 'id, status, updatedAt',
+      manualRecords: 'id, exerciseId, date',
+      tracks: 'id, sessionId, startedAt, recording',
+    });
   }
 }
 
 /** One database per release channel – development data never touches stable data. */
 export const DB_NAME = `performance-x-${APP_CHANNEL}`;
-export const DB_SCHEMA_VERSION = 2;
+export const DB_SCHEMA_VERSION = 3;
 
 export const db = new PxDatabase(DB_NAME);

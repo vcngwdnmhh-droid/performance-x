@@ -17,12 +17,14 @@ describe('database', () => {
     expect(DB_NAME).toBe('performance-x-development');
   });
 
-  it('opens schema v2 with the expected tables', async () => {
-    expect(db.verno).toBe(2);
+  it('opens schema v3 with the expected tables', async () => {
+    expect(db.verno).toBe(3);
     expect(db.tables.map((t) => t.name).sort()).toEqual([
       'calendarEvents',
       'changeLog',
       'customExercises',
+      'goals',
+      'manualRecords',
       'media',
       'meta',
       'plans',
@@ -31,10 +33,41 @@ describe('database', () => {
       'settings',
       'templates',
       'testResults',
+      'tracks',
     ]);
   });
 
-  it('migrates a v1 database to v2 without losing data', async () => {
+  it('migrates a v2 database to v3 without losing training data', async () => {
+    const name = 'px-migration-test-v3';
+    const v2 = new Dexie(name);
+    v2.version(1).stores({ profiles: 'id', settings: 'id', meta: 'key' });
+    v2.version(2).stores({
+      customExercises: 'id, archived, updatedAt',
+      media: 'id, exerciseId',
+      templates: 'id, updatedAt',
+      plans: 'id',
+      sessions: 'id, status, date, startedAt, templateId',
+      calendarEvents: 'id, type',
+      testResults: 'id, testId, date',
+      changeLog: 'id, at, targetId',
+    });
+    await v2.open();
+    await v2.table('sessions').put({ id: 's1', status: 'completed', date: '2026-12-01', startedAt: '2026-12-01T10:00:00.000Z', templateId: null });
+    await v2.table('meta').put({ key: 'activePlanId', value: 'p1' });
+    v2.close();
+
+    const v3 = new PxDatabase(name);
+    await v3.open();
+    expect(v3.verno).toBe(3);
+    expect((await v3.sessions.get('s1'))?.date).toBe('2026-12-01');
+    expect((await v3.meta.get('activePlanId'))?.value).toBe('p1');
+    expect(await v3.goals.count()).toBe(0);
+    expect(await v3.tracks.count()).toBe(0);
+    v3.close();
+    await Dexie.delete(name);
+  });
+
+  it('migrates a v1 database to the current schema without losing data', async () => {
     const name = 'px-migration-test';
     const v1 = new Dexie(name);
     v1.version(1).stores({ profiles: 'id', settings: 'id', meta: 'key' });
@@ -45,7 +78,7 @@ describe('database', () => {
 
     const v2 = new PxDatabase(name);
     await v2.open();
-    expect(v2.verno).toBe(2);
+    expect(v2.verno).toBe(3);
     expect((await v2.profiles.get('primary'))?.name).toBe('Alt');
     expect((await v2.meta.get('x'))?.value).toBe('1');
     expect(await v2.sessions.count()).toBe(0);
@@ -122,7 +155,7 @@ describe('backup & reset', () => {
     await updateSettings({ accent: 'cyan' });
     const backup = await createBackup(new Date('2026-03-01T00:00:00Z'));
     expect(backup.format).toBe(BACKUP_FORMAT);
-    expect(backup.dbSchemaVersion).toBe(2);
+    expect(backup.dbSchemaVersion).toBe(3);
     expect(backup.exportedAt).toBe('2026-03-01T00:00:00.000Z');
     expect(Object.keys(backup.tables).sort()).toEqual(db.tables.map((t) => t.name).sort());
     expect(backup.tables.profiles).toHaveLength(1);

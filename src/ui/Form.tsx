@@ -1,0 +1,216 @@
+import { useId, type ReactNode } from 'react';
+import { Icon } from './Icon';
+
+export function Field({ label, hint, error, children, htmlFor }: { label: string; hint?: ReactNode; error?: string | undefined; children: ReactNode; htmlFor: string }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={htmlFor} className="text-sm font-medium text-text/90">
+        {label}
+      </label>
+      {children}
+      {hint && !error && <p className="text-xs text-faint">{hint}</p>}
+      {error && (
+        <p className="text-xs text-danger" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+const inputClass =
+  'min-h-12 w-full rounded-2xl border border-line-strong bg-bg/60 px-4 text-text placeholder:text-faint outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30';
+
+export function TextField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  hint,
+  error,
+  maxLength,
+  autoComplete = 'off',
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  hint?: ReactNode;
+  error?: string | undefined;
+  maxLength?: number;
+  autoComplete?: string;
+}) {
+  const id = useId();
+  return (
+    <Field label={label} hint={hint} error={error} htmlFor={id}>
+      <input
+        id={id}
+        className={inputClass}
+        value={value}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        autoComplete={autoComplete}
+        aria-invalid={error ? true : undefined}
+        onChange={(e) => onChange(e.target.value)}
+      />
+    </Field>
+  );
+}
+
+/** Numeric input that allows an empty value (null) – missing data is never coerced to 0. */
+export function NumberField({
+  label,
+  value,
+  onChange,
+  min,
+  max,
+  unit,
+  hint,
+  placeholder = '–',
+}: {
+  label: string;
+  value: number | null;
+  onChange: (v: number | null) => void;
+  min: number;
+  max: number;
+  unit?: string;
+  hint?: ReactNode;
+  placeholder?: string;
+}) {
+  const id = useId();
+  return (
+    <Field label={label} hint={hint} htmlFor={id}>
+      <div className="relative">
+        <input
+          id={id}
+          className={`${inputClass} ${unit ? 'pr-16' : ''}`}
+          type="number"
+          inputMode="numeric"
+          min={min}
+          max={max}
+          step={1}
+          placeholder={placeholder}
+          value={value ?? ''}
+          onChange={(e) => {
+            const raw = e.target.value;
+            if (raw === '') return onChange(null);
+            const n = Math.round(Number(raw));
+            if (Number.isFinite(n)) onChange(Math.min(max, Math.max(min, n)));
+          }}
+        />
+        {unit && <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-faint">{unit}</span>}
+      </div>
+    </Field>
+  );
+}
+
+/** Stepper for small required integers (e.g. sessions per week). */
+export function Stepper({ label, value, onChange, min, max, unit, step = 1 }: { label: string; value: number; onChange: (v: number) => void; min: number; max: number; unit?: string; step?: number }) {
+  const id = useId();
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span id={id} className="text-sm font-medium text-text/90">
+        {label}
+      </span>
+      <div className="flex items-center gap-2" role="group" aria-labelledby={id}>
+        <button
+          type="button"
+          className="size-12 rounded-2xl border border-line-strong bg-bg/60 text-xl text-muted transition hover:text-text active:scale-95 disabled:opacity-30"
+          onClick={() => onChange(Math.max(min, value - step))}
+          disabled={value <= min}
+          aria-label={`${label} verringern`}
+        >
+          −
+        </button>
+        <output className="min-w-24 flex-1 text-center" aria-live="polite">
+          <span className="px-display text-3xl">{value}</span>
+          {unit && <span className="ml-1.5 text-sm text-muted">{unit}</span>}
+        </output>
+        <button
+          type="button"
+          className="size-12 rounded-2xl border border-line-strong bg-bg/60 text-xl text-muted transition hover:text-text active:scale-95 disabled:opacity-30"
+          onClick={() => onChange(Math.min(max, value + step))}
+          disabled={value >= max}
+          aria-label={`${label} erhöhen`}
+        >
+          +
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function Segmented<T extends string>({ label, options, value, onChange }: { label: string; options: readonly { id: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+  return (
+    <div role="radiogroup" aria-label={label} className="grid auto-cols-fr grid-flow-col gap-1 rounded-2xl border border-line bg-bg/60 p-1">
+      {options.map((o) => {
+        const active = o.id === value;
+        return (
+          <button
+            key={o.id}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            onClick={() => onChange(o.id)}
+            className={`min-h-11 rounded-xl px-2 text-sm font-semibold transition ${active ? 'bg-accent text-accent-ink shadow-[0_6px_20px_-8px_var(--px-glow)]' : 'text-muted hover:text-text'}`}
+          >
+            {o.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function ChipGroup<T extends string>({ label, options, selected, onToggle }: { label: string; options: readonly { id: T; label: string }[]; selected: readonly T[]; onToggle: (id: T) => void }) {
+  return (
+    <fieldset>
+      <legend className="mb-2 text-sm font-medium text-text/90">{label}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => {
+          const on = selected.includes(o.id);
+          return (
+            <button
+              key={o.id}
+              type="button"
+              aria-pressed={on}
+              onClick={() => onToggle(o.id)}
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm transition active:scale-95 ${on ? 'border-accent bg-accent/15 text-text' : 'border-line-strong bg-bg/50 text-muted hover:text-text'}`}
+            >
+              {on && <Icon name="check" size={16} />}
+              {o.label}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+export function Switch({ label, description, checked, onChange }: { label: string; description?: string; checked: boolean; onChange: (v: boolean) => void }) {
+  const id = useId();
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <div>
+        <label htmlFor={id} className="text-sm font-medium text-text/90">
+          {label}
+        </label>
+        {description && <p className="text-xs text-faint">{description}</p>}
+      </div>
+      <button
+        id={id}
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        onClick={() => onChange(!checked)}
+        className={`relative h-8 w-14 shrink-0 rounded-full transition ${checked ? 'bg-accent' : 'bg-surface-2 ring-1 ring-line-strong'}`}
+      >
+        <span className={`absolute top-1 size-6 rounded-full bg-white shadow transition-all ${checked ? 'left-7' : 'left-1'}`} />
+      </button>
+    </div>
+  );
+}
+
+export function toggleIn<T>(list: readonly T[], item: T): T[] {
+  return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
+}

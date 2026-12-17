@@ -1,0 +1,220 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow-condensed/latin-500.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+
+/*
+ * PERFORMANCE X design tokens.
+ * Theme and accent are switched through data attributes on <html>
+ * (data-theme, data-accent, data-motion) – see src/app/useApplyAppearance.ts.
+ */
+:root {
+  --px-bg: #03050a;
+  --px-bg-2: #070c18;
+  --px-surface: #0b1222;
+  --px-surface-2: #101a30;
+  --px-line: rgb(120 150 220 / 0.12);
+  --px-line-strong: rgb(120 150 220 / 0.24);
+  --px-text: #eef3ff;
+  --px-muted: #93a3c4;
+  --px-faint: #5d6b8a;
+  --px-accent: #2f7bff;
+  --px-accent-2: #6fe0ff;
+  --px-accent-ink: #ffffff;
+  --px-success: #34d399;
+  --px-warning: #fbbf24;
+  --px-danger: #f87171;
+  --px-glow: rgb(47 123 255 / 0.35);
+  color-scheme: dark;
+}
+
+[data-theme='midnight'] {
+  --px-bg: #020617;
+  --px-bg-2: #06102a;
+  --px-surface: #0a1634;
+  --px-surface-2: #0f1f45;
+  --px-line: rgb(130 160 255 / 0.14);
+  --px-line-strong: rgb(130 160 255 / 0.28);
+}
+
+[data-theme='oled'] {
+  --px-bg: #000000;
+  --px-bg-2: #000000;
+  --px-surface: #07090f;
+  --px-surface-2: #0d111b;
+  --px-line: rgb(255 255 255 / 0.09);
+  --px-line-strong: rgb(255 255 255 / 0.18);
+}
+
+[data-accent='cyan'] {
+  --px-accent: #06b6d4;
+  --px-accent-2: #7cf3ff;
+  --px-accent-ink: #001318;
+  --px-glow: rgb(6 182 212 / 0.35);
+}
+[data-accent='violet'] {
+  --px-accent: #7c5cff;
+  --px-accent-2: #c3b5ff;
+  --px-glow: rgb(124 92 255 / 0.35);
+}
+[data-accent='emerald'] {
+  --px-accent: #10b981;
+  --px-accent-2: #8df5cf;
+  --px-accent-ink: #00140d;
+  --px-glow: rgb(16 185 129 / 0.32);
+}
+[data-accent='ice'] {
+  --px-accent: #9fc3ff;
+  --px-accent-2: #ffffff;
+  --px-accent-ink: #04112b;
+  --px-glow: rgb(159 195 255 / 0.3);
+}
+
+@theme inline {
+  --color-bg: var(--px-bg);
+  --color-bg-2: var(--px-bg-2);
+  --color-surface: var(--px-surface);
+  --color-surface-2: var(--px-surface-2);
+  --color-line: var(--px-line);
+  --color-line-strong: var(--px-line-strong);
+  --color-text: var(--px-text);
+  --color-muted: var(--px-muted);
+  --color-faint: var(--px-faint);
+  --color-accent: var(--px-accent);
+  --color-accent-2: var(--px-accent-2);
+  --color-accent-ink: var(--px-accent-ink);
+  --color-success: var(--px-success);
+  --color-warning: var(--px-warning);
+  --color-danger: var(--px-danger);
+  --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--px-bg);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background:
+      radial-gradient(120% 60% at 80% -10%, rgb(47 123 255 / 0.12), transparent 60%),
+      radial-gradient(80% 50% at -10% 0%, rgb(20 80 255 / 0.08), transparent 55%),
+      var(--px-bg);
+    background-attachment: fixed;
+    color: var(--px-text);
+    font-family: var(--font-sans);
+    font-feature-settings: 'tnum' 1;
+    overscroll-behavior-y: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--px-accent-2);
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+  ::selection {
+    background: var(--px-glow);
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  /* iOS zooms into inputs below 16px. */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+@layer components {
+  .px-card {
+    position: relative;
+    border-radius: 22px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--px-surface-2) 70%, transparent), var(--px-surface));
+    border: 1px solid var(--px-line);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.04) inset,
+      0 18px 40px -24px rgb(0 0 0 / 0.8);
+  }
+  .px-eyebrow {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--px-muted);
+  }
+  .px-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+  .px-gradient-text {
+    background: linear-gradient(90deg, var(--px-accent), var(--px-accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .px-safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .px-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@keyframes px-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes px-sheen {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+.px-rise {
+  animation: px-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Animations off: user setting or OS-level reduced motion. */
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-motion='system'] *,
+  [data-motion='system'] *::before,
+  [data-motion='system'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Card style "Kompakt" */
+[data-cards='solid'] .px-card {
+  background: var(--px-surface);
+  border-radius: 16px;
+  box-shadow: none;
+}

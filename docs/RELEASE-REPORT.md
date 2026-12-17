@@ -4,7 +4,7 @@
 |---|---|
 | Version | 0.5.0 (V5 – RPG-System) |
 | Datum | 17.12.2026 |
-| Kanal | Development (Deployment erst nach Zustimmung) |
+| Kanal | Development – veröffentlicht unter https://vcngwdnmhh-droid.github.io/performance-x/dev/ (nach Zustimmung) |
 | Status | **Automatisierte Tests bestanden. iPhone-Praxistests nicht durchgeführt (V1–V5 offen). Wartet auf Abnahme.** |
 
 ## Implementierte Funktionen
@@ -39,6 +39,9 @@
 
 ## Performance
 Start-Bundle 163 KB gzip (unverändert gegenüber V4 bis auf ~1 KB). Der XP-Abgleich läuft nach dem ersten Anzeigen im Hintergrund (eigener Chunk). 3D nur auf Charakterseiten; Bildrate/Wärme auf dem iPhone **nicht gemessen**.
+
+## Live-Prüfung Development (17.12.2026, nach Deployment)
+Chromium (Playwright, Software-WebGL) gegen die Dev-Seite: Version 0.5.0, Service Worker aktiv, 62 Dateien vorab gespeichert (inkl. 3D-Modul). **Offline:** Einheit nachtragen, XP-Buchung („Erster Schritt“) und 3D-Charakter funktionieren ohne Netz. Keine Konsolenfehler. Safari/iPhone damit **nicht** geprüft.
 
 ## Praxistests iPhone – **nicht durchgeführt**
 Offen: R1–R10 (docs/TESTANLEITUNG-V5.md), insbesondere 3D-Flüssigkeit und Wärme (P11), sowie alle Praxistests aus V1–V4.

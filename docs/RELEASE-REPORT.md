@@ -52,6 +52,9 @@ ADR-011 bis ADR-018 in docs/DECISIONS.md: gemeinsames Release, Übungsdaten als 
 - Start-Bundle 161 KB gzip (V1: 153 KB). Die Übungsbibliothek (35 KB gzip) wird erst mit den Trainingsseiten geladen; jede Trainingsseite 3–7 KB gzip.
 - Zunächst lag die Bibliothek im Start-Bundle (194 KB gzip) – durch Aufteilen der Hooks/Kalenderlogik behoben.
 
+## Live-Prüfung Development (17.12.2026, nach Deployment)
+Mit Chromium (Playwright) gegen https://vcngwdnmhh-droid.github.io/performance-x/dev/: neue Version ausgeliefert, Service Worker aktiv, 35 Dateien vorab gespeichert, keine Konsolenfehler. **Offline:** App-Start, Einrichtung und Übungsbibliothek (nachgeladener Teil) funktionieren ohne Netz. Safari/iPhone damit **nicht** geprüft.
+
 ## Praxistests iPhone – **nicht durchgeführt**
 Keiner der Punkte aus docs/TESTANLEITUNG-V2-V3.md wurde auf einem echten iPhone getestet. Besonders offen: Timer nach Sperren (B3), Wiederherstellung nach App-Schließen (B4), Signalton im Hintergrund (B6), Wake Lock (B7), Foto-Upload aus der Mediathek (D3). Automatisierte Tests laufen in Chromium, nicht in Safari.
 Die V1-Praxistests P1–P8 stehen ebenfalls noch aus.

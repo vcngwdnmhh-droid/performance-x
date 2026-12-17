@@ -10,7 +10,7 @@ Format angelehnt an „Keep a Changelog“. Versionen: 0.x = Entwicklungsversion
 - **Fortschrittsvorschläge** nach der Einheit (konservativ, nur mit Bestätigung, Änderungsprotokoll mit Rückgängig).
 - **Kalender:** Monatsansicht, Pausen (Krankheit/Urlaub/Pause), Verschieben, Auslassen, Zusatztraining.
 - **Verlauf:** Einheiten mit Details, Löschen, Nachtragen vergangener Einheiten.
-- **Übungsbibliothek:** 312 Übungen mit Ausführung, Fehlern, Sicherheit, Muskeln, Ausrüstung und Progressionsketten; Suche (DE/EN, umlauttolerant) und Filter; eigene Übungen mit Fotos/Videos (lokal).
+- **Übungsbibliothek:** 311 Übungen mit Ausführung, Fehlern, Sicherheit, Muskeln, Ausrüstung und Progressionsketten; Suche (DE/EN, umlauttolerant) und Filter; eigene Übungen mit Fotos/Videos (lokal).
 - **Programme** (8), **Workout Generator** mit Travel Mode, **Quick Training**, freiwillige **Leistungstests** ohne Maximalzwang.
 - Dashboard-Karten „Nächstes Training“, „Diese Woche“, „Trainingsserie“, „Letzte Einheiten“ zeigen echte Daten.
 - Datenbank-Schema v2 (8 neue Tabellen), verlustfreie Migration von v1.

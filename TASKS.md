@@ -69,7 +69,7 @@ Legende: [x] erledigt & getestet · [~] erledigt, Praxistest ausstehend · [ ] o
 - [ ] Rekorde aus echten Sätzen → mit V4 (Performance Center)
 
 ### Bibliothek & Programme (V3)
-- [x] 312 Übungen mit allen Pflichtfeldern, Progressionsketten, Schema-Test
+- [x] 311 Übungen mit allen Pflichtfeldern, Progressionsketten, Schema-Test
 - [x] Suche (DE/EN, Umlaute), Filter (Kategorie, Muskel, Schwierigkeit, Messung, Ausrüstung, eigene)
 - [x] Persönlicher Verlauf je Übung, Hinweis auf fehlende Medien
 - [x] Eigene Übungen mit Fotos/Videos (lokal, 50 MB), Löschen mit Referenzschutz (Archiv)

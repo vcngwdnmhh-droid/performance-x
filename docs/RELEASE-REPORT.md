@@ -14,7 +14,7 @@
 - **Fortschrittsvorschläge** nach dem Training (konservativ, ADR-014), nur per „Übernehmen“, Änderungsprotokoll mit Rückgängig.
 - **Kalender** (Monat): Pausen (Krankheit/Urlaub/Pause), Verschieben, Auslassen, Zusatztraining, Start aus dem Kalender.
 - **Verlauf**: Liste mit Suche, Details, Löschen, Nachtragen vergangener Einheiten.
-- **Übungsbibliothek**: 312 Übungen (Ausführung, Fehler, Sicherheit, Muskeln, Ausrüstung, Schwierigkeit, Progressionsketten), Suche DE/EN, Filter, persönlicher Verlauf je Übung, eigene Übungen mit Fotos/Videos (lokal), Löschen mit Referenzschutz.
+- **Übungsbibliothek**: 311 Übungen (Ausführung, Fehler, Sicherheit, Muskeln, Ausrüstung, Schwierigkeit, Progressionsketten), Suche DE/EN, Filter, persönlicher Verlauf je Übung, eigene Übungen mit Fotos/Videos (lokal), Löschen mit Referenzschutz.
 - **Programme** (8), **Workout Generator** mit Travel Mode, **Quick Training** (5–30 min), freiwillige **Leistungstests** ohne Maximalzwang.
 - Dashboard: Nächstes Training, Diese Woche, Trainingsserie (Pausen neutral), Letzte Einheiten mit echten Daten.
 

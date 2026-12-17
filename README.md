@@ -4,7 +4,7 @@
 
 Persönliches Fitness-, Gesundheits- und Calisthenics-System als Progressive Web App – für iPhone und PC, ohne Abo, ohne Konto, ohne Werbung, ohne Tracker. Alle persönlichen Daten bleiben lokal auf dem Gerät.
 
-> **Status:** V2 Training Engine + V3 Übungsbibliothek (0.3.0, in Abnahme): Startplan, Live-Training mit Timern, Kalender, Verlauf, 312 Übungen, Programme, Generator. Statistiken, RPG, Health, Ernährung, KI und 3D folgen in V4–V10, siehe [ROADMAP.md](ROADMAP.md) und [TASKS.md](TASKS.md).
+> **Status:** V2 Training Engine + V3 Übungsbibliothek (0.3.0, in Abnahme): Startplan, Live-Training mit Timern, Kalender, Verlauf, 311 Übungen, Programme, Generator. Statistiken, RPG, Health, Ernährung, KI und 3D folgen in V4–V10, siehe [ROADMAP.md](ROADMAP.md) und [TASKS.md](TASKS.md).
 
 ## Schnellstart (PC)
 

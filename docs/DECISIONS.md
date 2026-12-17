@@ -53,7 +53,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Neue Entscheidungen anhängen
 **Konsequenzen:** Ein Release Report und eine Testanleitung für beide Versionen.
 
 ## ADR-012 – Übungsdaten als typisierte Module statt JSON (17.12.2026)
-**Entscheidung:** Die 312 eingebauten Übungen liegen als TypeScript-Familien (`src/modules/exercises/data/*`) mit einem Builder vor, der leichter/schwerer aus der Reihenfolge ableitet. Ein Schema-Test prüft jeden Datensatz (Zod), eindeutige IDs/Namen und alle Referenzen.
+**Entscheidung:** Die 311 eingebauten Übungen liegen als TypeScript-Familien (`src/modules/exercises/data/*`) mit einem Builder vor, der leichter/schwerer aus der Reihenfolge ableitet. Ein Schema-Test prüft jeden Datensatz (Zod), eindeutige IDs/Namen und alle Referenzen.
 **Konsequenzen:** Tippfehler in IDs/Muskeln fallen beim Typecheck auf; Versionierung über Git und `schemaVersion` der eigenen Übungen. Inhalte sind redaktionell erstellt und **nicht** fachlich extern geprüft – das steht in jeder Übung als Quelle.
 
 ## ADR-013 – Möbel und Körpergewicht gelten immer als verfügbar (17.12.2026)

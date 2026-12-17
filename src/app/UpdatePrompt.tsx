@@ -1,10 +1,13 @@
+import { useEffect } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { Button } from '@/ui/Button';
+import { useActiveSession } from '@/db/trainingHooks';
 import { Icon } from '@/ui/Icon';
 
 /**
  * Service-worker lifecycle UI. Updates are only activated after the user
- * confirms – an update never interrupts the app silently.
+ * confirms – an update never interrupts the app silently. The one-time
+ * "offline ready" notice closes itself after a few seconds.
  */
 export function UpdatePrompt() {
   const {
@@ -16,6 +19,18 @@ export function UpdatePrompt() {
       console.error('Service Worker konnte nicht registriert werden', error);
     },
   });
+
+  // The offline notice is information only: it hides itself so it never
+  // covers controls (e.g. "Speichern" on small screens). Updates stay until decided.
+  useEffect(() => {
+    if (!offlineReady || needRefresh) return;
+    const id = window.setTimeout(() => setOfflineReady(false), 6000);
+    return () => window.clearTimeout(id);
+  }, [offlineReady, needRefresh, setOfflineReady]);
+
+  // ADR-007: never reload the app in the middle of a training session.
+  const active = useActiveSession();
+  const training = !!active;
 
   if (!needRefresh && !offlineReady) return null;
 
@@ -30,7 +45,9 @@ export function UpdatePrompt() {
             <p className="font-semibold">{needRefresh ? 'Neue Version verfügbar' : 'Offline bereit'}</p>
             <p className="text-muted">
               {needRefresh
-                ? 'Deine Daten bleiben erhalten. Aktualisiere, wenn gerade kein Training läuft.'
+                ? training
+                  ? 'Ein Training läuft – aktualisieren ist möglich, sobald du es beendet hast. Deine Daten bleiben erhalten.'
+                  : 'Deine Daten bleiben erhalten.'
                 : 'PERFORMANCE X ist jetzt auf diesem Gerät gespeichert und startet auch ohne Internet.'}
             </p>
           </div>
@@ -46,7 +63,7 @@ export function UpdatePrompt() {
             {needRefresh ? 'Später' : 'OK'}
           </Button>
           {needRefresh && (
-            <Button icon="download" onClick={() => void updateServiceWorker(true)}>
+            <Button icon="download" disabled={training} onClick={() => void updateServiceWorker(true)}>
               Jetzt aktualisieren
             </Button>
           )}

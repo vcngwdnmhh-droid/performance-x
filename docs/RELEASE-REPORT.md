@@ -14,6 +14,9 @@
 ## Tests
 Neu: Zahlenfeld (Unit + Komponententest „17 bei Minimum 10“), Einrichtungs-Entwurf (speichern, fortsetzen, kaputte Daten), iPhone-Erkennung, E2E: Alter tippen, Fortsetzen nach Neuladen, Hinweis bei iPhone-Safari. Gesamt: 159/159 Unit, 60/60 E2E, Lizenzen ok, 0 Schwachstellen.
 
+## Live-Prüfung Development (17.12.2026, nach Deployment mit Zustimmung)
+Chromium (Playwright) gegen https://vcngwdnmhh-droid.github.io/performance-x/dev/: Version 0.5.1; Alter „17“ bleibt „17“; nach Neuladen erscheint „Einrichtung fortsetzen (2/5)“ und Eingaben sind erhalten; mit iPhone-Kennung erscheint der Speicher-Hinweis, mit Android-Kennung nicht.
+
 ## Nicht geprüft
 Auf einem echten iPhone (Safari/Home-Bildschirm) noch nicht getestet.
 

@@ -209,7 +209,13 @@ function BaselineWidget({ profile }: WidgetContext) {
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs text-faint">Persönliche Rekorde und Statistiken aus deinen Einheiten folgen mit V4 (Performance Center).</p>
+      <p className="mt-3 text-xs text-faint">
+        Deine echten Bestwerte findest du unter{' '}
+        <Link to="/analyse/rekorde" className="text-accent-2">
+          Analyse → Rekorde
+        </Link>
+        .
+      </p>
     </Card>
   );
 }

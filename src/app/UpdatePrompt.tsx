@@ -35,7 +35,7 @@ export function UpdatePrompt() {
   if (!needRefresh && !offlineReady) return null;
 
   return (
-    <div className="px-rise fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+88px)] z-40 mx-auto max-w-md lg:bottom-6 lg:left-auto lg:right-6 lg:mx-0" role="dialog" aria-live="polite" aria-label={needRefresh ? 'Update verfügbar' : 'Offline bereit'}>
+    <div className="px-no-print px-rise fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+88px)] z-40 mx-auto max-w-md lg:bottom-6 lg:left-auto lg:right-6 lg:mx-0" role="dialog" aria-live="polite" aria-label={needRefresh ? 'Update verfügbar' : 'Offline bereit'}>
       <div className="px-card flex flex-col gap-3 p-4">
         <div className="flex items-start gap-3">
           <span className="mt-0.5 text-accent-2">

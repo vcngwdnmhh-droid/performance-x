@@ -6,6 +6,7 @@ import { useProfile, useSettings } from '@/db/hooks';
 import { ToastProvider } from '@/ui/Toast';
 import { AppShell } from './AppShell';
 import { UpdatePrompt } from './UpdatePrompt';
+import { GpsIndicator } from '@/modules/performance/ui/GpsIndicator';
 import { useApplyAppearance } from './useApplyAppearance';
 import { Dashboard } from '@/modules/dashboard/Dashboard';
 import { PlannedPage } from '@/modules/planned/PlannedPage';
@@ -32,6 +33,14 @@ const TestsPage = lazy(() => import('@/modules/training/ui/ProgramsGenerator').t
 const LibraryPage = lazy(() => import('@/modules/exercises/pages').then((m) => ({ default: m.LibraryPage })));
 const ExercisePage = lazy(() => import('@/modules/exercises/pages').then((m) => ({ default: m.ExercisePage })));
 const ExerciseEditorPage = lazy(() => import('@/modules/exercises/pages').then((m) => ({ default: m.ExerciseEditorPage })));
+const AnalysePage = lazy(() => import('@/modules/performance/ui/AnalysePage').then((m) => ({ default: m.AnalysePage })));
+const RecordsPage = lazy(() => import('@/modules/performance/ui/RecordsGoals').then((m) => ({ default: m.RecordsPage })));
+const GoalsPage = lazy(() => import('@/modules/performance/ui/RecordsGoals').then((m) => ({ default: m.GoalsPage })));
+const WrappedPage = lazy(() => import('@/modules/performance/ui/WrappedPage').then((m) => ({ default: m.WrappedPage })));
+const TracksPage = lazy(() => import('@/modules/performance/ui/TracksPages').then((m) => ({ default: m.TracksPage })));
+const TrackDetailPage = lazy(() => import('@/modules/performance/ui/TracksPages').then((m) => ({ default: m.TrackDetailPage })));
+const ExportPage = lazy(() => import('@/modules/performance/ui/ExportPages').then((m) => ({ default: m.ExportPage })));
+const ReportPage = lazy(() => import('@/modules/performance/ui/ExportPages').then((m) => ({ default: m.ReportPage })));
 const AreasPage = lazy(() => import('@/modules/menu/AreasPage').then((m) => ({ default: m.AreasPage })));
 
 function NotFound() {
@@ -73,7 +82,14 @@ function AppRoutes() {
           <Route path="/uebungen/:id" element={<ExercisePage />} />
           <Route path="/uebungen/:id/bearbeiten" element={<ExerciseEditorPage />} />
           <Route path="/coach" element={<PlannedPage moduleId="coach" />} />
-          <Route path="/analyse" element={<PlannedPage moduleId="performance" related={['health', 'rpg']} />} />
+          <Route path="/analyse" element={<AnalysePage />} />
+          <Route path="/analyse/rekorde" element={<RecordsPage />} />
+          <Route path="/analyse/ziele" element={<GoalsPage />} />
+          <Route path="/analyse/rueckblick" element={<WrappedPage />} />
+          <Route path="/analyse/strecken" element={<TracksPage />} />
+          <Route path="/analyse/strecken/:id" element={<TrackDetailPage />} />
+          <Route path="/analyse/export" element={<ExportPage />} />
+          <Route path="/analyse/bericht" element={<ReportPage />} />
           <Route path="/profil" element={<ProfilePage />} />
           <Route path="/einstellungen" element={<SettingsPage />} />
           <Route path="/einstellungen/daten" element={<DataPage />} />
@@ -101,6 +117,7 @@ function Gate() {
     <Suspense fallback={null}>
       {profile === null ? <Onboarding /> : <AppRoutes />}
       <UpdatePrompt />
+      {profile !== null && <GpsIndicator />}
     </Suspense>
   );
 }

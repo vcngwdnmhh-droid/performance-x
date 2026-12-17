@@ -218,3 +218,33 @@
   border-radius: 16px;
   box-shadow: none;
 }
+
+/* Print / "Als PDF sichern" (ADR-020): app chrome hidden, dark text on white. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .px-no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .px-report,
+  .px-report * {
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #bbb !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .px-report section,
+  .px-report tr {
+    break-inside: avoid;
+  }
+}

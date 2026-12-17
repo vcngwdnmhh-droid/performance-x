@@ -27,7 +27,7 @@ function Sidebar() {
       isActive ? 'bg-accent/14 text-text ring-1 ring-accent/30' : 'text-muted hover:bg-surface-2/70 hover:text-text'
     }`;
   return (
-    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-bg-2/60 px-4 py-6 backdrop-blur-xl lg:flex">
+    <aside className="px-no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-bg-2/60 px-4 py-6 backdrop-blur-xl lg:flex">
       <Link to="/" className="mb-8 px-2" aria-label="PERFORMANCE X – Home">
         <Wordmark />
       </Link>
@@ -62,7 +62,7 @@ function BottomNav() {
   return (
     <nav
       aria-label="Hauptnavigation"
-      className="px-safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/80 backdrop-blur-2xl lg:hidden"
+      className="px-no-print px-safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/80 backdrop-blur-2xl lg:hidden"
     >
       <ul className="mx-auto grid max-w-lg grid-cols-5">
         {PRIMARY_NAV.map((item) => (
@@ -96,7 +96,7 @@ function BottomNav() {
 
 function MobileTopBar() {
   return (
-    <div className="px-safe-top sticky top-0 z-20 border-b border-line/60 bg-bg/70 backdrop-blur-2xl lg:hidden">
+    <div className="px-no-print px-safe-top sticky top-0 z-20 border-b border-line/60 bg-bg/70 backdrop-blur-2xl lg:hidden">
       <div className="flex h-14 items-center justify-between px-4">
         <Link to="/" aria-label="PERFORMANCE X – Home" className="flex items-center gap-2">
           <LogoMark size={24} />

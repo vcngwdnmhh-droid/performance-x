@@ -142,7 +142,12 @@ export function Stepper({ label, value, onChange, min, max, unit, step = 1 }: { 
 
 export function Segmented<T extends string>({ label, options, value, onChange }: { label: string; options: readonly { id: T; label: string }[]; value: T; onChange: (v: T) => void }) {
   return (
-    <div role="radiogroup" aria-label={label} className="grid auto-cols-fr grid-flow-col gap-1 rounded-2xl border border-line bg-bg/60 p-1">
+    <div
+      role="radiogroup"
+      aria-label={label}
+      // More than four options wrap into rows of three on phones instead of squeezing.
+      className={`grid gap-1 rounded-2xl border border-line bg-bg/60 p-1 ${options.length > 4 ? 'grid-cols-3 sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none' : 'auto-cols-fr grid-flow-col'}`}
+    >
       {options.map((o) => {
         const active = o.id === value;
         return (

@@ -4,7 +4,7 @@
 |---|---|
 | Version | 0.4.0 (V4 – Performance Center) |
 | Datum | 17.12.2026 |
-| Kanal | Development (Deployment erst nach Zustimmung) |
+| Kanal | Development – veröffentlicht unter https://vcngwdnmhh-droid.github.io/performance-x/dev/ (nach Zustimmung) |
 | Status | **Automatisierte Tests bestanden. iPhone-Praxistests nicht durchgeführt (auch V1–V3 noch offen). Wartet auf Abnahme.** |
 
 ## Implementierte Funktionen
@@ -44,6 +44,9 @@
 
 ## Performance
 Start-Bundle 163 KB gzip (V3: 161 KB; +GPS-Hinweis). Jede Analyse-Seite wird erst beim Öffnen geladen (4–5 KB gzip). Statistiken werden bei jeder Anzeige aus den Einheiten berechnet; mit großen Historien (tausende Einheiten) auf dem iPhone **nicht** gemessen.
+
+## Live-Prüfung Development (17.12.2026, nach Deployment)
+Chromium (Playwright) gegen die Dev-Seite: Version 0.4.0 ausgeliefert, Service Worker aktiv, keine Konsolenfehler. **Offline:** Einrichtung, GPX-Import mit Streckenbild und Analyse funktionieren ohne Netz. Safari/iPhone damit **nicht** geprüft.
 
 ## Praxistests iPhone – **nicht durchgeführt**
 Insbesondere offen: GPS-Genauigkeit und Verhalten bei gesperrtem Bildschirm (D1–D4), GPX aus der Dateien-App (D5), CSV in Numbers (E1), PDF über Drucken (E2). Automatisierte Tests laufen in Chromium, nicht in Safari.

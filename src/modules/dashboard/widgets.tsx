@@ -2,7 +2,11 @@ import type { ReactNode } from 'react';
 import { Badge, Card, CardHeader, EmptyState } from '@/ui/Card';
 import type { IconName } from '@/ui/Icon';
 import { ProgressRing } from '@/ui/Progress';
+import { Link } from 'react-router';
 import { ButtonLink } from '@/ui/Button';
+import { useActivePlan, useActiveSession, useCalendarEvents, useCompletedSessions, useTemplates } from '@/db/trainingHooks';
+import { dayEntry, openDue, weekStreak } from '@/modules/training/calendar';
+import { summarize } from '@/modules/training/session';
 import { isSameDay, weekDays, weekdayShort } from '@/core/dates';
 import { labelOf, TRAINING_GOALS, GOAL_PRIORITIES, type Profile } from '@/validation/profile';
 import type { Settings } from '@/validation/settings';
@@ -26,14 +30,51 @@ export interface WidgetDefinition {
   render: (ctx: WidgetContext) => ReactNode;
 }
 
-function NextTraining({ profile }: WidgetContext) {
+const WidgetSkeleton = () => <div className="min-h-40 animate-pulse rounded-3xl bg-surface/60" aria-busy="true" aria-label="Lädt" />;
+
+function NextTraining({ profile, now }: WidgetContext) {
+  const plan = useActivePlan();
+  const templates = useTemplates();
+  const events = useCalendarEvents();
+  const sessions = useCompletedSessions();
+  const active = useActiveSession();
+  if (plan === undefined || !templates || !events || !sessions || active === undefined) return <WidgetSkeleton />;
+  const tplName = (id: string) => templates.find((t) => t.id === id)?.name ?? 'Einheit';
+  let next: { date: Date; templateId: string } | null = null;
+  for (let i = 0; i < 14 && !next; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 12);
+    const due = openDue(dayEntry(d, plan, events, sessions))[0];
+    if (due) next = { date: d, templateId: due.templateId };
+  }
   return (
     <Card className="overflow-hidden">
       <div className="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
       <CardHeader icon="training" title="Nächstes Training" />
-      <EmptyState icon="calendar" title="Noch kein Trainingsplan eingerichtet">
-        Dein persönlicher Startplan, das Live-Training und Quick Training kommen mit <strong className="text-text">V2 – Training Engine</strong>.
-      </EmptyState>
+      {active ? (
+        <div className="flex flex-col gap-3">
+          <p className="px-display text-3xl">{active.name}</p>
+          <p className="text-sm text-muted">Läuft gerade.</p>
+          <ButtonLink to="/training/live" variant="primary" icon="play">
+            Weiter trainieren
+          </ButtonLink>
+        </div>
+      ) : !plan ? (
+        <EmptyState icon="calendar" title="Noch kein Trainingsplan eingerichtet">
+          Erstelle deinen Startplan im Bereich Training – passend zu Ausrüstung und Zeit.
+        </EmptyState>
+      ) : next ? (
+        <div className="flex flex-col gap-3">
+          <p className="text-sm text-muted">{isSameDay(next.date, now) ? 'Heute' : new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }).format(next.date)}</p>
+          <p className="px-display text-3xl">{tplName(next.templateId)}</p>
+          <ButtonLink to="/training" variant="primary" icon="training">
+            Zum Training
+          </ButtonLink>
+        </div>
+      ) : (
+        <EmptyState icon="moon" title="In den nächsten 14 Tagen nichts geplant">
+          Pause oder Ruhephase – das ist in Ordnung.
+        </EmptyState>
+      )}
       <div className="mt-4 flex flex-wrap gap-2 text-xs text-muted">
         <Badge tone="muted">Ziel: {profile.sessionsPerWeek}× pro Woche</Badge>
         <Badge tone="muted">ca. {profile.sessionMinutes} min</Badge>
@@ -43,24 +84,33 @@ function NextTraining({ profile }: WidgetContext) {
 }
 
 function WeekOverview({ profile, now }: WidgetContext) {
+  const plan = useActivePlan();
+  const events = useCalendarEvents();
+  const sessions = useCompletedSessions();
+  if (plan === undefined || !events || !sessions) return <WidgetSkeleton />;
   const days = weekDays(now);
+  const entries = days.map((d) => dayEntry(d, plan, events, sessions));
+  const done = entries.reduce((n, e) => n + e.sessions.length, 0);
+  const planned = plan ? entries.reduce((n, e) => n + e.due.length, 0) : profile.sessionsPerWeek;
   return (
     <Card>
       <CardHeader icon="calendar" title="Diese Woche" meta="Dokumentierte Einheiten" />
       <ol className="grid grid-cols-7 gap-1.5">
-        {days.map((d) => {
+        {days.map((d, i) => {
           const today = isSameDay(d, now);
+          const e = entries[i]!;
+          const dot = e.sessions.length ? 'bg-success' : e.pause ? 'bg-warning' : e.due.length ? 'bg-accent' : 'bg-line-strong';
           return (
             <li key={d.toISOString()} className={`flex flex-col items-center gap-1.5 rounded-xl py-2.5 ${today ? 'bg-accent/14 ring-1 ring-accent/40' : 'bg-bg/40'}`} aria-current={today ? 'date' : undefined}>
               <span className={`text-[0.68rem] font-semibold ${today ? 'text-accent-2' : 'text-faint'}`}>{weekdayShort(d)}</span>
               <span className="px-display text-lg">{d.getDate()}</span>
-              <span className="size-1.5 rounded-full bg-line-strong" aria-hidden="true" />
+              <span className={`size-1.5 rounded-full ${dot}`} aria-hidden="true" />
             </li>
           );
         })}
       </ol>
       <p className="mt-4 text-sm text-muted">
-        <span className="px-display text-2xl text-text">0</span> / {profile.sessionsPerWeek} Einheiten · Trainingsaufzeichnung ab V2
+        <span className="px-display text-2xl text-text">{done}</span> / {planned} Einheiten{plan ? ' geplant' : ' (Wochenziel)'}
       </p>
     </Card>
   );
@@ -91,15 +141,20 @@ function RankWidget({ totalXp }: WidgetContext) {
   );
 }
 
-function StreakWidget() {
+function StreakWidget({ profile, now }: WidgetContext) {
+  const plan = useActivePlan();
+  const events = useCalendarEvents();
+  const sessions = useCompletedSessions();
+  if (plan === undefined || !events || !sessions) return <WidgetSkeleton />;
+  const streak = weekStreak(now, plan, events, sessions, profile.sessionsPerWeek);
   return (
     <Card>
       <CardHeader icon="flame" title="Trainingsserie" />
       <p>
-        <span className="px-display text-5xl">0</span>
-        <span className="ml-2 text-sm text-muted">Wochen in Folge</span>
+        <span className="px-display text-5xl">{streak}</span>
+        <span className="ml-2 text-sm text-muted">{streak === 1 ? 'Woche' : 'Wochen'} in Folge</span>
       </p>
-      <p className="mt-3 text-xs text-faint">Die Serie zählt Wochen, in denen du deine geplante Routine erreichst. Ruhetage, Krankheit und Pausen werden nie bestraft.</p>
+      <p className="mt-3 text-xs text-faint">Zählt Wochen, in denen du deine geplante Routine erreichst. Wochen mit eingetragener Pause (Krankheit, Urlaub) unterbrechen die Serie nicht.</p>
     </Card>
   );
 }
@@ -154,18 +209,38 @@ function BaselineWidget({ profile }: WidgetContext) {
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs text-faint">Persönliche Rekorde werden ab V2 aus deinen echten Trainingseinheiten berechnet.</p>
+      <p className="mt-3 text-xs text-faint">Persönliche Rekorde und Statistiken aus deinen Einheiten folgen mit V4 (Performance Center).</p>
     </Card>
   );
 }
 
 function RecentWidget() {
+  const sessions = useCompletedSessions();
+  if (!sessions) return <WidgetSkeleton />;
   return (
     <Card>
-      <CardHeader icon="analysis" title="Letzte Einheiten" />
-      <EmptyState icon="training" title="Noch keine Trainingseinheiten">
-        Abgeschlossene Trainings erscheinen hier automatisch – ab V2.
-      </EmptyState>
+      <CardHeader icon="analysis" title="Letzte Einheiten" action={sessions.length ? <ButtonLink to="/training/verlauf" variant="ghost" className="!min-h-10 !px-3 text-xs">Verlauf</ButtonLink> : undefined} />
+      {sessions.length === 0 ? (
+        <EmptyState icon="training" title="Noch keine Trainingseinheiten">
+          Abgeschlossene Trainings erscheinen hier automatisch.
+        </EmptyState>
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {sessions.slice(0, 4).map((s) => {
+            const sum = summarize(s);
+            return (
+              <li key={s.id}>
+                <Link to={`/training/einheit/${s.id}`} className="flex min-h-11 items-center gap-3 rounded-xl bg-bg/40 px-3 py-2 text-sm hover:bg-surface-2">
+                  <span className="min-w-0 flex-1 truncate font-medium">{s.name}</span>
+                  <span className="text-xs text-muted">
+                    {new Date(s.startedAt).toLocaleDateString('de-DE')} · {sum.setsDone} Sätze
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </Card>
   );
 }
@@ -210,7 +285,7 @@ export const WIDGETS: readonly WidgetDefinition[] = [
   { id: 'rank', title: 'Rang & Level', icon: 'trophy', span: 1, render: (c) => <RankWidget {...c} /> },
   { id: 'goals', title: 'Trainingsziele', icon: 'target', span: 1, render: (c) => <GoalsWidget {...c} /> },
   { id: 'baseline', title: 'Ausgangswerte', icon: 'bolt', span: 1, render: (c) => <BaselineWidget {...c} /> },
-  { id: 'streak', title: 'Trainingsserie', icon: 'flame', span: 1, render: () => <StreakWidget /> },
+  { id: 'streak', title: 'Trainingsserie', icon: 'flame', span: 1, render: (c) => <StreakWidget {...c} /> },
   { id: 'recent', title: 'Letzte Einheiten', icon: 'analysis', span: 1, render: () => <RecentWidget /> },
   { id: 'health', title: 'Gesundheit & Regeneration', icon: 'heart', span: 1, render: () => <HealthWidget /> },
   { id: 'nutrition', title: 'Ernährungsplanung', icon: 'food', span: 1, render: () => <NutritionWidget /> },

@@ -97,7 +97,7 @@ export function DataPage() {
         </Card>
         <Card>
           <CardHeader icon="download" title="Backup exportieren" />
-          <p className="text-sm text-muted">Exportiert alle lokalen Daten als versionierte JSON-Datei. Die Wiederherstellung mit Vorschau, Validierung und Duplikaterkennung folgt mit V10 – das Format ist bereits darauf ausgelegt.</p>
+          <p className="text-sm text-muted">Exportiert alle lokalen Daten als versionierte JSON-Datei – inklusive Trainings, Pläne und eigener Übungen. Fotos und Videos eigener Übungen sind nicht enthalten (nur ihre Namen); ein vollständiger Export mit Medien folgt mit V10. Die Wiederherstellung mit Vorschau, Validierung und Duplikaterkennung folgt mit V10 – das Format ist bereits darauf ausgelegt.</p>
           <Button className="mt-4" icon="download" onClick={() => void exportJson()} disabled={busy}>
             JSON-Backup herunterladen
           </Button>

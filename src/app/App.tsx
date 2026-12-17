@@ -18,6 +18,20 @@ const ProfilePage = lazy(() => import('@/modules/profile/ProfilePage').then((m) 
 const SettingsPage = lazy(() => import('@/modules/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const DataPage = lazy(() => import('@/modules/settings/DataPage').then((m) => ({ default: m.DataPage })));
 const InfoPage = lazy(() => import('@/modules/settings/InfoPage').then((m) => ({ default: m.InfoPage })));
+const TrainingHome = lazy(() => import('@/modules/training/ui/TrainingHome').then((m) => ({ default: m.TrainingHome })));
+const LiveSession = lazy(() => import('@/modules/training/ui/LiveSession').then((m) => ({ default: m.LiveSession })));
+const HistoryPage = lazy(() => import('@/modules/training/ui/History').then((m) => ({ default: m.HistoryPage })));
+const SessionDetail = lazy(() => import('@/modules/training/ui/History').then((m) => ({ default: m.SessionDetail })));
+const LogSessionPage = lazy(() => import('@/modules/training/ui/History').then((m) => ({ default: m.LogSessionPage })));
+const CalendarPage = lazy(() => import('@/modules/training/ui/CalendarPage').then((m) => ({ default: m.CalendarPage })));
+const TemplatesPage = lazy(() => import('@/modules/training/ui/Templates').then((m) => ({ default: m.TemplatesPage })));
+const TemplateEditor = lazy(() => import('@/modules/training/ui/Templates').then((m) => ({ default: m.TemplateEditor })));
+const ProgramsPage = lazy(() => import('@/modules/training/ui/ProgramsGenerator').then((m) => ({ default: m.ProgramsPage })));
+const GeneratorPage = lazy(() => import('@/modules/training/ui/ProgramsGenerator').then((m) => ({ default: m.GeneratorPage })));
+const TestsPage = lazy(() => import('@/modules/training/ui/ProgramsGenerator').then((m) => ({ default: m.TestsPage })));
+const LibraryPage = lazy(() => import('@/modules/exercises/pages').then((m) => ({ default: m.LibraryPage })));
+const ExercisePage = lazy(() => import('@/modules/exercises/pages').then((m) => ({ default: m.ExercisePage })));
+const ExerciseEditorPage = lazy(() => import('@/modules/exercises/pages').then((m) => ({ default: m.ExerciseEditorPage })));
 const AreasPage = lazy(() => import('@/modules/menu/AreasPage').then((m) => ({ default: m.AreasPage })));
 
 function NotFound() {
@@ -43,7 +57,21 @@ function AppRoutes() {
       <Suspense fallback={<PageFallback />}>
         <Routes>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/training" element={<PlannedPage moduleId="training" related={['calendar', 'exercises', 'programs']} />} />
+          <Route path="/training" element={<TrainingHome />} />
+          <Route path="/training/live" element={<LiveSession />} />
+          <Route path="/training/verlauf" element={<HistoryPage />} />
+          <Route path="/training/nachtrag" element={<LogSessionPage />} />
+          <Route path="/training/einheit/:id" element={<SessionDetail />} />
+          <Route path="/training/kalender" element={<CalendarPage />} />
+          <Route path="/training/vorlagen" element={<TemplatesPage />} />
+          <Route path="/training/vorlagen/:id" element={<TemplateEditor />} />
+          <Route path="/training/programme" element={<ProgramsPage />} />
+          <Route path="/training/generator" element={<GeneratorPage />} />
+          <Route path="/training/tests" element={<TestsPage />} />
+          <Route path="/uebungen" element={<LibraryPage />} />
+          <Route path="/uebungen/neu" element={<ExerciseEditorPage />} />
+          <Route path="/uebungen/:id" element={<ExercisePage />} />
+          <Route path="/uebungen/:id/bearbeiten" element={<ExerciseEditorPage />} />
           <Route path="/coach" element={<PlannedPage moduleId="coach" />} />
           <Route path="/analyse" element={<PlannedPage moduleId="performance" related={['health', 'rpg']} />} />
           <Route path="/profil" element={<ProfilePage />} />

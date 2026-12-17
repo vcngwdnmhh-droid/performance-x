@@ -99,3 +99,26 @@ Format: Kontext → Entscheidung → Konsequenzen. Neue Entscheidungen anhängen
 
 ## ADR-023 – Ziele ohne Körpergewicht, Fortschritt nur aus echten Daten (17.12.2026)
 **Entscheidung:** Zielarten: Übung (Wiederholungen/Haltezeit), Trainingshäufigkeit, Leistungstest, eigenes Ziel (manuell abhaken). Keine Gewichts-, Körperfett- oder Körperziele. Fortschritt wird nur aus vorhandenen Daten berechnet; fehlt er, steht „noch keine Daten“. Zeitrahmen sind optional und erzeugen keinen Druck (kein „verfehlt“).
+
+## ADR-024 – XP-Ledger mit Abgleich statt Ereignis-Buchung (17.12.2026)
+**Kontext:** XP sollen nie doppelt gebucht werden, Korrekturen und gelöschte Einheiten müssen sich ehrlich auswirken.
+**Entscheidung:** Eine reine Funktion berechnet aus den Daten die erwarteten Buchungen (je Quelle ein eindeutiger Schlüssel, z. B. `workout:<id>`). Der Abgleich legt fehlende Buchungen an, passt geänderte an (mit Vermerk „korrigiert“) und setzt Buchungen gelöschter Quellen auf 0 (Vermerk bleibt sichtbar). Level, Rang und Level-Historie werden aus dem Ledger berechnet.
+**Konsequenzen:** Idempotent (beliebig oft ausführbar), nachvollziehbar, keine erfundenen Punkte.
+
+## ADR-025 – XP-Regeln für Jugendliche (17.12.2026)
+**Entscheidung:** XP gibt es für abgeschlossene Einheiten (Grundwert + Sätze + Minuten, gedeckelt), verbesserte Rekorde, erreichte Wochenroutine, Missionen, Erfolge, Skill-Knoten, erledigte Ziele und freiwillige Tests. **Keine XP:** für mehr als 2 Einheiten pro Tag, für Einheiten über 6 in 7 Tagen („Erholung zählt mehr“), für Leistung in Einheiten mit gemeldeten Schmerzen (nur der Grundwert fürs Dokumentieren). Ruhe, Krankheit und Pausen kosten nie XP, Serien oder Missionen.
+**Konsequenzen:** Mehr trainieren lohnt sich ab einem Punkt nicht mehr – gewollt.
+
+## ADR-026 – Skill Tree mit Daten- oder Selbstbestätigung (17.12.2026)
+**Entscheidung:** Knoten beruhen auf Übungen der Bibliothek. Erreicht ist ein Knoten, wenn der Zielwert in **zwei verschiedenen Einheiten** geschafft wurde, oder wenn der Nutzer ihn selbst bestätigt (gekennzeichnet „selbst bestätigt“, widerrufbar). Voraussetzungen sperren nur die Empfehlung, nie das Training.
+**Konsequenzen:** Ein einzelner Glückstreffer reicht nicht; Können außerhalb der App lässt sich ehrlich nachtragen.
+
+## ADR-027 – 3D-Charakter mit Three.js, prozedural, Fallback 2D (17.12.2026)
+**Entscheidung:** Three.js (MIT) ohne React-Wrapper, nur auf der Charakterseite nachgeladen. Der Charakter wird aus Grundformen erzeugt (keine fremden Modelle/Texturen → keine Lizenzfragen), stilisiert und ohne Bezug zu Körpermerkmalen des Nutzers. Animationen (Idle, Level-up, Sieg) prozedural; aus bei „Animationen aus“/Reduced Motion. Grafikstufe „Performance“, fehlendes WebGL oder Fehler → 2D-SVG-Charakter.
+**Konsequenzen:** Eine neue Abhängigkeit (~130 KB gzip, lazy), die in V9 (Body Lab) wiederverwendet wird.
+
+## ADR-028 – Spielwerte nur aus Trainingsdaten, grob statt scheinpräzise (17.12.2026)
+**Entscheidung:** Kraft, Ausdauer, Balance, Mobilität, Technik als Stufen 1–10 aus Trainingsdaten der letzten 90 Tage und erreichten Skill-Knoten, jeweils mit Erklärung der Berechnung. Kein Bezug zu Gewicht, Größe oder Aussehen.
+
+## ADR-029 – Belohnungen nur kosmetisch, keine Zufallsmechanik (17.12.2026)
+**Entscheidung:** Inventar (Farben, Kopfbedeckung, Aura, Titel) wird ausschließlich durch Level, Erfolge und Skills freigeschaltet – feste, sichtbare Bedingungen. Keine Lootboxen, keine Zufallsbelohnungen, keine Käufe.

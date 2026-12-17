@@ -35,6 +35,8 @@ Jede neue Verbindung: Eintrag hier, gezielte CSP-Erweiterung in `vite.config.ts`
 - **Exporte und Bericht** entstehen vollständig auf dem Gerät; der PDF-Bericht wird vom Nutzer über die Druckfunktion gespeichert.
 - **Datenintegrität:** jede Schreiboperation Zod-validiert; Schreibzugriffe in Transaktionen; Nachtragen setzt das Formular nach dem Speichern zurück (keine versehentlichen Doppel-Einträge).
 
+- **RPG (V5):** keine neue Netzwerkverbindung; Three.js wird aus dem eigenen Bundle geladen. Der 3D-Charakter nutzt keine Kamera und keine Körperdaten. XP-Ledger ist manipulationssicher gegenüber Doppelbuchungen (eindeutiger Quellschlüssel), aber bewusst nicht gegen den Nutzer selbst geschützt (private App, keine Ranglisten).
+
 ## Geplante Maßnahmen
 - V2+: Integritätsprüfungen für Trainingsdaten, Idempotenz-Schlüssel gegen Doppelbuchungen.
 - V6: Health-Import im Worker mit Größen-/Zeitlimits, Transaktionen in Batches, Abbruch ohne Teildaten.

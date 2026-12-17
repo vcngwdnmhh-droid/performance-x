@@ -27,7 +27,12 @@
 - **Integration:** Schema v3 + Migration v2→v3, GPS-Aufzeichnung (atomar anhängen, Punktlimit, Verwerfen < 2 Punkte, nur eine Aufzeichnung), GPX-Import, Ziele mit Verlauf, Backup enthält V4-Tabellen.
 - **E2E:** Analyse/Rekorde/Satzkorrektur/Rückblick mit echten Daten, Ziele (Validierung, Zwischenziel, erledigt), GPX-Import mit Strecke/Höhenprofil/Löschen, ungültige GPX-Datei, CSV-Download + Bericht, Kartenlayout speichern, kein horizontales Überlaufen aller V4-Seiten.
 
-### Ab V5 zusätzlich geplant
+### V5-Abdeckung
+- **Unit:** Skill-Tree-Daten (alle Übungen/Voraussetzungen existieren, keine Zyklen), Knoten erst nach zwei Einheiten oder Selbstbestätigung, abgedeckte leichtere Stufen ohne XP; XP-Regeln (Deckel, Schmerz nur Grund-XP, max. 2/Tag und 6 in 7 Tagen, keine Rekord-XP bei Schmerz), eindeutige Quellschlüssel; Ledger-Abgleich (idempotent, Korrektur, Stornierung, Wiederherstellung), Level-Historie; Wochen/Serien mit neutralen Pausewochen; Missionen (deterministisch, nie mehr als der Plan, pausiert/abgelaufen ohne Nachteil); Erfolge mit Datum; Spielwerte `null` ohne Daten; Inventar (gesperrte Teile werden ersetzt, Titel).
+- **Integration:** Schema v4 + Migration v3→v4.
+- **E2E:** XP aus echtem Training mit Begründung, Level-up nur einmal, gelöschte Einheit storniert XP sichtbar; Skill selbst bestätigen/zurücknehmen; Charakter speichern, gesperrte Teile nicht wählbar, 2D-Fallback bei Grafikstufe „Performance“; Missionen/Erfolge; kein horizontales Überlaufen.
+
+### Ab V6 zusätzlich geplant
  Zeitzonen, Einheiten, Migrationen v1→vN mit Echtdaten-Fixtures, Health-Import (große Dateien, Duplikate), Backup/Restore, KI-Action-Validierung (manipulierte Antworten, unzulässige Aktionen), Performance (große Historien, 3D-Speicher).
 
 ## Manuelle iPhone-Praxistests

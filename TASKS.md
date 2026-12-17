@@ -114,5 +114,26 @@ Legende: [x] erledigt & getestet · [~] erledigt, Praxistest ausstehend · [ ] o
 - [x] 44 E2E-Tests (22 Szenarien × Desktop/Mobil)
 - [ ] iPhone-Praxistests (docs/TESTANLEITUNG-V4.md)
 
-## V5 – RPG-System — Status: nicht begonnen (wartet auf Freigabe von V4)
-Aufgaben siehe ROADMAP.md → V5.
+## V5 – RPG-System (Version 0.5.0) — Status: umgesetzt, wartet auf Abnahme
+
+- [x] Schema v4 (xpTransactions, skillConfirmations, rpgProfile), Migration v3→v4 getestet
+- [x] XP-Ledger mit eindeutigen Quellschlüsseln, idempotenter Abgleich, Korrektur/Stornierung sichtbar
+- [x] Level, Ränge, Level-Historie, Level-up-Feier (einmalig)
+- [x] Jugend-Regeln: Deckel pro Tag/Woche, Schmerz → nur Grund-XP, keine Strafen für Pausen
+- [x] Missionen Woche/Monat/Saison, deterministisch, nie mehr als der Plan
+- [x] 19 Erfolge mit Datum, Titel
+- [x] Skill Tree: 6 Zweige, 86 Knoten, Sicherheitsinfos, Selbstbestätigung, abgedeckte Stufen ohne XP
+- [x] Spielwerte aus Trainingsdaten mit Erklärung (ohne Körpermerkmale)
+- [x] 3D-Charakter (Three.js, lazy), Drehen, Idle/Level-up/Sieg, Reduced Motion, Grafikstufen, 2D-Fallback
+- [x] Kosmetisches Inventar mit festen Freischalt-Bedingungen (keine Lootboxen/Käufe)
+- [~] 3D-Leistung und Wärmeentwicklung auf dem iPhone – Praxistest P11 ausstehend
+- [ ] Charakter mit Abzeichen auf der Kleidung (derzeit Rang-Emblem in Akzentfarbe)
+- [ ] Rangaufstieg mit eigener, längerer Animation (derzeit gemeinsame Level-up-Feier)
+
+### Tests
+- [x] 152 Unit-/Integrationstests
+- [x] 54 E2E-Tests (27 Szenarien × Desktop/Mobil)
+- [ ] iPhone-Praxistests (docs/TESTANLEITUNG-V5.md)
+
+## V6 – Health Center — Status: nicht begonnen (wartet auf Freigabe von V5)
+Aufgaben siehe ROADMAP.md → V6.

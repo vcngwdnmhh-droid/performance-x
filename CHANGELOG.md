@@ -2,6 +2,17 @@
 
 Format angelehnt an „Keep a Changelog“. Versionen: 0.x = Entwicklungsversionen V1–V9, 1.0.0 = V10 Final Release.
 
+## [0.5.0] – 2026-12-17 – V5 RPG-System
+### Neu
+- **XP-Ledger** mit eindeutigen Quellen (keine Doppelbuchung), sichtbarer Verlauf mit Begründung, Korrekturen und Stornierungen; Level, Ränge (Rookie … Ascendant), Level-Historie und Level-up-Feier.
+- **Jugendgerechte Regeln:** max. 2 Einheiten pro Tag und 6 in 7 Tagen bringen XP, bei gemeldeten Schmerzen nur Grund-XP, Pausen kosten nie etwas.
+- **Missionen:** Woche (Routine nach Plan + 2 wechselnde), Monat, Saison-Event; pausiert bei eingetragener Pause, abgelaufen ohne Strafe.
+- **Erfolge** mit Datum, **Titel** zum Anzeigen.
+- **Skill Tree** mit 86 Knoten in 6 Zweigen, Sicherheitshinweisen, Fortschritt und ehrlicher Selbstbestätigung.
+- **Spielwerte** Kraft, Ausdauer, Balance, Mobilität, Technik – nur aus Trainingsdaten, mit Erklärung.
+- **3D-Charakter** (Three.js, nur auf Charakterseiten geladen) mit Drehen, Idle-, Level-up- und Siegesanimation; Aussehen und kosmetisches Inventar; 2D-Fallback.
+- Datenbank-Schema v4, verlustfreie Migration.
+
 ## [0.4.0] – 2026-12-17 – V4 Performance Center
 ### Neu
 - **Analyse:** Zeiträume 7/30/90/365 Tage, Gesamt und frei wählbar; Karten Übersicht, Verlauf (Minuten/Einheiten/Sätze), Muskelgruppen, Skills, Outdoor & Ausdauer, Belastung (Session-RPE), Trainingstage-Heatmap, neueste Rekorde, Ziele; Karten ein-/ausblendbar und sortierbar.

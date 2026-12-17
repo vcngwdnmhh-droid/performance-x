@@ -1,3 +1,55 @@
+# Release Report – V5 RPG-System
+
+| | |
+|---|---|
+| Version | 0.5.0 (V5 – RPG-System) |
+| Datum | 17.12.2026 |
+| Kanal | Development (Deployment erst nach Zustimmung) |
+| Status | **Automatisierte Tests bestanden. iPhone-Praxistests nicht durchgeführt (V1–V5 offen). Wartet auf Abnahme.** |
+
+## Implementierte Funktionen
+- **XP-Ledger** (ADR-024): jede Buchung hat einen eindeutigen Quellschlüssel; ein Abgleich legt fehlende an, korrigiert geänderte und storniert gelöschte (sichtbar mit Vermerk). Level, Ränge Rookie…Ascendant, Level-Historie, Level-up-Feier genau einmal.
+- **Jugend-Regeln** (ADR-025): Grund + Sätze + Minuten mit Deckeln; max. 2 Einheiten/Tag und 6 in 7 Tagen bringen XP; mit gemeldeten Schmerzen nur Grund-XP; keine Rekord-XP aus Schmerz-Einheiten; Pausen/Krankheit kosten nie etwas.
+- **Missionen:** Wochenroutine (genau nach Plan bzw. Profil) plus zwei wechselnde, Monats-Missionen, Saison-Event; „pausiert“ bei Pausen, „abgelaufen – kein Problem“ statt Strafe. Keine Missionen für tägliches Training oder Maximaltests.
+- **19 Erfolge** mit Freischaltdatum aus den Daten, 9 Titel aus Erfolgen plus die Rangnamen.
+- **Skill Tree** (ADR-026): 86 Knoten in Drücken, Ziehen, Rumpf, Balance, Mobilität, Ausdauer; Zielwert in zwei Einheiten oder Selbstbestätigung (gekennzeichnet, weniger XP); leichtere Stufen unter einem erreichten Knoten gelten als „abgedeckt“ (ohne XP); Sicherheitshinweise je Knoten.
+- **Spielwerte** (ADR-028) Kraft/Ausdauer/Balance/Mobilität/Technik als Stufen 1–10 mit Berechnungserklärung, „–“ ohne Daten.
+- **3D-Charakter** (ADR-027): prozedural aus Grundformen, Drehen per Finger/Knöpfen, Idle-, Level-up- und Siegesanimation, respektiert „Animationen aus“/Reduced Motion, 2D-Fallback bei Grafikstufe „Performance“ oder ohne WebGL.
+- **Inventar** (ADR-029): 22 kosmetische Teile mit festen Bedingungen (Level/Erfolg); gesperrte Teile sind nicht wählbar und werden nach XP-Korrekturen automatisch ersetzt.
+
+## Neue Abhängigkeit
+- **three 0.187.0** (MIT, aktiv gepflegt, keine Abhängigkeiten): 133 KB gzip, nur auf Charakterseiten geladen. In THIRD_PARTY_NOTICES eingetragen.
+
+## Testergebnisse (17.12.2026, Windows 11)
+| Prüfung | Ergebnis |
+|---|---|
+| TypeScript strict | ✅ 0 Fehler |
+| ESLint | ✅ 0 Fehler |
+| Unit-/Integrationstests | ✅ 152/152 (davon V5: 15 Regeln/Daten, 1 Migration) |
+| E2E (Desktop + Mobil) | ✅ 54/54 |
+| Lizenzen | ✅ 13 Produktionsabhängigkeiten |
+| npm audit (Produktion) | ✅ 0 Schwachstellen |
+| npm audit (inkl. Build-Werkzeuge) | ⚠️ 4 „moderate“ in vite-plugin-pwa → workbox-build → minimatch (nur Build-Zeit, nicht in der App; Fix wäre ein Downgrade) – beobachten |
+| Build | ✅ |
+
+### Während der Entwicklung gefundene und behobene Fehler
+- „Wochenroutine erreicht“ hätte doppelt XP gebracht (direkt und über die Mission) → nur noch über die Mission.
+- Skill Tree zeigte „Wand-Liegestütz“ als offen, obwohl „10 Liegestütze“ erreicht war → leichtere Stufen gelten als abgedeckt (ohne XP).
+- Missionskarten: Titel wurden auf dem Handy von Abzeichen überdeckt → eigene Zeile.
+
+## Performance
+Start-Bundle 163 KB gzip (unverändert gegenüber V4 bis auf ~1 KB). Der XP-Abgleich läuft nach dem ersten Anzeigen im Hintergrund (eigener Chunk). 3D nur auf Charakterseiten; Bildrate/Wärme auf dem iPhone **nicht gemessen**.
+
+## Praxistests iPhone – **nicht durchgeführt**
+Offen: R1–R10 (docs/TESTANLEITUNG-V5.md), insbesondere 3D-Flüssigkeit und Wärme (P11), sowie alle Praxistests aus V1–V4.
+
+## Bekannte Grenzen
+- Der Charakter ist bewusst einfach (Grundformen); Abzeichen erscheinen als Emblem, nicht als Aufnäher.
+- Rangaufstieg nutzt dieselbe Feier wie ein Level-up (mit Hinweis „Neuer Rang“).
+- XP werden nach Datenänderungen im Hintergrund neu abgeglichen; direkt nach dem Löschen einer Einheit kann der Verlauf für einen Moment noch den alten Stand zeigen.
+
+---
+
 # Release Report – V4 Performance Center
 
 | | |

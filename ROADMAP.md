@@ -40,7 +40,7 @@ Projektstruktur · Dev-Umgebung · Architektur · Designsystem · Logo · App-Ic
 - Exporte: PDF (clientseitig), CSV, JSON.
 - GPS im Vordergrund (Geolocation API), Karte (Leaflet/MapLibre + lizenzkonforme Kacheln), Strecken ohne Kacheln darstellbar, GPS-Lücken markiert, GPX-Import, Höhenprofil.
 
-## V5 – RPG SYSTEM
+## V5 – RPG SYSTEM ✅ umgesetzt (0.5.0), wartet auf Abnahme – Details: ADR-024 bis ADR-029
 - `xpTransactions` als Ledger mit eindeutigem Quellschlüssel (z. B. `workout:<id>`) → keine Doppelbuchung; Level/Rang berechnet (`modules/rpg/progression.ts`).
 - Ränge Rookie…Ascendant, konfigurierbare Kurve, Rangaufstiegsanimation, Level-Historie.
 - Erfolge, Abzeichen, Titel, Wochen-/Monatsmissionen, saisonale Events, Streak nach Wochenroutine (Ruhe/Krankheit/Pause neutral).

@@ -135,3 +135,27 @@ Format: Kontext → Entscheidung → Konsequenzen. Neue Entscheidungen anhängen
 ## ADR-032 – Backup-Wiederherstellung vorgezogen (18.12.2026)
 **Kontext:** Der Nutzer will die App ab jetzt mit echten Daten nutzen. Ohne Wiederherstellung wären ein Gerätewechsel, der spätere Wechsel zur Stable-Version (eigener Speicher) oder ein Datenverlust durch iOS nicht auffangbar. Laut Roadmap kam das erst mit V10.
 **Entscheidung:** Wiederherstellung jetzt: Datei ist nicht vertrauenswürdig (60 MB-Limit, Format-/Versionsprüfung, jede Zeile per Zod; fehlerhafte Zeilen werden gezählt und übersprungen), Vorschau vor dem Einspielen, zwei Arten – „Ergänzen“ (fügt nur Fehlendes hinzu, überschreibt nichts, keine zweite laufende Einheit) und „Ersetzen“ (nur mit vorheriger Sicherung oder ausdrücklichem „nicht nötig“). Alles in einer Transaktion. Ein vollständiges Backup kann auch direkt auf dem Startbildschirm eingespielt werden. Fotos/Videos sind weiterhin nicht im JSON-Backup (V10).
+
+## ADR-033 – Apple-Health-Import im Web Worker, ZIP nativ entpackt (18.12.2026)
+**Kontext:** Apple-Health-Exporte sind oft mehrere hundert MB (export.xml bis > 1 GB entpackt). Sie dürfen die App nicht einfrieren und nicht komplett in den Speicher geladen werden.
+**Entscheidung:** Import in einem Web Worker. Das ZIP wird über das Inhaltsverzeichnis (inkl. ZIP64) gelesen und die einzelnen Dateien werden mit der eingebauten `DecompressionStream('deflate-raw')` **streamend** entpackt; export.xml wird zeilen-/blockweise geparst (kein DOM). Auch eine entpackte export.xml wird angenommen. Abbruch jederzeit; geschrieben wird erst nach Bestätigung der Vorschau.
+**Konsequenzen:** Keine neue Abhängigkeit. Voraussetzung: iOS/Safari ≥ 16.4 (DecompressionStream) – ältere Geräte erhalten eine klare Meldung.
+
+## ADR-034 – Datensparsamkeit bei Gesundheitsdaten (18.12.2026)
+**Entscheidung:** Importiert werden nur: Schlaf, Ruhepuls, HRV, Herzfrequenz (als Tageswerte), Schritte, Geh-/Laufdistanz, Workouts (+ Routen). **Nicht** importiert: Gewicht, Körperfett, BMI, Kalorien/Energie, Geburtsdatum, Größe, EKG, Zyklus, Medikamente, klinische Dokumente. Die Liste ist in der App sichtbar. Der Nutzer wählt vor dem Speichern die Kategorien.
+**Konsequenzen:** Passt zu den Jugend-Regeln (keine Körper-/Kalorienbewertung) und minimiert sensible Daten.
+
+## ADR-035 – Tageswerte statt Rohdaten, Quellenpriorität, idempotenter Import (18.12.2026)
+**Entscheidung:** Rohsamples werden zu Tageswerten verdichtet (Summe, Min/Ø/Max, Anzahl). Bei Summenwerten (Schritte, Distanz) wird je Stunde nur die Quelle mit dem höchsten Wert gezählt (Watch und iPhone messen oft gleichzeitig) – eine Annäherung an Apples Logik, in der App gekennzeichnet. Datum = lokale Zeit des Eintrags (aus dem Zeitstempel mit Zeitzone). Speicherung je (Messwert, Tag) bzw. Nacht/Workout mit eindeutigem Schlüssel – erneutes Importieren ersetzt statt zu verdoppeln. Jeder Import erscheint in der Importhistorie.
+
+## ADR-036 – Schlaf als Nächte, Phasen als Schätzung, Jugend-Empfehlung (18.12.2026)
+**Entscheidung:** Schlafsamples werden zu Nächten zusammengeführt (überlappende Intervalle vereinigt, Quelle mit Schlafphasen bevorzugt). Eine Nacht gehört zum Aufwachtag. Phasen (Kern, Tief, REM) heißen „Schätzung der Uhr“. Empfehlung für 13–17-Jährige: 8–10 Stunden (AASM). Regelmäßigkeit = Streuung der Schlafenszeit, nur grob beschrieben.
+
+## ADR-037 – Erholung grob gegen persönliche Basis (18.12.2026)
+**Entscheidung:** Signale: Ruhepuls und HRV gegen den eigenen 28-Tage-Median, Schlafdauer gegen Empfehlung, Trainingsminuten der letzten 7 Tage gegen den Schnitt der 4 Wochen davor, Tagebuch (Energie, Muskelkater, Krankheit). Ergebnis nur als „gut erholt / normal / eher erschöpft / zu wenig Daten“ mit den Gründen. Keine Prozent- oder Punktzahlen, keine Diagnosen, Hinweis auf ärztliche Abklärung bei Beschwerden.
+
+## ADR-038 – Kurzbefehle-Austauschformat (18.12.2026)
+**Entscheidung:** Ein dokumentiertes JSON-Format (`performance-x-health`, Version 1) für eigene iOS-Kurzbefehle; Import per Datei oder Einfügen. Gleiche Validierung und Verdichtung wie beim Apple-Export. Eine fertige .shortcut-Datei wird nicht ausgeliefert (signiertes Binärformat) – stattdessen eine Schritt-für-Schritt-Anleitung.
+
+## ADR-039 – Analyselabor ohne Kausalaussagen (18.12.2026)
+**Entscheidung:** Bis zu zwei Messwerte über die Zeit in **getrennten** Diagrammen mit eigener Skala und gemeinsamer Zeitachse; Hinweis „Gemeinsamer Verlauf ist kein Beweis für Ursache und Wirkung“. Keine automatischen Korrelationsbehauptungen.

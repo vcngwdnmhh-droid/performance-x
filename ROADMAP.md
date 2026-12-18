@@ -47,7 +47,7 @@ Projektstruktur · Dev-Umgebung · Architektur · Designsystem · Logo · App-Ic
 - Skill Tree (Push/Pull/Core/Balance/Mobility/Endurance) mit Voraussetzungen, Progressionen, Sicherheitsinfos, manueller Leistungsbestätigung.
 - 3D-Charakter (Three.js/R3F, lazy): Erstellung, Drehen, Kleidung/Farben, Abzeichen/Titel, Inventar, Idle-/Level-up-/Sieg-Animationen, Effekte; Grafikstufen. Spielwerte (Kraft, Ausdauer, Balance, Mobilität, Technik) nur aus Trainingsdaten, nie aus Körpermerkmalen.
 
-## V6 – HEALTH CENTER
+## V6 – HEALTH CENTER ✅ umgesetzt (0.6.0), wartet auf Abnahme – ADR-033 bis ADR-039
 - Apple-Health-Import: ZIP/XML **streamend im Web Worker** (große Exporte), Vorschau, Kategorienauswahl, Duplikaterkennung (Quelle+Typ+Zeitraum+Wert), Quellenpriorität Watch vs. iPhone (keine Doppelzählung), Zeitzonen, Einheiten, Abbruch, Transaktionen, Importhistorie, Workout-Routen (GPX).
 - Kurzbefehle-Export (dokumentierte Kurzbefehle → JSON-Datei/Zwischenablage → Import).
 - Manuelle Eingabe; Health Center; Sleep Lab (Phasen als Schätzung, Regelmäßigkeit, Trends, Jugend-Schlafempfehlung); Regenerationsanalyse gegen persönliche Baselines, ohne Scheinpräzision; Gesundheitstagebuch (alles optional); Analyselabor (frei kombinierbare Messwerte, getrennte Achsen, Datenquellen, keine Kausalaussagen); Gesundheitsberichte.

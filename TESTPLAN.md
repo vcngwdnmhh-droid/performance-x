@@ -32,7 +32,11 @@
 - **Integration:** Schema v4 + Migration v3→v4.
 - **E2E:** XP aus echtem Training mit Begründung, Level-up nur einmal, gelöschte Einheit storniert XP sichtbar; Skill selbst bestätigen/zurücknehmen; Charakter speichern, gesperrte Teile nicht wählbar, 2D-Fallback bei Grafikstufe „Performance“; Missionen/Erfolge; kein horizontales Überlaufen.
 
-### Ab V6 zusätzlich geplant
+### V6-Abdeckung
+- **Unit:** Datumsformate/Zeitzonen, Nacht-Zuordnung, Attribut-Dekodierung, Einheiten; Streaming-Parser unabhängig von Chunk-Grenzen; Schritte ohne Doppelzählung, Herzfrequenz-Tageswerte, Watch-Priorität; Körperdaten/Geburtsdatum werden nicht gelesen; Schlafnächte mit Phasen, Bett-Zeit, Nickerchen ausgeschlossen; Workouts mit Distanz/Route; echtes ZIP (deflate) inkl. Route; reine export.xml; fremde/kaputte Dateien; Abbruch; Sleep-Statistik, Empfehlung, Erholung (zu wenig Daten / auffällig / gut / krank), Labor-Reihen mit `null`; Repository: nur gewählte Kategorien, idempotent, manuelle Einträge bleiben, Import entfernen, Tagebuch-Validierung, Kurzbefehle-Format. Migration v4→v5.
+- **E2E:** Apple-ZIP im Web Worker (Produktions-Build) → Vorschau → Speichern → erneut ohne Duplikate → Sleep Lab, Startseite (4.000 statt 7.500 Schritte), Route unter Strecken; Seitenbreite mit Daten; falsche Dateien; Tagebuch/manueller Schlaf/Erholung inkl. krank; Kurzbefehl einfügen; kein horizontales Überlaufen.
+
+### Ab V7 zusätzlich geplant
  Zeitzonen, Einheiten, Migrationen v1→vN mit Echtdaten-Fixtures, Health-Import (große Dateien, Duplikate), Backup/Restore, KI-Action-Validierung (manipulierte Antworten, unzulässige Aktionen), Performance (große Historien, 3D-Speicher).
 
 ## Manuelle iPhone-Praxistests

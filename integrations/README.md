@@ -6,4 +6,4 @@ Anleitungen und Skripte für iOS-Zusatzlösungen. Machbarkeit: [docs/FEASIBILITY
 - `shortcuts/` – Apple-Kurzbefehle für Messwert-Export und Erinnerungen – **V6 / V10**
 - `scriptable/` – Scriptable-Skripte für Home- und Sperrbildschirm-Widgets – **V10**
 
-Noch leer: Es wird nichts als fertig dokumentiert, bevor es auf einem echten iPhone getestet wurde.
+Stand V6: `apple-health/` und `shortcuts/` beschreiben die umgesetzten Funktionen; die Praxistests auf einem echten iPhone stehen noch aus und sind dort so gekennzeichnet.

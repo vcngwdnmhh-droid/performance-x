@@ -2,6 +2,20 @@
 
 Format angelehnt an „Keep a Changelog“. Versionen: 0.x = Entwicklungsversionen V1–V9, 1.0.0 = V10 Final Release.
 
+## [0.6.0] – 2026-12-18 – V6 Health Center
+### Neu
+- **Apple-Health-Import** (ZIP oder export.xml) im Hintergrund mit Fortschritt und Abbruch, Vorschau und Auswahl der Bereiche; Schritte/Distanz ohne Doppelzählung von Uhr und iPhone; erneuter Import ohne Duplikate; Workouts mit Routen (erscheinen unter Strecken); Importhistorie mit „Entfernen“.
+- **Kurzbefehle-Format** zum Einfügen oder als Datei.
+- **Health Center:** Erholung gegen die eigenen Werte (gut erholt / normal / eher erschöpft / zu wenig Daten) mit Begründungen, Werte, manuelle Einträge.
+- **Sleep Lab:** Dauer, Zeiten, Regelmäßigkeit, Empfehlung 8–10 h (13–17 J.), Phasen als Schätzung.
+- **Gesundheitstagebuch:** Energie, Stimmung, Stress, Muskelkater, krank – alles freiwillig.
+- **Analyselabor** (zwei Messwerte, getrennte Skalen, keine Kausalaussagen) und **Gesundheitsbericht** (Druck/PDF).
+- Startseite: Karte „Gesundheit & Regeneration“ mit echten Daten. Datenbank-Schema v5.
+### Behoben
+- Dialoge auf dem Handy: bei langem Inhalt konnten die Knöpfe unten verdeckt sein.
+### Bewusst nicht importiert
+Gewicht, Körperfett, BMI, Kalorien, Geburtsdatum u. a. (ADR-034).
+
 ## [0.5.2] – 2026-12-18 – Backup-Wiederherstellung
 ### Neu
 - **Backup einspielen** unter Einstellungen → Daten & Speicher: Vorschau mit Anzahl je Bereich und fehlerhaften Einträgen, „Ergänzen“ oder „Ersetzen“ (mit Sicherung des aktuellen Stands).

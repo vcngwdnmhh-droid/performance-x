@@ -1,3 +1,47 @@
+# Release Report – V6 Health Center
+
+| | |
+|---|---|
+| Version | 0.6.0 (V6 – Health Center; enthält 0.5.2 Backup-Wiederherstellung) |
+| Datum | 18.12.2026 |
+| Kanal | Development (Deployment erst nach Zustimmung) |
+| Status | **Automatisierte Tests bestanden. iPhone-Praxistests nicht durchgeführt. Wartet auf Abnahme.** |
+
+## Implementierte Funktionen
+- **Apple-Health-Import** (ADR-033/034/035): ZIP (inkl. ZIP64) oder export.xml; Entpacken mit der eingebauten `DecompressionStream`, Parsen als Datenstrom im Web Worker (keine neue Abhängigkeit, kein DOM); Fortschritt, Abbruch, Vorschau, Kategorien wählen; Schreiben in einer Transaktion; Importhistorie mit Entfernen; erneuter Import ohne Duplikate; manuelle Einträge werden nie überschrieben; Workout-Routen landen unter „Strecken“.
+- **Datensparsamkeit:** Schlaf, Ruhepuls, HRV, Herzfrequenz (Tageswerte), Schritte, Distanz, Workouts. Nicht: Gewicht, Körperfett, BMI, Kalorien, Geburtsdatum, EKG u. a. – in der App sichtbar.
+- **Kurzbefehle-Austauschformat** (ADR-038) mit Anleitung.
+- **Health Center** mit Erholung gegen persönliche Basis (ADR-037), **Sleep Lab** (ADR-036), **Tagebuch**, **Analyselabor** (ADR-039), **Gesundheitsbericht**, manuelle Einträge, Startseiten-Karte.
+
+## Testergebnisse (18.12.2026, Windows 11)
+| Prüfung | Ergebnis |
+|---|---|
+| TypeScript strict | ✅ 0 Fehler |
+| ESLint | ✅ 0 Fehler |
+| Unit-/Integrationstests | ✅ 189/189 (V6: 12 Import/ZIP, 11 Analyse/Repository, 1 Migration) |
+| E2E (Desktop + Mobil) | ✅ 76/76 – inkl. echtem ZIP-Import im Web Worker des Produktions-Builds |
+| Lizenzen | ✅ 13 Produktionsabhängigkeiten, keine neue |
+| npm audit (Produktion) | ✅ 0 Schwachstellen |
+| Build | ✅ (Web Worker als eigene Datei) |
+
+### Während der Tests gefundene und behobene Fehler
+- **Dialoge auf dem Handy (alle):** Bei langem Inhalt verdeckte der Inhaltsbereich die Knöpfe unten („Speichern“ nicht antippbar). Ursache: fehlendes `min-h-0` im Scrollbereich – behoben im gemeinsamen Dialog.
+- **Importhistorie:** Lange Wörter ließen die Seite auf dem Handy breiter als den Bildschirm werden (Safari zoomt dann heraus, Tippziele verrutschen). Behoben; der Überlauf-Test prüft die Seiten jetzt **mit** Daten.
+- Zähler „manuelle Einträge behalten“ wurde den Tageswerten statt der Nächte abgezogen – korrigiert.
+
+## Performance
+Start-Bundle 168 KB gzip (+5 KB für die Gesundheitskarte der Startseite). Import im Web Worker, Speicherbedarf konstant (Streaming). **Nicht gemessen:** Dauer und Speicher bei echten, mehrere hundert MB großen Exporten auf dem iPhone (P12).
+
+## Praxistests iPhone – **nicht durchgeführt**
+H1–H11 (docs/TESTANLEITUNG-V6.md), dazu die offenen Tests aus V1–V5.
+
+## Bekannte Grenzen
+- Schritte/Distanz: Doppelzählungs-Schutz je Stunde ist eine Annäherung an Apples Logik – kleine Abweichungen zur Health-App möglich.
+- Schlafphasen sind Schätzungen der Uhr; Nickerchen werden der Nacht nicht zugerechnet.
+- ZIP-Import braucht iOS/Safari ≥ 16.4; sonst export.xml am PC entpacken.
+
+---
+
 # Release Report – 0.5.2 (Backup-Wiederherstellung)
 
 | | |

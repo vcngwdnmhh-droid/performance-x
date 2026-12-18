@@ -146,5 +146,21 @@ Legende: [x] erledigt & getestet · [~] erledigt, Praxistest ausstehend · [ ] o
 - [x] Import auf dem Startbildschirm, Sicherung vor dem Ersetzen
 - [ ] Fotos/Videos im Backup → V10
 
-## V6 – Health Center — Status: nicht begonnen (wartet auf Freigabe von V5)
-Aufgaben siehe ROADMAP.md → V6.
+## V6 – Health Center (Version 0.6.0) — Status: umgesetzt, wartet auf Abnahme
+- [x] Schema v5, Migration v4→v5, Zod-Schemas, Backup/Wiederherstellung inkl. Gesundheitsdaten
+- [x] Apple-Health-Import: Web Worker, ZIP nativ (inkl. ZIP64), Streaming-XML, Vorschau, Kategorien, Abbruch, Transaktion, Importhistorie (ADR-033)
+- [x] Datensparsamkeit (ADR-034), Tageswerte + Quellenpriorität + idempotent (ADR-035)
+- [x] Workout-Routen → Strecken
+- [x] Kurzbefehle-Format (ADR-038) + Anleitung (integrations/shortcuts)
+- [x] Manuelle Eingabe (Schlaf, Ruhepuls, HRV), Tagebuch
+- [x] Sleep Lab (ADR-036), Erholung gegen persönliche Basis (ADR-037), Analyselabor (ADR-039), Gesundheitsbericht
+- [~] Große Exporte (mehrere hundert MB) auf dem iPhone – Praxistest P12 ausstehend
+- [ ] Fertiger Kurzbefehl zum Herunterladen (nicht möglich ohne signierte Datei – nur Anleitung)
+
+### Tests
+- [x] 189 Unit-/Integrationstests
+- [x] 76 E2E-Tests (38 Szenarien × Desktop/Mobil)
+- [ ] iPhone-Praxistests (docs/TESTANLEITUNG-V6.md)
+
+## V7 – Nutrition Center — Status: nicht begonnen (wartet auf Freigabe von V6)
+Aufgaben siehe ROADMAP.md → V7.

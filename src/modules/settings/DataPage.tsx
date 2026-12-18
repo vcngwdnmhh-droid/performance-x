@@ -7,19 +7,9 @@ import { TextField } from '@/ui/Form';
 import { Icon } from '@/ui/Icon';
 import { PageHeader } from '@/ui/PageHeader';
 import { useToast } from '@/ui/Toast';
+import { downloadJson, RestoreCard } from './RestoreCard';
 
 const CONFIRM_WORD = 'LÖSCHEN';
-
-function download(name: string, content: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 export function DataPage() {
   const toast = useToast();
@@ -36,7 +26,7 @@ export function DataPage() {
     try {
       const now = new Date();
       const backup = await createBackup(now);
-      download(backupFileName(now), JSON.stringify(backup, null, 2));
+      downloadJson(backupFileName(now), JSON.stringify(backup, null, 2));
       toast('Backup erstellt.', 'success');
     } catch {
       toast('Export fehlgeschlagen.', 'error');
@@ -97,11 +87,12 @@ export function DataPage() {
         </Card>
         <Card>
           <CardHeader icon="download" title="Backup exportieren" />
-          <p className="text-sm text-muted">Exportiert alle lokalen Daten als versionierte JSON-Datei – inklusive Trainings, Pläne und eigener Übungen. Fotos und Videos eigener Übungen sind nicht enthalten (nur ihre Namen); ein vollständiger Export mit Medien folgt mit V10. Die Wiederherstellung mit Vorschau, Validierung und Duplikaterkennung folgt mit V10 – das Format ist bereits darauf ausgelegt.</p>
+          <p className="text-sm text-muted">Exportiert alle lokalen Daten als versionierte JSON-Datei – inklusive Trainings, Pläne und eigener Übungen. Fotos und Videos eigener Übungen sind nicht enthalten (nur ihre Namen); ein vollständiger Export mit Medien folgt mit V10. Tipp: Sichere regelmäßig, z. B. einmal pro Woche in die Dateien-App.</p>
           <Button className="mt-4" icon="download" onClick={() => void exportJson()} disabled={busy}>
             JSON-Backup herunterladen
           </Button>
         </Card>
+        <RestoreCard />
         <Card className="xl:col-span-2">
           <CardHeader icon="trash" title="Alle Daten löschen" />
           <p className="text-sm text-muted">

@@ -11,6 +11,7 @@ import { emptyProfileInput, labelOf, EQUIPMENT, TRAINING_GOALS, WORKLOAD_LEVELS,
 import { AboutSection, BaselineSection, GoalsSection, TrainingSection, PRIORITY_RANK } from '@/modules/profile/ProfileFields';
 import { readProfileFile } from '@/modules/profile/importProfileFile';
 import { clearOnboardingDraft, readOnboardingDraft, saveOnboardingDraft, type OnboardingDraft } from '@/db/onboardingDraft';
+import { applyBackup, BackupError, readBackupFile } from '@/db/restore';
 import { IosStorageHint } from '@/ui/IosStorageHint';
 
 const STEPS = [
@@ -49,7 +50,7 @@ function Welcome({ onStart, onImport, resume, onResume }: { onStart: () => void;
           {resume ? 'Neu beginnen' : 'Einrichtung starten'}
         </Button>
         <Button variant="ghost" icon="upload" onClick={() => fileRef.current?.click()} block>
-          Profil aus Datei importieren
+          Backup oder Profil importieren
         </Button>
         <input
           ref={fileRef}
@@ -147,6 +148,21 @@ export function Onboarding() {
   }, [step]);
 
   const handleImport = async (file: File) => {
+    // A full backup (e.g. when moving to another device or to Stable) restores everything at once.
+    try {
+      const analysis = await readBackupFile(file);
+      if (!analysis.tables.some((t) => t.name === 'profiles' && t.rows.length)) throw new BackupError('Das Backup enthält kein Profil.');
+      const r = await applyBackup(analysis, 'replace');
+      toast(`Backup eingespielt (${r.added} Einträge).`, 'success');
+      setTimeout(() => window.location.reload(), 600);
+      return;
+    } catch (e) {
+      if (e instanceof BackupError && e.message !== 'Das ist keine PERFORMANCE-X-Backup-Datei.') {
+        toast(e.message, 'error');
+        return;
+      }
+      // Not a backup → treat it as a profile file below.
+    }
     try {
       const data = await readProfileFile(file);
       setDraft(data);

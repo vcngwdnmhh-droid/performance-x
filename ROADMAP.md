@@ -74,6 +74,7 @@ Projektstruktur · Dev-Umgebung · Architektur · Designsystem · Logo · App-Ic
 - Grafikstufen Performance/Balanced/Ultra wirksam, Speicherfreigabe.
 
 ## V10 – FINAL RELEASE
+- Hinweis: Die JSON-Wiederherstellung wurde mit 0.5.2 vorgezogen (ADR-032); in V10 folgen Medien im Backup und der Rest.
 - Widget-Bibliothek in der App; iOS-Homescreen-/Sperrbildschirm-Widgets über Scriptable + Kurzbefehle (Daten per exportierter Widget-Datei, standardmäßig ohne Gesundheitsdaten, mit Aktualisierungszeit).
 - Erinnerungen: In-App, ICS-Kalenderexport (zuverlässigster kostenloser Weg), Kurzbefehle-Automationen; Web Push nur, falls ohne kostenpflichtigen Server praktikabel.
 - Backup-Wiederherstellung (Vorschau, Validierung, Duplikate, Konflikte, Versionen), optional ZIP inkl. Medien.

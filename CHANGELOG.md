@@ -2,6 +2,11 @@
 
 Format angelehnt an „Keep a Changelog“. Versionen: 0.x = Entwicklungsversionen V1–V9, 1.0.0 = V10 Final Release.
 
+## [0.5.2] – 2026-12-18 – Backup-Wiederherstellung
+### Neu
+- **Backup einspielen** unter Einstellungen → Daten & Speicher: Vorschau mit Anzahl je Bereich und fehlerhaften Einträgen, „Ergänzen“ oder „Ersetzen“ (mit Sicherung des aktuellen Stands).
+- Ein vollständiges Backup lässt sich auch direkt auf dem Startbildschirm einspielen (z. B. neues Gerät oder Wechsel zur Stable-Version).
+
 ## [0.5.1] – 2026-12-17 – Korrekturen nach Nutzertest
 ### Behoben
 - Alter (und alle anderen Zahlenfelder) ließ sich auf dem Handy nicht frei eingeben – es sprang auf 10 oder 99. Jetzt freie Eingabe, Prüfung beim Verlassen des Felds, Kommazahlen wo sinnvoll (z. B. 2,5 kg).

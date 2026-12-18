@@ -37,6 +37,8 @@ Jede neue Verbindung: Eintrag hier, gezielte CSP-Erweiterung in `vite.config.ts`
 
 - **RPG (V5):** keine neue Netzwerkverbindung; Three.js wird aus dem eigenen Bundle geladen. Der 3D-Charakter nutzt keine Kamera und keine Körperdaten. XP-Ledger ist manipulationssicher gegenüber Doppelbuchungen (eindeutiger Quellschlüssel), aber bewusst nicht gegen den Nutzer selbst geschützt (private App, keine Ranglisten).
 
+- **Backup-Wiederherstellung (0.5.2):** Datei gilt als nicht vertrauenswürdig – max. 60 MB, Format- und Versionsprüfung, jede Zeile per Zod, unbekannte Tabellen werden ignoriert, Einspielen in einer Transaktion; „Ersetzen“ erst nach Sicherung oder ausdrücklicher Bestätigung.
+
 ## Geplante Maßnahmen
 - V2+: Integritätsprüfungen für Trainingsdaten, Idempotenz-Schlüssel gegen Doppelbuchungen.
 - V6: Health-Import im Worker mit Größen-/Zeitlimits, Transaktionen in Batches, Abbruch ohne Teildaten.

@@ -1,3 +1,26 @@
+# Release Report – 0.5.2 (Backup-Wiederherstellung)
+
+| | |
+|---|---|
+| Version | 0.5.2 |
+| Datum | 18.12.2026 |
+| Anlass | Nutzer möchte die App jetzt dauerhaft nutzen – Daten müssen auf ein anderes Gerät / zur Stable-Version übertragbar sein |
+| Status | **Automatisierte Tests bestanden (165 Unit, 66 E2E). Auf dem iPhone nicht geprüft.** |
+
+## Umgesetzt (ADR-032)
+- Backup einspielen mit Vorschau (Anzahl je Bereich, fehlerhafte Einträge, nicht enthaltene Fotos/Videos), „Ergänzen“ oder „Ersetzen“.
+- „Ersetzen“ erst nach „Aktuellen Stand vorher sichern“ oder ausdrücklichem „Nicht nötig“.
+- Vollständiges Backup direkt auf dem Startbildschirm einspielbar.
+- Sicherheit: 60 MB-Limit, Format/Version, Zod je Zeile, eine Transaktion, keine zweite laufende Einheit, kein Wiederherstellen eines unfertigen Einrichtungs-Entwurfs.
+
+## Tests
+Unit: Rundlauf (Backup → alles löschen → Wiederherstellen), fremde/kaputte/neuere Dateien, fehlerhafte Zeilen, Ergänzen idempotent, Fotos eigener Übungen bleiben, keine zweite laufende Einheit. E2E: Backup → Löschen → Import auf dem Startbildschirm, Vorschau/Ergänzen/Ersetzen-Sperre, falsche Datei. Gesamt 165/165 Unit, 66/66 E2E.
+
+## Grenzen
+Fotos/Videos eigener Übungen sind weiterhin nicht im Backup (V10).
+
+---
+
 # Release Report – 0.5.1 (Korrekturen nach Nutzertest)
 
 | | |

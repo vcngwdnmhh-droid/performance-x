@@ -141,5 +141,10 @@ Legende: [x] erledigt & getestet · [~] erledigt, Praxistest ausstehend · [ ] o
 - [x] Hinweis auf getrennte Speicher Safari ↔ Home-Bildschirm-App (ADR-031)
 - [~] Bestätigung auf dem iPhone durch den Nutzer ausstehend
 
+## 0.5.2 – Backup-Wiederherstellung (aus V10 vorgezogen)
+- [x] Prüfung (Format, Version, Zod je Zeile), Vorschau, Ergänzen/Ersetzen, eine Transaktion (ADR-032)
+- [x] Import auf dem Startbildschirm, Sicherung vor dem Ersetzen
+- [ ] Fotos/Videos im Backup → V10
+
 ## V6 – Health Center — Status: nicht begonnen (wartet auf Freigabe von V5)
 Aufgaben siehe ROADMAP.md → V6.

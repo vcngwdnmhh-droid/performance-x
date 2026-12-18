@@ -5,9 +5,11 @@ import { ProgressRing } from '@/ui/Progress';
 import { Link } from 'react-router';
 import { ButtonLink } from '@/ui/Button';
 import { useActivePlan, useActiveSession, useCalendarEvents, useCompletedSessions, useTemplates } from '@/db/trainingHooks';
+import { useDiary, useHealthDays, useSleepNights } from '@/db/healthHooks';
+import { fmtHm, recovery } from '@/modules/health/analysis';
 import { dayEntry, openDue, weekStreak } from '@/modules/training/calendar';
 import { summarize } from '@/modules/training/session';
-import { isSameDay, weekDays, weekdayShort } from '@/core/dates';
+import { estimateCurrentAge, isSameDay, weekDays, weekdayShort } from '@/core/dates';
 import { labelOf, TRAINING_GOALS, GOAL_PRIORITIES, type Profile } from '@/validation/profile';
 import type { Settings } from '@/validation/settings';
 import { levelForXp, nextRank, rankForLevel } from '@/modules/rpg/progression';
@@ -256,13 +258,32 @@ function RecentWidget() {
   );
 }
 
-function HealthWidget() {
+function HealthWidget({ profile, now }: WidgetContext) {
+  const days = useHealthDays();
+  const nights = useSleepNights();
+  const diary = useDiary();
+  const sessions = useCompletedSessions();
+  if (!days || !nights || !diary || !sessions) return <WidgetSkeleton />;
+  const lastNight = nights.at(-1) ?? null;
+  if (!lastNight && days.length === 0 && diary.length === 0)
+    return (
+      <Card>
+        <CardHeader icon="heart" title="Gesundheit & Regeneration" />
+        <EmptyState icon="moon" title="Keine Gesundheitsdaten vorhanden">
+          Importiere Apple Health oder trag Schlaf und Tagebuch ein. Fehlende Werte werden nie als 0 angezeigt.
+        </EmptyState>
+        <ButtonLink to="/gesundheit" variant="ghost" className="mt-2 !min-h-10 !px-3 text-xs">
+          Zum Health Center
+        </ButtonLink>
+      </Card>
+    );
+  const r = recovery({ days, nights, diary, sessions, age: estimateCurrentAge(profile.age, profile.ageRecordedAt, now), now });
   return (
     <Card>
-      <CardHeader icon="heart" title="Gesundheit & Regeneration" />
-      <EmptyState icon="moon" title="Keine Gesundheitsdaten vorhanden">
-        Apple-Health-Import, Sleep Lab und Regenerationsanalyse folgen mit V6. Fehlende Werte werden nie als 0 angezeigt.
-      </EmptyState>
+      <CardHeader icon="heart" title="Gesundheit & Regeneration" action={<ButtonLink to="/gesundheit" variant="ghost" className="!min-h-10 !px-3 text-xs">Öffnen</ButtonLink>} />
+      <p className="px-display text-3xl">{r.status}</p>
+      <p className="mt-1 text-sm text-muted">{lastNight ? `Letzte Nacht: ${fmtHm(lastNight.asleepMin)} (${new Date(`${lastNight.date}T12:00:00`).toLocaleDateString('de-DE')})` : 'Noch keine Nacht erfasst.'}</p>
+      <p className="mt-3 text-xs text-faint">Grobe Einschätzung gegen deine eigenen Werte – keine Diagnose.</p>
     </Card>
   );
 }
@@ -298,7 +319,7 @@ export const WIDGETS: readonly WidgetDefinition[] = [
   { id: 'baseline', title: 'Ausgangswerte', icon: 'bolt', span: 1, render: (c) => <BaselineWidget {...c} /> },
   { id: 'streak', title: 'Trainingsserie', icon: 'flame', span: 1, render: (c) => <StreakWidget {...c} /> },
   { id: 'recent', title: 'Letzte Einheiten', icon: 'analysis', span: 1, render: () => <RecentWidget /> },
-  { id: 'health', title: 'Gesundheit & Regeneration', icon: 'heart', span: 1, render: () => <HealthWidget /> },
+  { id: 'health', title: 'Gesundheit & Regeneration', icon: 'heart', span: 1, render: (c) => <HealthWidget {...c} /> },
   { id: 'nutrition', title: 'Ernährungsplanung', icon: 'food', span: 1, render: () => <NutritionWidget /> },
   { id: 'coach', title: 'Coach', icon: 'coach', span: 1, render: (c) => <CoachWidget {...c} /> },
 ];

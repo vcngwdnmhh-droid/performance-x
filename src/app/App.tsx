@@ -46,6 +46,12 @@ const MissionsPage = lazy(() => import('@/modules/rpg/ui/MissionsAchievements').
 const AchievementsPage = lazy(() => import('@/modules/rpg/ui/MissionsAchievements').then((m) => ({ default: m.AchievementsPage })));
 const SkillTreePage = lazy(() => import('@/modules/rpg/ui/SkillTreePage').then((m) => ({ default: m.SkillTreePage })));
 const CharacterEditor = lazy(() => import('@/modules/rpg/ui/CharacterEditor').then((m) => ({ default: m.CharacterEditor })));
+const HealthHome = lazy(() => import('@/modules/health/ui/HealthHome').then((m) => ({ default: m.HealthHome })));
+const SleepPage = lazy(() => import('@/modules/health/ui/SleepDiary').then((m) => ({ default: m.SleepPage })));
+const DiaryPage = lazy(() => import('@/modules/health/ui/SleepDiary').then((m) => ({ default: m.DiaryPage })));
+const HealthImportPage = lazy(() => import('@/modules/health/ui/ImportPage').then((m) => ({ default: m.ImportPage })));
+const LabPage = lazy(() => import('@/modules/health/ui/LabReport').then((m) => ({ default: m.LabPage })));
+const HealthReportPage = lazy(() => import('@/modules/health/ui/LabReport').then((m) => ({ default: m.HealthReportPage })));
 const XpSync = lazy(() => import('@/modules/rpg/ui/XpSync'));
 const AreasPage = lazy(() => import('@/modules/menu/AreasPage').then((m) => ({ default: m.AreasPage })));
 
@@ -96,6 +102,12 @@ function AppRoutes() {
           <Route path="/analyse/strecken/:id" element={<TrackDetailPage />} />
           <Route path="/analyse/export" element={<ExportPage />} />
           <Route path="/analyse/bericht" element={<ReportPage />} />
+          <Route path="/gesundheit" element={<HealthHome />} />
+          <Route path="/gesundheit/schlaf" element={<SleepPage />} />
+          <Route path="/gesundheit/tagebuch" element={<DiaryPage />} />
+          <Route path="/gesundheit/import" element={<HealthImportPage />} />
+          <Route path="/gesundheit/labor" element={<LabPage />} />
+          <Route path="/gesundheit/bericht" element={<HealthReportPage />} />
           <Route path="/rpg" element={<RpgHome />} />
           <Route path="/rpg/missionen" element={<MissionsPage />} />
           <Route path="/rpg/erfolge" element={<AchievementsPage />} />

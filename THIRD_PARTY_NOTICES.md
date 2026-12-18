@@ -9,9 +9,17 @@ Im ausgelieferten App-Bundle enthaltene Software (Produktionsabhängigkeiten, ge
 | dexie, dexie-react-hooks | Apache-2.0 | https://github.com/dexie/Dexie.js |
 | zod | MIT | https://github.com/colinhacks/zod |
 | three (Three.js) – nur auf der Charakterseite nachgeladen (ab V5) | MIT | https://github.com/mrdoob/three.js |
+| zxing-wasm, @types/emscripten – Barcode, bei Bedarf geladen (ab V7) | MIT | https://github.com/Sec-ant/zxing-wasm |
+| ZXing-C++ (in zxing-wasm enthalten) | Apache-2.0 | https://github.com/zxing-cpp/zxing-cpp |
+| tesseract.js, tesseract.js-core (Tesseract OCR) – Texterkennung, bei Bedarf geladen (ab V7) | Apache-2.0 | https://github.com/naptha/tesseract.js |
+| @tesseract.js-data/deu – deutsches Sprachmodell (Paket MIT, Modelldaten tessdata_best Apache-2.0) | MIT / Apache-2.0 | https://github.com/naptha/tessdata |
+| Abhängigkeiten von tesseract.js: bmp-js, is-url, node-fetch, opencollective-postinstall, regenerator-runtime, tr46, whatwg-url, zlibjs (MIT), idb-keyval, wasm-feature-detect (Apache-2.0), webidl-conversions (BSD-2-Clause) | siehe links | npm |
 | workbox-window (+ generierter Service Worker mit Workbox-Runtime) | MIT | https://github.com/GoogleChrome/workbox |
 | @fontsource/barlow-condensed – Schrift „Barlow Condensed“ © The Barlow Project Authors | SIL Open Font License 1.1 | https://github.com/jpt/barlow |
 
 Entwicklungswerkzeuge (nicht ausgeliefert): Vite, TypeScript, Tailwind CSS, vite-plugin-pwa, Vitest, Testing Library, fake-indexeddb, jsdom, Playwright, ESLint, typescript-eslint – jeweils MIT, Apache-2.0 oder BSD.
 
 Die vollständigen Lizenztexte liegen in den jeweiligen Paketen unter `node_modules/<paket>/LICENSE`.
+
+## Daten
+Produktdaten stammen auf Abruf von [Open Food Facts](https://world.openfoodfacts.org) und Mitwirkenden, Lizenz [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Sie sind nicht Teil dieses Repositorys. Die Rezepte im Kochbuch sind eigene Texte.

@@ -2,6 +2,19 @@
 
 Format angelehnt an „Keep a Changelog“. Versionen: 0.x = Entwicklungsversionen V1–V9, 1.0.0 = V10 Final Release.
 
+## [0.7.0] – 2026-12-18 – V7 Nutrition Center
+### Neu
+- **Kochbuch** mit 26 Rezepten: Suche, Filter (Anlass, Dauer, Zubereitung), Favoriten, Portionen umrechnen, Alternativen, mögliche Allergene. Eigene Rezepte anlegen, vorhandene als Kopie anpassen.
+- **Kochmodus:** großer Text Schritt für Schritt, Zutaten je Schritt, mehrere Timer, Bildschirm bleibt an, macht nach dem Neuöffnen dort weiter.
+- **Mahlzeitenplan** für Woche und Monat, **Meal Prep** mit Haltbarkeitshinweis, Vorwoche übernehmen.
+- **Einkaufsliste:** abhaken, bearbeiten, aus Rezepten oder der ganzen Woche befüllen (gleiche Zutaten werden addiert), als Text kopieren.
+- **Barcode-Scanner** (Kamera, Foto oder Ziffern) und **Produktsuche** über Open Food Facts, offline gespeichert; eigene Produkte.
+- **Etikett lesen:** Texterkennung auf dem Gerät für Zutaten und Nährwerttabelle, Text korrigierbar.
+- **Rezeptgenerator** nach festen Regeln (keine KI), **Vorlieben** für Ernährungsweise, Unverträglichkeiten und Abneigungen.
+- Startseite zeigt die heute geplanten Mahlzeiten. Datenbank-Schema v6, Backup enthält alle Ernährungsdaten.
+### Bewusst nicht enthalten
+Kalorienziele, Diäten, Ernährungstagebuch, Bewertung von Lebensmitteln, Vorratsverwaltung (ADR-040). Gerichte per Foto erkennen folgt mit V8.
+
 ## [0.6.0] – 2026-12-18 – V6 Health Center
 ### Neu
 - **Apple-Health-Import** (ZIP oder export.xml) im Hintergrund mit Fortschritt und Abbruch, Vorschau und Auswahl der Bereiche; Schritte/Distanz ohne Doppelzählung von Uhr und iPhone; erneuter Import ohne Duplikate; Workouts mit Routen (erscheinen unter Strecken); Importhistorie mit „Entfernen“.

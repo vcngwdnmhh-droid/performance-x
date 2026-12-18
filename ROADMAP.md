@@ -52,7 +52,7 @@ Projektstruktur · Dev-Umgebung · Architektur · Designsystem · Logo · App-Ic
 - Kurzbefehle-Export (dokumentierte Kurzbefehle → JSON-Datei/Zwischenablage → Import).
 - Manuelle Eingabe; Health Center; Sleep Lab (Phasen als Schätzung, Regelmäßigkeit, Trends, Jugend-Schlafempfehlung); Regenerationsanalyse gegen persönliche Baselines, ohne Scheinpräzision; Gesundheitstagebuch (alles optional); Analyselabor (frei kombinierbare Messwerte, getrennte Achsen, Datenquellen, keine Kausalaussagen); Gesundheitsberichte.
 
-## V7 – NUTRITION CENTER
+## V7 – NUTRITION CENTER ✅ umgesetzt (0.7.0), wartet auf Abnahme – ADR-040 bis ADR-045
 - Barcode (ZXing im Browser, da iOS Safari kein `BarcodeDetector` hat) + manuelle Eingabe; Open Food Facts (ODbL, Attribution, Rate-Limits, lokaler Cache, unsichere Daten gekennzeichnet); eigene Produkte.
 - OCR (Tesseract.js, lokal) für Zutaten/Nährwerttabellen mit Korrektur & Bestätigung.
 - Kochbuch (Suche, Filter, Favoriten, Portionen, Zeiten, Alternativen, Timer), eigene Rezepte, regelbasierter Rezeptgenerator; Wochen-/Monatsplanung, Meal Prep, einfache Einkaufsliste, Kochmodus.

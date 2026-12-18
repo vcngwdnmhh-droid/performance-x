@@ -36,7 +36,11 @@
 - **Unit:** Datumsformate/Zeitzonen, Nacht-Zuordnung, Attribut-Dekodierung, Einheiten; Streaming-Parser unabhängig von Chunk-Grenzen; Schritte ohne Doppelzählung, Herzfrequenz-Tageswerte, Watch-Priorität; Körperdaten/Geburtsdatum werden nicht gelesen; Schlafnächte mit Phasen, Bett-Zeit, Nickerchen ausgeschlossen; Workouts mit Distanz/Route; echtes ZIP (deflate) inkl. Route; reine export.xml; fremde/kaputte Dateien; Abbruch; Sleep-Statistik, Empfehlung, Erholung (zu wenig Daten / auffällig / gut / krank), Labor-Reihen mit `null`; Repository: nur gewählte Kategorien, idempotent, manuelle Einträge bleiben, Import entfernen, Tagebuch-Validierung, Kurzbefehle-Format. Migration v4→v5.
 - **E2E:** Apple-ZIP im Web Worker (Produktions-Build) → Vorschau → Speichern → erneut ohne Duplikate → Sleep Lab, Startseite (4.000 statt 7.500 Schritte), Route unter Strecken; Seitenbreite mit Daten; falsche Dateien; Tagebuch/manueller Schlaf/Erholung inkl. krank; Kurzbefehl einfügen; kein horizontales Überlaufen.
 
-### Ab V7 zusätzlich geplant
+### V7-Abdeckung
+- **Unit:** Rezeptkatalog (Schema, jede Zutat kommt in einem Schritt vor, Ernährungsweise stimmt, Garhinweis bei Fleisch, keine Kalorienaussagen), Allergen-Hinweise mit Ausnahmen, Vorlieben, Suche/Filter, Mengen, Einkaufsliste ohne erfundene Mengen, Haltbarkeit, Barcode-Prüfziffer, Generator (je 200–300 Zufallsfälle: Zeitlimit, Vorlieben, nichts Rohes ohne Herd), Etikett-Text, Open-Food-Facts-Abbildung, Fehler und Begrenzung; Repository: eigene Kopien, Plan ohne Überschreiben, Backup-Rundlauf. Migration v5→v6.
+- **E2E (Produktions-Build):** Kochbuch → Portionen → Liste → Plan → Startseite; eigenes Rezept, Kochmodus mit Timer nach Neuladen; Meal Prep mit Haltbarkeitswarnung; Vorlieben und Generator; echter EAN-13 aus Foto und aus simuliertem Kamerabild, Kamera verweigert; Produkt offline aus dem Cache; echte Texterkennung ohne fremde Netzwerkzugriffe; kein horizontales Überlaufen. Open Food Facts ist in Tests simuliert.
+
+### Ab V8 zusätzlich geplant
  Zeitzonen, Einheiten, Migrationen v1→vN mit Echtdaten-Fixtures, Health-Import (große Dateien, Duplikate), Backup/Restore, KI-Action-Validierung (manipulierte Antworten, unzulässige Aktionen), Performance (große Historien, 3D-Speicher).
 
 ## Manuelle iPhone-Praxistests
@@ -53,7 +57,7 @@ Automatisierte Tests in Chromium ersetzen **keine** Tests in Safari auf einem ec
 | P7 | Update-Hinweis erscheint nach neuem Deployment, Daten bleiben | V1 |
 | P8 | JSON-Backup speichern (Dateien-App) | V1 |
 | P9 | Timer nach Sperren des Geräts, Wake Lock, Signalton (Details: docs/TESTANLEITUNG-V2-V3.md) | V2 |
-| P10 | Kamera, Barcode, OCR | V7/V9 |
+| P10 | Kamera, Barcode, OCR (Details: docs/TESTANLEITUNG-V7.md) | V7/V9 |
 | P11 | Pose-Erkennung, 3D-Anatomie, Charakteranimation (FPS, Wärme, Speicher) | V5/V9 |
 | P12 | Große Health-Importe | V6 |
 | P13 | Kurzbefehle, Scriptable-Widgets (Home/Sperrbildschirm), Erinnerungen | V6/V10 |

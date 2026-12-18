@@ -1,6 +1,6 @@
 # Architektur – PERFORMANCE X
 
-Stand: V6 Health Center (0.6.0)
+Stand: V7 Nutrition Center (0.7.0)
 
 ## Überblick
 
@@ -32,12 +32,14 @@ Keine eigenen Server, keine Konten. Die App ist vollständig statisch; alle Logi
 | Dexie + dexie-react-hooks | 4.4 | IndexedDB | Apache-2.0 |
 | Zod | 4.6 | Validierung | MIT |
 | vite-plugin-pwa / Workbox | 2.0 / 7.4 | Manifest, Service Worker | MIT |
+| zxing-wasm | 3.1 | Barcode (Worker, bei Bedarf geladen) | MIT (ZXing-C++ Apache-2.0) |
+| tesseract.js + Sprachdaten Deutsch | 7.0 | OCR (bei Bedarf geladen) | Apache-2.0 |
 | Vitest + Testing Library + fake-indexeddb | 5.1 | Unit/Integration | MIT / Apache-2.0 |
 | Playwright | 1.66 | E2E | Apache-2.0 |
 | ESLint + typescript-eslint | 10 / 8.76 | Lint | MIT |
 | Barlow Condensed (Fontsource) | 5.3 | Display-Schrift (lokal gebündelt) | OFL-1.1 |
 
-Bewusst noch **nicht** installiert (erst in ihrer Version, um Bundle und Angriffsfläche klein zu halten): Three.js/R3F (V5/V9), MediaPipe (V9), ECharts (V4), Leaflet/MapLibre (V4), Tesseract.js (V7), ZXing (V7). Begründung: ADR-003. TypeScript 7 (nativer Compiler) wird noch nicht von typescript-eslint unterstützt → TS 6.0 (ADR-004).
+Bewusst noch **nicht** installiert (erst in ihrer Version, um Bundle und Angriffsfläche klein zu halten): Three.js/R3F (V5/V9), MediaPipe (V9), ECharts (V4), Leaflet/MapLibre (V4). Begründung: ADR-003. TypeScript 7 (nativer Compiler) wird noch nicht von typescript-eslint unterstützt → TS 6.0 (ADR-004).
 
 ## Verzeichnisstruktur
 
@@ -80,6 +82,7 @@ docs/             Entscheidungen, Machbarkeit, Release Reports, Testanleitungen
 - **Performance Center (V4):** reine Logik in `src/modules/performance/` (`stats.ts`, `records.ts` – Rekorde werden berechnet, nicht gespeichert, `goals.ts`, `wrapped.ts`, `gps.ts`, `exportData.ts`), GPS-Recorder als Singleton (`gpsRecorder.ts`, läuft über Seitenwechsel weiter). Diagramme als eigene SVG-Komponenten (`src/ui/charts.tsx`, ADR-019). Routen unter `/analyse/…`.
 - **RPG (V5):** reine Regeln in `src/modules/rpg/` (`engine.ts` Wochen/Serien, `xp.ts` XP-Regeln + Ledger-Abgleich, `missions.ts`, `achievements.ts`, `skillTree.ts`, `attributes.ts`, `inventory.ts`, `progression.ts`). `XpSync` läuft global (lazy) und gleicht den Ledger idempotent mit den Daten ab. 3D-Charakter: Three.js ohne Wrapper (`ui/characterScene.ts`), nur auf Charakterseiten nachgeladen; 2D-SVG-Fallback.
 - **Health (V6):** `src/modules/health/` – `zip.ts` (ZIP/ZIP64-Leser mit DecompressionStream), `appleXml.ts` (Streaming-Parser, kein DOM), `aggregate.ts` (Tageswerte, Quellenpriorität, Schlafnächte), `importRun.ts` + `importWorker.ts` (Web Worker), `analysis.ts` (Sleep Lab, Erholung, Labor). Geschrieben wird erst nach Bestätigung im Hauptthread (`healthRepository.commitHealthImport`).
+- **Nutrition (V7):** `src/modules/nutrition/` – `logic.ts` (Filter, Mengen, Allergen-Hinweise, Einkauf, Prüfziffer), `catalog.ts` (Rezepte), `generator.ts` (Regeln), `off.ts` (Open Food Facts), `scan.ts` + `barcodeWorker.ts` (Barcode, OCR), `ocrParse.ts` (Etikett-Text), `mealAnalyzer.ts` (Schnittstelle V8). Die OCR-Dateien legt das Vite-Plugin `px-ocr-assets` unter `ocr/<version>/` ab; der Service Worker speichert sie und die Scanner-WASM erst bei der ersten Nutzung.
 - **Erweiterungspunkte für spätere Versionen:** Sportarten/Übungen/Programme als Daten mit Schema; Gesundheitsmesswerte als generische `healthSamples` mit Typ-Katalog und Einheit; KI-Anbieter hinter einer Provider-Schnittstelle; i18n über Text-Kataloge (UI ist bereits zentral formuliert, Datum via `Intl`).
 
 ## Routing
@@ -94,6 +97,7 @@ docs/             Entscheidungen, Machbarkeit, Release Reports, Testanleitungen
 - Schema v3 (V4, additiv, Migration getestet): `goals`, `manualRecords`, `tracks` (GPS/GPX-Punkte). Layout der Analyse-Karten: `meta.statsLayout` (JSON, Zod, tolerant gelesen).
 - Schema v4 (V5, additiv, Migration getestet): `xpTransactions` (Ledger, Primärschlüssel = eindeutiger Quellschlüssel), `skillConfirmations`, `rpgProfile` (Charakter, Titel, zuletzt gefeiertes Level).
 - Schema v5 (V6, additiv, Migration getestet): `healthDays` (Tageswerte je Messwert, Schlüssel `metric:date`), `sleepNights` (je Aufwachtag), `healthWorkouts`, `healthImports`, `diary`.
+- Schema v6 (V7, additiv, Migration getestet): `products` (Open-Food-Facts-Cache und eigene), `recipes` (nur eigene/generierte), `recipeFavorites`, `foodPrefs`, `mealPlans`, `shoppingItems`. Der Kochstand liegt in `meta` und wird nicht wiederhergestellt.
 - Zugriff ausschließlich über `src/db/trainingRepository.ts`, `healthRepository.ts`, `rpgRepository.ts`, `performanceRepository.ts` (validiert jeden Schreibvorgang) und Hooks (`trainingHooks.ts`, `exerciseHooks.ts`).
 - Jeder Datensatz: Zod-Schema, `schemaVersion`, ISO-Zeitstempel. Lesen ist tolerant (`coerceSettings` fällt feldweise auf Standardwerte zurück), Schreiben ist strikt (ungültige Daten werden nicht gespeichert).
 - Schreibzugriffe in Transaktionen (`db.transaction('rw', …)`), Lesen-Ändern-Schreiben atomar → keine verlorenen Updates (getestet).

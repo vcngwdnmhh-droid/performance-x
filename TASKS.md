@@ -162,5 +162,22 @@ Legende: [x] erledigt & getestet · [~] erledigt, Praxistest ausstehend · [ ] o
 - [x] 76 E2E-Tests (38 Szenarien × Desktop/Mobil)
 - [ ] iPhone-Praxistests (docs/TESTANLEITUNG-V6.md)
 
-## V7 – Nutrition Center — Status: nicht begonnen (wartet auf Freigabe von V6)
-Aufgaben siehe ROADMAP.md → V7.
+## V7 – Nutrition Center (Version 0.7.0) — Status: umgesetzt, wartet auf Abnahme
+- [x] Schema v6, Migration v5→v6, Zod-Schemas, Backup/Wiederherstellung
+- [x] Barcode: Kamera, Foto, manuell mit Prüfziffer (ADR-041)
+- [x] Open Food Facts: Abfrage, Suche, Cache, Attribution, eigene Begrenzung; eigene Produkte (ADR-043)
+- [x] OCR für Zutaten und Nährwerte mit Korrektur und Bestätigung (ADR-042)
+- [x] Kochbuch (26 Rezepte), eigene Rezepte, Favoriten, Portionen, Alternativen, Kochmodus mit Timern
+- [x] Wochen- und Monatsplan, Meal Prep, Einkaufsliste
+- [x] Rezeptgenerator (Regeln), Vorlieben und Unverträglichkeiten (ADR-044/045)
+- [x] Schnittstelle für den KI-Essensscanner, Alternative von Hand
+- [ ] KI-Essensscanner, KI-Rezepte, Ernährungsassistent → V8
+- [~] Scanner und OCR auf dem iPhone – Praxistest P10 ausstehend
+
+### Tests
+- [x] 249 Unit-/Integrationstests
+- [x] 94 E2E-Tests (Desktop + Mobil)
+- [ ] iPhone-Praxistests (docs/TESTANLEITUNG-V7.md)
+
+## V8 – AI Coach — Status: nicht begonnen (wartet auf Freigabe)
+Aufgaben siehe ROADMAP.md → V8.

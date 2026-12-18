@@ -12,13 +12,13 @@
 |---|---|---|---|---|
 | V1 | eigene Origin (GitHub Pages / localhost) | App-Dateien, Service-Worker-Updates | keine Nutzerdaten | aktiv |
 | V4 | Kartenkachel-Anbieter (z. B. OpenStreetMap) | optionale Karte unter Strecken | Kartenausschnitt (verrät den Standort) | **nicht umgesetzt** – Strecken werden ohne Karte gezeichnet (ADR-021); nur nach Zustimmung des Nutzers |
-| V7 | Open Food Facts API | Produktdaten per Barcode | nur der Barcode | geplant, nur auf Aktion |
+| V7 | `world.openfoodfacts.org`, `search.openfoodfacts.org` | Produktdaten per Barcode, Produktsuche | nur Barcode bzw. Suchbegriff (dabei sieht der Dienst wie jede Webseite die IP-Adresse) | aktiv, nur auf Aktion |
 | V8 | eigener KI-Gateway im privaten Netz | lokale KI | nur ausdrücklich freigegebene Kategorien | geplant, opt-in |
 
 Jede neue Verbindung: Eintrag hier, gezielte CSP-Erweiterung in `vite.config.ts`, Kennzeichnung in der App (App-Info).
 
 ## Umgesetzte Maßnahmen (V1)
-- **Content Security Policy** (Produktions-Build, Meta-Tag): `default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'` u. a. Inline-Skripte sind nicht erlaubt. `style-src` erlaubt `'unsafe-inline'` für React-Style-Attribute und das Splash-CSS. (GitHub Pages erlaubt keine eigenen HTTP-Header; `frame-ancestors` ist per Meta-Tag nicht wirksam.)
+- **Content Security Policy** (Produktions-Build, Meta-Tag): `default-src 'self'; script-src 'self'; connect-src 'self' + Open Food Facts (ab V7); img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'` u. a. Inline-Skripte sind nicht erlaubt. `style-src` erlaubt `'unsafe-inline'` für React-Style-Attribute und das Splash-CSS. (GitHub Pages erlaubt keine eigenen HTTP-Header; `frame-ancestors` ist per Meta-Tag nicht wirksam.)
 - `referrer: no-referrer`.
 - **Eingabevalidierung:** Alle gespeicherten Strukturen über Zod; unbekannte Felder werden verworfen; Größenlimit für Profil-Importdateien (64 KB); JSON-Parsing-Fehler werden abgefangen.
 - **Kein HTML aus Daten:** React escaped alle Texte; `dangerouslySetInnerHTML` wird nicht verwendet (Lint-Regel ab V3 geplant).
@@ -40,6 +40,8 @@ Jede neue Verbindung: Eintrag hier, gezielte CSP-Erweiterung in `vite.config.ts`
 - **Backup-Wiederherstellung (0.5.2):** Datei gilt als nicht vertrauenswürdig – max. 60 MB, Format- und Versionsprüfung, jede Zeile per Zod, unbekannte Tabellen werden ignoriert, Einspielen in einer Transaktion; „Ersetzen“ erst nach Sicherung oder ausdrücklicher Bestätigung.
 
 - **Gesundheitsdaten (V6):** Import-Dateien gelten als nicht vertrauenswürdig – ZIP-Größen/Offsets geprüft, Streaming ohne DOM, unbekannte Typen übersprungen, jeder gespeicherte Wert per Zod geprüft. Datensparsamkeit: keine Körper-, Kalorien- oder Identitätsdaten (ADR-034). Keine Netzwerkverbindung; der Web Worker stammt aus dem eigenen Bundle (CSP `'self'`). Berichte enthalten einen Hinweis zur Weitergabe.
+
+- **Ernährung (V7):** Open-Food-Facts-Antworten gelten als nicht vertrauenswürdig – Zod, HTML entfernt, Grenzwerte, Zeitlimit 12 s, ohne Cookies und Referrer, eigene Abfragebegrenzung. Scanner und Texterkennung laufen vollständig auf dem Gerät mit Dateien der eigenen Adresse (kein CDN); Kamerabilder und Fotos werden weder gespeichert noch übertragen. Unverträglichkeiten bleiben lokal.
 
 ## Geplante Maßnahmen
 - V2+: Integritätsprüfungen für Trainingsdaten, Idempotenz-Schlüssel gegen Doppelbuchungen.

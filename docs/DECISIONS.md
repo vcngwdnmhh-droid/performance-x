@@ -159,3 +159,23 @@ Format: Kontext → Entscheidung → Konsequenzen. Neue Entscheidungen anhängen
 
 ## ADR-039 – Analyselabor ohne Kausalaussagen (18.12.2026)
 **Entscheidung:** Bis zu zwei Messwerte über die Zeit in **getrennten** Diagrammen mit eigener Skala und gemeinsamer Zeitachse; Hinweis „Gemeinsamer Verlauf ist kein Beweis für Ursache und Wirkung“. Keine automatischen Korrelationsbehauptungen.
+
+## ADR-040 – Ernährung ohne Tagebuch, Zählen und Bewertung (18.12.2026)
+**Kontext:** Der Nutzer ist im Jugendalter. Kalorienzählen, Diäten und Lebensmittel-Bewertungen sind ausgeschlossen, ebenso Ernährungstagebuch und Vorratsverwaltung.
+**Entscheidung:** Der Plan speichert nur, was geplant ist – kein „gegessen“, keine Serien, keine XP fürs Essen. Rezepte zeigen keine Kalorien oder Nährwerte und werden nicht summiert. Nährwerte erscheinen nur beim einzelnen Produkt, so wie sie auf dem Etikett stehen. Nutri-Score, NOVA und ähnliche Bewertungen werden nicht abgerufen. Texte ermutigen zum Sattessen.
+
+## ADR-041 – Barcode: ZXing-C++ (WASM) im Web Worker (18.12.2026)
+**Kontext:** iOS Safari hat keinen `BarcodeDetector`. Geplant war ZXing im Browser.
+**Entscheidung:** `zxing-wasm` (MIT, ZXing-C++ Apache-2.0) statt `@zxing/browser`: aktiv gepflegt und schneller. Die WASM-Datei kommt aus dem eigenen Bundle (Voreinstellung der Bibliothek wäre ein CDN) und läuft im Worker, daher braucht die Seite kein `wasm-unsafe-eval` in der CSP. Wege: Kamera, Foto, Ziffern eintippen. Jede Nummer wird über ihre Prüfziffer geprüft. Kamerabilder werden nicht gespeichert; die Kamera stoppt beim Verlassen.
+
+## ADR-042 – OCR: Tesseract.js, selbst ausgeliefert (18.12.2026)
+**Entscheidung:** `tesseract.js` 7 mit deutschem Sprachmodell (`4.0.0_best_int`, 1,3 MB) unter `/ocr/<version>/` aus dem eigenen Build, kein CDN, kein Blob-Worker. Geladen wird erst bei der ersten Nutzung (etwa 5 MB), danach liefert der Service Worker die Dateien offline. Vorher wird das Foto in Graustufen mit mehr Kontrast umgewandelt. Der erkannte Text ist immer bearbeitbar; übernommen und gespeichert wird nur auf Knopfdruck. Nicht erkannte Werte bleiben leer.
+
+## ADR-043 – Open Food Facts nur auf Aktion (18.12.2026)
+**Entscheidung:** Produktabfrage über API v2 mit Feldauswahl, Textsuche über `search.openfoodfacts.org` (die alte Suche antwortete beim Test mit 503). Gesendet werden nur Barcode oder Suchbegriff, ohne Cookies und Referrer. Eigene Begrenzung auf 12 Abfragen und 8 Suchen pro Minute (Dienst: 15 bzw. 10), keine Suche beim Tippen. Antworten werden per Zod geprüft, HTML entfernt, unplausible Werte verworfen. Eine leere Allergenliste bedeutet „keine Angabe“, nicht „frei von“. Treffer liegen lokal (offline nutzbar), eigene Einträge haben Vorrang. Attribution und ODbL-Hinweis stehen in der App. Produktbilder werden nicht geladen.
+
+## ADR-044 – Allergen-Hinweise aus Zutatennamen (18.12.2026)
+**Entscheidung:** Für Rezepte und Zutatentexte werden die 14 EU-Allergene über Stichwörter erkannt (mit Ausnahmen wie Kokosmilch oder Reisnudeln). Das ist ein Hinweis, keine Garantie – die App sagt überall, dass das Etikett zählt. Unverträglichkeiten und Vorlieben sind freiwillig und bleiben auf dem Gerät.
+
+## ADR-045 – Rezeptgenerator mit Regeln, KI-Essensscanner als Schnittstelle (18.12.2026)
+**Entscheidung:** Der Generator kombiniert Beilage, Eiweißquelle, Gemüse und Würzung nach festen Regeln (Zeit, Vorlieben, Allergene; ohne Herd nie rohes Fleisch, Fisch oder Ei). Er ist als regelbasiert und „nicht probegekocht“ gekennzeichnet. Für V8 gibt es nur die typisierte Schnittstelle `MealAnalyzer`; ihr Ergebnis enthält absichtlich keine Mengen, Nährwerte oder Allergene. Bis dahin bietet die App die Suche nach Zutaten von Hand.

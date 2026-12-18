@@ -1,3 +1,61 @@
+# Release Report – V7 Nutrition Center
+
+| | |
+|---|---|
+| Version | 0.7.0 (V7 – Nutrition Center) |
+| Datum | 18.12.2026 |
+| Kanal | Development (Deployment erst nach Zustimmung) |
+| Status | **Automatisierte Tests bestanden. iPhone-Praxistests nicht durchgeführt. Wartet auf Abnahme.** |
+
+## Implementierte Funktionen
+- **Kochbuch** mit 26 Rezepten, eigene Rezepte, Favoriten, Portionen, Alternativen, **Kochmodus** mit Timern.
+- **Mahlzeitenplan** (Woche, Monat), **Meal Prep** mit Haltbarkeit, **Einkaufsliste**.
+- **Barcode** (Kamera, Foto, Ziffern), **Open Food Facts** (Abfrage, Suche, Cache), eigene Produkte.
+- **Texterkennung** für Etiketten auf dem Gerät, mit Korrektur.
+- **Rezeptgenerator** nach Regeln, **Vorlieben/Unverträglichkeiten**, Schnittstelle für den KI-Essensscanner (V8).
+- Kein Kalorienzählen, kein Tagebuch, keine Bewertung (ADR-040).
+
+## Abnahmekriterien
+| Kriterium | Ergebnis |
+|---|---|
+| Lebensmittel suchen oder scannen | ✅ automatisiert; Kamera nur simuliert |
+| OCR-Ergebnisse korrigieren | ✅ |
+| Rezepte speichern | ✅ |
+| Mahlzeitenplanung | ✅ |
+| Einkaufsliste bearbeiten | ✅ |
+| Offline-Alternativen | ✅ Kochbuch, Plan, Liste, Generator, gespeicherte Produkte; Scanner und OCR nach der ersten Nutzung |
+
+## Testergebnisse (18.12.2026, Windows 11)
+| Prüfung | Ergebnis |
+|---|---|
+| TypeScript strict, ESLint | ✅ 0 Fehler |
+| Unit-/Integrationstests | ✅ 249/249 |
+| E2E (Desktop + Mobil) | ✅ 94/94 |
+| Lizenzen | ✅ 28 Produktionspakete (neu: zxing-wasm, tesseract.js, deutsches Sprachmodell) |
+| npm audit (Produktion) | ✅ 0 Schwachstellen |
+| Echte Open-Food-Facts-Abfrage (Chromium, lokaler Build) | ✅ Suche und ein Produkt |
+| Texterkennung offline nach erster Nutzung (Chromium) | ✅ |
+
+### Während der Tests gefundene und behobene Fehler
+- Sojasoße wurde nur als „Soja“ erkannt. Normale Sojasoße enthält Weizen – jetzt auch „Gluten“.
+- Im Rezepteditor trugen Zeile und Eingabefeld dieselbe Beschriftung (verwirrend für Vorleseprogramme).
+- Die Lizenzprüfung meldete ein nicht installiertes optionales Paket als Fehler.
+
+## Performance
+Start-Bundle 173 KB gzip (+5 KB). Scanner (knapp 1 MB) und Texterkennung (etwa 5 MB) werden erst bei der ersten Nutzung geladen.
+
+## Praxistests iPhone – **nicht durchgeführt**
+N1–N10 (docs/TESTANLEITUNG-V7.md), dazu die offenen Tests aus V1–V6.
+
+## Bekannte Grenzen
+- Texterkennung wurde nur mit sauberem, gedrucktem Text getestet. Gewölbte, glänzende oder sehr kleine Etiketten liefern schlechtere Ergebnisse.
+- Allergen-Hinweise beruhen auf Zutatennamen und können etwas übersehen. Es zählt das Etikett.
+- Die Rezepte sind nicht probegekocht.
+- Der Timer-Ton kommt nur bei geöffneter App (iOS-Einschränkung).
+- Open Food Facts ist eine Gemeinschaftsdatenbank; Einträge können fehlen oder falsch sein.
+
+---
+
 # Release Report – V6 Health Center
 
 | | |

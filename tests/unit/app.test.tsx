@@ -40,7 +40,8 @@ describe('App', () => {
     await saveProfile({ ...emptyProfileInput(), name: 'Leer' });
     render(<App />);
     expect(await screen.findByText('Noch keine Trainingseinheiten')).toBeTruthy();
-    expect(screen.getByText('Keine Gesundheitsdaten vorhanden')).toBeTruthy();
+    // The health card loads its data asynchronously (V6) – wait for it.
+    expect(await screen.findByText('Keine Gesundheitsdaten vorhanden')).toBeTruthy();
     expect(screen.getAllByText('nicht angegeben')).toHaveLength(3);
   });
 

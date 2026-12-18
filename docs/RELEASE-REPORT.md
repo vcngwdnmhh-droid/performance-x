@@ -4,7 +4,7 @@
 |---|---|
 | Version | 0.7.0 (V7 – Nutrition Center) |
 | Datum | 18.12.2026 |
-| Kanal | Development (Deployment erst nach Zustimmung) |
+| Kanal | Development – veröffentlicht unter https://vcngwdnmhh-droid.github.io/performance-x/dev/ (19.12.2026, nach Zustimmung) |
 | Status | **Automatisierte Tests bestanden. iPhone-Praxistests nicht durchgeführt. Wartet auf Abnahme.** |
 
 ## Implementierte Funktionen
@@ -53,6 +53,14 @@ N1–N10 (docs/TESTANLEITUNG-V7.md), dazu die offenen Tests aus V1–V6.
 - Die Rezepte sind nicht probegekocht.
 - Der Timer-Ton kommt nur bei geöffneter App (iOS-Einschränkung).
 - Open Food Facts ist eine Gemeinschaftsdatenbank; Einträge können fehlen oder falsch sein.
+
+## Live-Prüfung Development (19.12.2026, nach Deployment mit Zustimmung)
+Chromium (Playwright, Desktop und Mobil-Ansicht 390 px) gegen die Dev-Seite – 36/36 bestanden:
+- Version 0.7.0; eine nachgebaute Datenbank von 0.6.0 (Schema v5) mit Profil wird beim Öffnen übernommen, das Profil bleibt erhalten; keine Konsolenfehler.
+- Echte Open-Food-Facts-Abfrage per Barcode; Texterkennung online und danach offline.
+- E2E-Tests von Ernährung, Gesundheit und Backup gegen die Live-Seite. Darin sind Open Food Facts und die Kamera simuliert; beim Backup-„Ersetzen“ wird nur die Sicherheitsabfrage geprüft.
+
+**Nicht geprüft:** echtes iPhone (Safari/Home-Bildschirm).
 
 ---
 

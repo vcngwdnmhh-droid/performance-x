@@ -68,7 +68,7 @@ describe('performance repository', () => {
   it('includes V4 tables in the JSON backup', async () => {
     await importTrack('Import', [pt(0), pt(1)], NOW);
     const b = await createBackup(NOW);
-    expect(b.dbSchemaVersion).toBe(5);
+    expect(b.dbSchemaVersion).toBe(6);
     expect(Object.keys(b.tables)).toEqual(expect.arrayContaining(['goals', 'manualRecords', 'tracks']));
     expect(b.tables.tracks).toHaveLength(1);
   });

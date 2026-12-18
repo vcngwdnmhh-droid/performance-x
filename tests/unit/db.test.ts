@@ -17,25 +17,31 @@ describe('database', () => {
     expect(DB_NAME).toBe('performance-x-development');
   });
 
-  it('opens schema v5 with the expected tables', async () => {
-    expect(db.verno).toBe(5);
+  it('opens schema v6 with the expected tables', async () => {
+    expect(db.verno).toBe(6);
     expect(db.tables.map((t) => t.name).sort()).toEqual([
       'calendarEvents',
       'changeLog',
       'customExercises',
       'diary',
+      'foodPrefs',
       'goals',
       'healthDays',
       'healthImports',
       'healthWorkouts',
       'manualRecords',
+      'mealPlans',
       'media',
       'meta',
       'plans',
+      'products',
       'profiles',
+      'recipeFavorites',
+      'recipes',
       'rpgProfile',
       'sessions',
       'settings',
+      'shoppingItems',
       'skillConfirmations',
       'sleepNights',
       'templates',
@@ -43,6 +49,28 @@ describe('database', () => {
       'tracks',
       'xpTransactions',
     ]);
+  });
+
+  it('migrates a v5 database to v6 without losing health data', async () => {
+    const name = 'px-migration-test-v6';
+    const old = new Dexie(name);
+    old.version(1).stores({ profiles: 'id', settings: 'id', meta: 'key' });
+    old.version(2).stores({ customExercises: 'id, archived, updatedAt', media: 'id, exerciseId', templates: 'id, updatedAt', plans: 'id', sessions: 'id, status, date, startedAt, templateId', calendarEvents: 'id, type', testResults: 'id, testId, date', changeLog: 'id, at, targetId' });
+    old.version(3).stores({ goals: 'id, status, updatedAt', manualRecords: 'id, exerciseId, date', tracks: 'id, sessionId, startedAt, recording' });
+    old.version(4).stores({ xpTransactions: 'sourceKey, kind, date, status', skillConfirmations: 'id', rpgProfile: 'id' });
+    old.version(5).stores({ healthDays: 'key, metric, date, [metric+date]', sleepNights: 'date', healthWorkouts: 'key, date', healthImports: 'id, importedAt', diary: 'date' });
+    await old.open();
+    await old.table('sleepNights').put({ date: '2026-12-01', asleepMin: 480 });
+    await old.table('diary').put({ date: '2026-12-01', energy: 4 });
+    old.close();
+    const v6 = new PxDatabase(name);
+    await v6.open();
+    expect(v6.verno).toBe(6);
+    expect((await v6.sleepNights.get('2026-12-01'))?.asleepMin).toBe(480);
+    expect((await v6.diary.get('2026-12-01'))?.energy).toBe(4);
+    expect(await v6.mealPlans.count()).toBe(0);
+    v6.close();
+    await Dexie.delete(name);
   });
 
   it('migrates a v4 database to v5 without losing RPG data', async () => {
@@ -57,7 +85,7 @@ describe('database', () => {
     old.close();
     const v5 = new PxDatabase(name);
     await v5.open();
-    expect(v5.verno).toBe(5);
+    expect(v5.verno).toBe(6);
     expect((await v5.xpTransactions.get('workout:a'))?.amount).toBe(50);
     expect(await v5.sleepNights.count()).toBe(0);
     v5.close();
@@ -75,7 +103,7 @@ describe('database', () => {
     old.close();
     const v4 = new PxDatabase(name);
     await v4.open();
-    expect(v4.verno).toBe(5);
+    expect(v4.verno).toBe(6);
     expect((await v4.goals.get('g1'))?.status).toBe('active');
     expect(await v4.xpTransactions.count()).toBe(0);
     v4.close();
@@ -103,7 +131,7 @@ describe('database', () => {
 
     const v3 = new PxDatabase(name);
     await v3.open();
-    expect(v3.verno).toBe(5);
+    expect(v3.verno).toBe(6);
     expect((await v3.sessions.get('s1'))?.date).toBe('2026-12-01');
     expect((await v3.meta.get('activePlanId'))?.value).toBe('p1');
     expect(await v3.goals.count()).toBe(0);
@@ -123,7 +151,7 @@ describe('database', () => {
 
     const v2 = new PxDatabase(name);
     await v2.open();
-    expect(v2.verno).toBe(5);
+    expect(v2.verno).toBe(6);
     expect((await v2.profiles.get('primary'))?.name).toBe('Alt');
     expect((await v2.meta.get('x'))?.value).toBe('1');
     expect(await v2.sessions.count()).toBe(0);
@@ -200,7 +228,7 @@ describe('backup & reset', () => {
     await updateSettings({ accent: 'cyan' });
     const backup = await createBackup(new Date('2026-03-01T00:00:00Z'));
     expect(backup.format).toBe(BACKUP_FORMAT);
-    expect(backup.dbSchemaVersion).toBe(5);
+    expect(backup.dbSchemaVersion).toBe(6);
     expect(backup.exportedAt).toBe('2026-03-01T00:00:00.000Z');
     expect(Object.keys(backup.tables).sort()).toEqual(db.tables.map((t) => t.name).sort());
     expect(backup.tables.profiles).toHaveLength(1);

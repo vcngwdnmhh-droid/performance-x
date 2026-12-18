@@ -33,14 +33,15 @@ export function Dialog({ open, onClose, title, children, footer }: { open: boole
     >
       {open && (
         <div className="flex max-h-[88dvh] flex-col">
-          <header className="flex items-center gap-3 border-b border-line px-5 py-3">
+          <header className="flex shrink-0 items-center gap-3 border-b border-line px-5 py-3">
             <h2 id={titleId} className="px-display flex-1 text-xl">
               {title}
             </h2>
             <IconButton icon="close" label="Schließen" onClick={onClose} />
           </header>
-          <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
-          {footer && <footer className="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{footer}</footer>}
+          {/* min-h-0: lets the body shrink and scroll so the footer buttons always stay visible on phones. */}
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">{children}</div>
+          {footer && <footer className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-line px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{footer}</footer>}
         </div>
       )}
     </dialog>

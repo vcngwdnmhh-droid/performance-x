@@ -8,6 +8,7 @@ import { calendarEventSchema, changeLogSchema, customExerciseSchema, planSchema,
 import { goalSchema, manualRecordSchema, trackSchema } from '@/validation/performance';
 import { rpgProfileSchema, skillConfirmationSchema, xpTransactionSchema } from '@/validation/rpg';
 import { diaryEntrySchema, healthDaySchema, healthImportSchema, healthWorkoutSchema, sleepNightSchema } from '@/validation/health';
+import { foodPrefsSchema, mealPlanSchema, productSchema, recipeFavoriteSchema, recipeSchema, shoppingItemSchema } from '@/validation/nutrition';
 
 /**
  * Restoring a JSON backup (pulled forward from V10). The file is untrusted:
@@ -48,6 +49,12 @@ const TABLES: readonly TableSpec[] = [
   { name: 'healthWorkouts', label: 'Gesundheit: Workouts', key: 'key', schema: healthWorkoutSchema },
   { name: 'healthImports', label: 'Gesundheit: Importe', key: 'id', schema: healthImportSchema },
   { name: 'diary', label: 'Gesundheitstagebuch', key: 'date', schema: diaryEntrySchema },
+  { name: 'products', label: 'Lebensmittel-Produkte', key: 'id', schema: productSchema },
+  { name: 'recipes', label: 'Eigene Rezepte', key: 'id', schema: recipeSchema },
+  { name: 'recipeFavorites', label: 'Rezept-Favoriten', key: 'recipeId', schema: recipeFavoriteSchema },
+  { name: 'foodPrefs', label: 'Essensvorlieben', key: 'id', schema: foodPrefsSchema },
+  { name: 'mealPlans', label: 'Geplante Mahlzeiten', key: 'id', schema: mealPlanSchema },
+  { name: 'shoppingItems', label: 'Einkaufsliste', key: 'id', schema: shoppingItemSchema },
 ];
 
 /** Only these app-state keys are restored (e.g. never an unfinished onboarding draft). */

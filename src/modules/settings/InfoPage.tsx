@@ -10,7 +10,9 @@ const OFFLINE_ROWS: [string, boolean][] = [
   ['Dashboard, Profil, Einstellungen', true],
   ['Daten-Export', true],
   ['Training, Bibliothek, Statistiken (ab V2–V4)', true],
-  ['Barcode-Abfragen, neue Kartenkacheln (ab V4/V7)', false],
+  ['Gesundheit, Kochbuch, Mahlzeitenplan, Einkaufsliste', true],
+  ['Gespeicherte und eigene Lebensmittel-Produkte', true],
+  ['Neue Produkte nachschlagen (Open Food Facts)', false],
   ['Lokale PC-KI (ab V8, PC muss erreichbar sein)', false],
 ];
 
@@ -49,8 +51,9 @@ export function InfoPage() {
           <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted">
             <li>Keine Konten, keine Tracker, keine Analytics, keine Werbung.</li>
             <li>Alle persönlichen Daten werden lokal in IndexedDB gespeichert.</li>
-            <li>Version {APP_VERSION} baut ausschließlich Verbindungen zur eigenen Adresse auf (App-Dateien und Updates). Eine Content Security Policy blockiert alle anderen Ziele.</li>
-            <li>Künftige externe Verbindungen (Open Food Facts, Kartenkacheln, eigener KI-Server) werden in SECURITY.md dokumentiert und in der App gekennzeichnet.</li>
+            <li>Version {APP_VERSION} verbindet sich mit der eigenen Adresse (App-Dateien, Scanner, Updates) und – nur wenn du ein Produkt suchst oder scannst – mit Open Food Facts. Eine Content Security Policy blockiert alle anderen Ziele.</li>
+            <li>An Open Food Facts gehen nur der Barcode oder dein Suchbegriff. Wie bei jeder Webseite sieht der Dienst dabei deine IP-Adresse. Kamerabilder und Fotos bleiben auf dem Gerät.</li>
+            <li>Künftige externe Verbindungen (Kartenkacheln, eigener KI-Server) werden in SECURITY.md dokumentiert und in der App gekennzeichnet.</li>
           </ul>
         </Card>
       </div>

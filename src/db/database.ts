@@ -15,6 +15,7 @@ import type {
 import type { Goal, ManualRecord, Track } from '@/validation/performance';
 import type { RpgProfile, SkillConfirmation, XpTransaction } from '@/validation/rpg';
 import type { DiaryEntry, HealthDay, HealthImport, HealthWorkout, SleepNight } from '@/validation/health';
+import type { FoodPrefs, MealPlan, Product, Recipe, RecipeFavorite, ShoppingItem } from '@/validation/nutrition';
 
 export interface MetaEntry {
   key: string;
@@ -56,6 +57,13 @@ export class PxDatabase extends Dexie {
   healthWorkouts!: EntityTable<HealthWorkout, 'key'>;
   healthImports!: EntityTable<HealthImport, 'id'>;
   diary!: EntityTable<DiaryEntry, 'date'>;
+  // V7 (schema v6)
+  products!: EntityTable<Product, 'id'>;
+  recipes!: EntityTable<Recipe, 'id'>;
+  recipeFavorites!: EntityTable<RecipeFavorite, 'recipeId'>;
+  foodPrefs!: EntityTable<FoodPrefs, 'id'>;
+  mealPlans!: EntityTable<MealPlan, 'id'>;
+  shoppingItems!: EntityTable<ShoppingItem, 'id'>;
 
   constructor(name: string) {
     super(name);
@@ -95,11 +103,20 @@ export class PxDatabase extends Dexie {
       healthImports: 'id, importedAt',
       diary: 'date',
     });
+    // V7 – additive only: product cache, own recipes, favourites, food preferences, meal plan, shopping list.
+    this.version(6).stores({
+      products: 'id, barcode, updatedAt',
+      recipes: 'id, updatedAt',
+      recipeFavorites: 'recipeId',
+      foodPrefs: 'id',
+      mealPlans: 'id, date, recipeId, prepGroup',
+      shoppingItems: 'id, createdAt',
+    });
   }
 }
 
 /** One database per release channel – development data never touches stable data. */
 export const DB_NAME = `performance-x-${APP_CHANNEL}`;
-export const DB_SCHEMA_VERSION = 5;
+export const DB_SCHEMA_VERSION = 6;
 
 export const db = new PxDatabase(DB_NAME);

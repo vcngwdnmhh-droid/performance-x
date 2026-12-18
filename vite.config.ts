@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 
 /**
  * Release channel: development | testing | stable.
@@ -38,7 +40,8 @@ function contentSecurityPolicy(): Plugin {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    "connect-src 'self'",
+    // Open Food Facts: product lookup by barcode and product search, only on user action (SECURITY.md).
+    "connect-src 'self' https://world.openfoodfacts.org https://search.openfoodfacts.org",
     "worker-src 'self'",
     "manifest-src 'self'",
     "media-src 'self' blob:",
@@ -54,6 +57,39 @@ function contentSecurityPolicy(): Plugin {
           '<!--CSP-->',
           `<meta http-equiv="Content-Security-Policy" content="${policy}" />`,
         );
+      },
+    };
+  }
+
+  /**
+   * OCR engine and German language data, served from our own origin under a
+   * versioned path (the library would otherwise load them from a CDN).
+   */
+  const require = createRequire(import.meta.url);
+  const moduleDir = (name: string) => dirname(require.resolve(`${name}/package.json`));
+  const ocrVersion = (JSON.parse(readFileSync(join(moduleDir('tesseract.js'), 'package.json'), 'utf-8')) as { version: string }).version;
+  const OCR_DIR = `ocr/${ocrVersion}`;
+  const OCR_FILES: Record<string, () => string> = {
+    'worker.min.js': () => join(moduleDir('tesseract.js'), 'dist/worker.min.js'),
+    'tesseract-core-lstm.wasm.js': () => join(moduleDir('tesseract.js-core'), 'tesseract-core-lstm.wasm.js'),
+    'tesseract-core-simd-lstm.wasm.js': () => join(moduleDir('tesseract.js-core'), 'tesseract-core-simd-lstm.wasm.js'),
+    'tesseract-core-relaxedsimd-lstm.wasm.js': () => join(moduleDir('tesseract.js-core'), 'tesseract-core-relaxedsimd-lstm.wasm.js'),
+    'deu.traineddata.gz': () => join(moduleDir('@tesseract.js-data/deu'), '4.0.0_best_int/deu.traineddata.gz'),
+  };
+  function ocrAssets(): Plugin {
+    return {
+      name: 'px-ocr-assets',
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const path = (req.url ?? '').split('?')[0] ?? '';
+          const file = path.includes(`/${OCR_DIR}/`) ? OCR_FILES[path.slice(path.lastIndexOf('/') + 1)] : undefined;
+          if (!file) return next();
+          res.setHeader('Content-Type', path.endsWith('.js') ? 'text/javascript' : 'application/octet-stream');
+          res.end(readFileSync(file()));
+        });
+      },
+      generateBundle() {
+        for (const [name, file] of Object.entries(OCR_FILES)) this.emitFile({ type: 'asset', fileName: `${OCR_DIR}/${name}`, source: readFileSync(file()) });
       },
     };
   }
@@ -76,6 +112,7 @@ function contentSecurityPolicy(): Plugin {
       __APP_VERSION__: JSON.stringify(pkg.version),
       __APP_CHANNEL__: JSON.stringify(channel),
       __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+      __OCR_PATH__: JSON.stringify(`${base}${OCR_DIR}`),
     },
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
@@ -84,6 +121,7 @@ function contentSecurityPolicy(): Plugin {
       react(),
       tailwindcss(),
       contentSecurityPolicy(),
+      ocrAssets(),
       VitePWA({
         // Updates are never activated silently: the user confirms them (no
         // interruption of an active training, see ROADMAP V10 update system).
@@ -117,6 +155,15 @@ function contentSecurityPolicy(): Plugin {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+          // Scanner and OCR files are large: cached on first use instead of at installation.
+          globIgnores: ['ocr/**'],
+          runtimeCaching: [
+            {
+              urlPattern: /\/(ocr\/[^?]+|assets\/[^/?]+\.wasm)$/,
+              handler: 'CacheFirst',
+              options: { cacheName: `performance-x-${channel}-scan`, expiration: { maxEntries: 12 }, cacheableResponse: { statuses: [200] } },
+            },
+          ],
           navigateFallback: 'index.html',
           navigateFallbackDenylist,
           cleanupOutdatedCaches: true,

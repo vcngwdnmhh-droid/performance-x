@@ -9,7 +9,9 @@ import { useDiary, useHealthDays, useSleepNights } from '@/db/healthHooks';
 import { fmtHm, recovery } from '@/modules/health/analysis';
 import { dayEntry, openDue, weekStreak } from '@/modules/training/calendar';
 import { summarize } from '@/modules/training/session';
-import { estimateCurrentAge, isSameDay, weekDays, weekdayShort } from '@/core/dates';
+import { useMeals } from '@/db/nutritionHooks';
+import { MEAL_SLOTS } from '@/validation/nutrition';
+import { dayKey, estimateCurrentAge, isSameDay, weekDays, weekdayShort } from '@/core/dates';
 import { labelOf, TRAINING_GOALS, GOAL_PRIORITIES, type Profile } from '@/validation/profile';
 import type { Settings } from '@/validation/settings';
 import { levelForXp, nextRank, rankForLevel } from '@/modules/rpg/progression';
@@ -288,13 +290,26 @@ function HealthWidget({ profile, now }: WidgetContext) {
   );
 }
 
-function NutritionWidget() {
+function NutritionWidget({ now }: WidgetContext) {
+  const today = dayKey(now);
+  const meals = useMeals(today, today);
   return (
     <Card>
-      <CardHeader icon="food" title="Ernährungsplanung" />
-      <EmptyState icon="food" title="Noch keine Mahlzeiten geplant">
-        Kochbuch, Wochenplanung und Einkaufsliste folgen mit V7.
-      </EmptyState>
+      <CardHeader icon="food" title="Ernährungsplanung" meta="Heute" action={<ButtonLink to="/ernaehrung" variant="ghost" className="!min-h-10 !px-3 text-xs">Öffnen</ButtonLink>} />
+      {!meals ? null : meals.length === 0 ? (
+        <EmptyState icon="food" title="Heute keine Mahlzeiten geplant">
+          Planen ist freiwillig. Ideen findest du im Kochbuch.
+        </EmptyState>
+      ) : (
+        <ul className="flex flex-col gap-1.5 text-sm">
+          {MEAL_SLOTS.flatMap((s) => meals.filter((m) => m.slot === s.id).map((m) => (
+            <li key={m.id} className="flex gap-2">
+              <span className="w-24 shrink-0 text-muted">{s.label}</span>
+              <span className="min-w-0 flex-1 font-medium break-words">{m.title}</span>
+            </li>
+          )))}
+        </ul>
+      )}
     </Card>
   );
 }
@@ -320,7 +335,7 @@ export const WIDGETS: readonly WidgetDefinition[] = [
   { id: 'streak', title: 'Trainingsserie', icon: 'flame', span: 1, render: (c) => <StreakWidget {...c} /> },
   { id: 'recent', title: 'Letzte Einheiten', icon: 'analysis', span: 1, render: () => <RecentWidget /> },
   { id: 'health', title: 'Gesundheit & Regeneration', icon: 'heart', span: 1, render: (c) => <HealthWidget {...c} /> },
-  { id: 'nutrition', title: 'Ernährungsplanung', icon: 'food', span: 1, render: () => <NutritionWidget /> },
+  { id: 'nutrition', title: 'Ernährungsplanung', icon: 'food', span: 1, render: (c) => <NutritionWidget {...c} /> },
   { id: 'coach', title: 'Coach', icon: 'coach', span: 1, render: (c) => <CoachWidget {...c} /> },
 ];
 

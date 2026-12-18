@@ -12,6 +12,8 @@ const tree = JSON.parse(execSync('npm ls --omit=dev --all --json', { encoding: '
 const seen = new Map();
 const walk = (deps = {}) => {
   for (const [name, info] of Object.entries(deps)) {
+    // Optional peer dependencies that are not installed have no version – nothing is shipped.
+    if (!info.version) continue;
     const key = `${name}@${info.version}`;
     if (seen.has(key)) continue;
     let license = 'UNKNOWN';

@@ -52,6 +52,18 @@ const DiaryPage = lazy(() => import('@/modules/health/ui/SleepDiary').then((m) =
 const HealthImportPage = lazy(() => import('@/modules/health/ui/ImportPage').then((m) => ({ default: m.ImportPage })));
 const LabPage = lazy(() => import('@/modules/health/ui/LabReport').then((m) => ({ default: m.LabPage })));
 const HealthReportPage = lazy(() => import('@/modules/health/ui/LabReport').then((m) => ({ default: m.HealthReportPage })));
+const NutritionHome = lazy(() => import('@/modules/nutrition/ui/NutritionHome').then((m) => ({ default: m.NutritionHome })));
+const FoodPrefsPage = lazy(() => import('@/modules/nutrition/ui/NutritionHome').then((m) => ({ default: m.FoodPrefsPage })));
+const RecipesPage = lazy(() => import('@/modules/nutrition/ui/Recipes').then((m) => ({ default: m.RecipesPage })));
+const RecipePage = lazy(() => import('@/modules/nutrition/ui/Recipes').then((m) => ({ default: m.RecipePage })));
+const RecipeEditorPage = lazy(() => import('@/modules/nutrition/ui/RecipeEditor').then((m) => ({ default: m.RecipeEditorPage })));
+const RecipeGeneratorPage = lazy(() => import('@/modules/nutrition/ui/GeneratorCooking').then((m) => ({ default: m.RecipeGeneratorPage })));
+const CookingPage = lazy(() => import('@/modules/nutrition/ui/GeneratorCooking').then((m) => ({ default: m.CookingPage })));
+const MealPlanPage = lazy(() => import('@/modules/nutrition/ui/PlanShopping').then((m) => ({ default: m.MealPlanPage })));
+const ShoppingPage = lazy(() => import('@/modules/nutrition/ui/PlanShopping').then((m) => ({ default: m.ShoppingPage })));
+const ScanPage = lazy(() => import('@/modules/nutrition/ui/Products').then((m) => ({ default: m.ScanPage })));
+const ProductPage = lazy(() => import('@/modules/nutrition/ui/Products').then((m) => ({ default: m.ProductPage })));
+const ProductEditorPage = lazy(() => import('@/modules/nutrition/ui/Products').then((m) => ({ default: m.ProductEditorPage })));
 const XpSync = lazy(() => import('@/modules/rpg/ui/XpSync'));
 const AreasPage = lazy(() => import('@/modules/menu/AreasPage').then((m) => ({ default: m.AreasPage })));
 
@@ -108,6 +120,19 @@ function AppRoutes() {
           <Route path="/gesundheit/import" element={<HealthImportPage />} />
           <Route path="/gesundheit/labor" element={<LabPage />} />
           <Route path="/gesundheit/bericht" element={<HealthReportPage />} />
+          <Route path="/ernaehrung" element={<NutritionHome />} />
+          <Route path="/ernaehrung/vorlieben" element={<FoodPrefsPage />} />
+          <Route path="/ernaehrung/rezepte" element={<RecipesPage />} />
+          <Route path="/ernaehrung/rezepte/neu" element={<RecipeEditorPage />} />
+          <Route path="/ernaehrung/rezepte/:id" element={<RecipePage />} />
+          <Route path="/ernaehrung/rezepte/:id/bearbeiten" element={<RecipeEditorPage />} />
+          <Route path="/ernaehrung/rezepte/:id/kochen" element={<CookingPage />} />
+          <Route path="/ernaehrung/generator" element={<RecipeGeneratorPage />} />
+          <Route path="/ernaehrung/plan" element={<MealPlanPage />} />
+          <Route path="/ernaehrung/einkauf" element={<ShoppingPage />} />
+          <Route path="/ernaehrung/scan" element={<ScanPage />} />
+          <Route path="/ernaehrung/produkte/neu" element={<ProductEditorPage />} />
+          <Route path="/ernaehrung/produkte/:id" element={<ProductPage />} />
           <Route path="/rpg" element={<RpgHome />} />
           <Route path="/rpg/missionen" element={<MissionsPage />} />
           <Route path="/rpg/erfolge" element={<AchievementsPage />} />

@@ -4,7 +4,7 @@
 |---|---|
 | Version | 0.6.0 (V6 – Health Center; enthält 0.5.2 Backup-Wiederherstellung) |
 | Datum | 18.12.2026 |
-| Kanal | Development (Deployment erst nach Zustimmung) |
+| Kanal | Development – veröffentlicht unter https://vcngwdnmhh-droid.github.io/performance-x/dev/ (18.12.2026, nach Zustimmung) |
 | Status | **Automatisierte Tests bestanden. iPhone-Praxistests nicht durchgeführt. Wartet auf Abnahme.** |
 
 ## Implementierte Funktionen
@@ -40,6 +40,16 @@ H1–H11 (docs/TESTANLEITUNG-V6.md), dazu die offenen Tests aus V1–V5.
 - Schlafphasen sind Schätzungen der Uhr; Nickerchen werden der Nacht nicht zugerechnet.
 - ZIP-Import braucht iOS/Safari ≥ 16.4; sonst export.xml am PC entpacken.
 
+
+## Live-Prüfung Development (18.12.2026, nach Deployment mit Zustimmung)
+Chromium (Playwright, Desktop und Mobil-Ansicht 390 px) gegen die Dev-Seite – 18/18 bestanden:
+- Version 0.6.0 auf der Info-Seite, Service Worker aktiv, App startet offline (inkl. Gesundheitsbereich), keine Konsolenfehler.
+- Apple-Health-ZIP-Import im Web Worker mit Vorschau, Speichern und erneutem Import ohne Duplikate; Abbruch und falsche Dateien; Tagebuch, manueller Schlaf und Erholung ohne Import; Kurzbefehl-JSON; kein horizontaler Überlauf (bestehende E2E-Tests, gegen die Live-Seite ausgeführt).
+- Backup herunterladen → alles löschen → beim Start wiederherstellen; Ergänzen mit Vorschau; beim Ersetzen nur die Sicherheitsabfrage (das eigentliche Ersetzen ist live nicht ausgeführt); falsche Datei wird abgelehnt.
+
+## Nicht geprüft
+- Kein Test auf einem echten iPhone (Safari/Home-Bildschirm), weder V6 noch V1–V5.
+- Kein echter, großer Apple-Health-Export (Dauer, Speicherbedarf); ZIP-Import benötigt iOS 16.4 oder neuer.
 ---
 
 # Release Report – 0.5.2 (Backup-Wiederherstellung)

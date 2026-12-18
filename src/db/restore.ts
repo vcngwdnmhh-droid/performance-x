@@ -7,6 +7,7 @@ import { coerceSettings } from '@/validation/settings';
 import { calendarEventSchema, changeLogSchema, customExerciseSchema, planSchema, sessionSchema, templateSchema, testResultSchema } from '@/validation/training';
 import { goalSchema, manualRecordSchema, trackSchema } from '@/validation/performance';
 import { rpgProfileSchema, skillConfirmationSchema, xpTransactionSchema } from '@/validation/rpg';
+import { diaryEntrySchema, healthDaySchema, healthImportSchema, healthWorkoutSchema, sleepNightSchema } from '@/validation/health';
 
 /**
  * Restoring a JSON backup (pulled forward from V10). The file is untrusted:
@@ -42,6 +43,11 @@ const TABLES: readonly TableSpec[] = [
   { name: 'xpTransactions', label: 'XP-Buchungen', key: 'sourceKey', schema: xpTransactionSchema },
   { name: 'skillConfirmations', label: 'Skill-Bestätigungen', key: 'id', schema: skillConfirmationSchema },
   { name: 'rpgProfile', label: 'Charakter', key: 'id', schema: rpgProfileSchema },
+  { name: 'healthDays', label: 'Gesundheit: Tageswerte', key: 'key', schema: healthDaySchema },
+  { name: 'sleepNights', label: 'Schlaf: Nächte', key: 'date', schema: sleepNightSchema },
+  { name: 'healthWorkouts', label: 'Gesundheit: Workouts', key: 'key', schema: healthWorkoutSchema },
+  { name: 'healthImports', label: 'Gesundheit: Importe', key: 'id', schema: healthImportSchema },
+  { name: 'diary', label: 'Gesundheitstagebuch', key: 'date', schema: diaryEntrySchema },
 ];
 
 /** Only these app-state keys are restored (e.g. never an unfinished onboarding draft). */

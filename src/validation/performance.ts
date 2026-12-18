@@ -92,7 +92,8 @@ export const MAX_TRACK_POINTS = 50_000;
 export const trackSchema = z.object({
   id: z.string().min(1),
   name: text(100),
-  source: z.enum(['gps', 'gpx']),
+  /** 'health' = route of an Apple-Health workout (V6). */
+  source: z.enum(['gps', 'gpx', 'health']),
   sessionId: z.string().min(1).nullable(),
   /** ISO time of the first point, or of the import when the GPX has no times. */
   startedAt: z.iso.datetime(),

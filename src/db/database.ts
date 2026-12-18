@@ -14,6 +14,7 @@ import type {
 } from '@/validation/training';
 import type { Goal, ManualRecord, Track } from '@/validation/performance';
 import type { RpgProfile, SkillConfirmation, XpTransaction } from '@/validation/rpg';
+import type { DiaryEntry, HealthDay, HealthImport, HealthWorkout, SleepNight } from '@/validation/health';
 
 export interface MetaEntry {
   key: string;
@@ -49,6 +50,12 @@ export class PxDatabase extends Dexie {
   xpTransactions!: EntityTable<XpTransaction, 'sourceKey'>;
   skillConfirmations!: EntityTable<SkillConfirmation, 'id'>;
   rpgProfile!: EntityTable<RpgProfile, 'id'>;
+  // V6 (schema v5)
+  healthDays!: EntityTable<HealthDay, 'key'>;
+  sleepNights!: EntityTable<SleepNight, 'date'>;
+  healthWorkouts!: EntityTable<HealthWorkout, 'key'>;
+  healthImports!: EntityTable<HealthImport, 'id'>;
+  diary!: EntityTable<DiaryEntry, 'date'>;
 
   constructor(name: string) {
     super(name);
@@ -80,11 +87,19 @@ export class PxDatabase extends Dexie {
       skillConfirmations: 'id',
       rpgProfile: 'id',
     });
+    // V6 – additive only: daily health values, sleep nights, health workouts, import history, diary.
+    this.version(5).stores({
+      healthDays: 'key, metric, date, [metric+date]',
+      sleepNights: 'date',
+      healthWorkouts: 'key, date',
+      healthImports: 'id, importedAt',
+      diary: 'date',
+    });
   }
 }
 
 /** One database per release channel – development data never touches stable data. */
 export const DB_NAME = `performance-x-${APP_CHANNEL}`;
-export const DB_SCHEMA_VERSION = 4;
+export const DB_SCHEMA_VERSION = 5;
 
 export const db = new PxDatabase(DB_NAME);

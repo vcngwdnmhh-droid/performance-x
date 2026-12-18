@@ -14,7 +14,7 @@ export const MAX_ACCURACY_M = 50;
  */
 export const GAP_MS = 30_000;
 export const GPX_GAP_MS = 300_000;
-export const gapFor = (source: 'gps' | 'gpx') => (source === 'gpx' ? GPX_GAP_MS : GAP_MS);
+export const gapFor = (source: 'gps' | 'gpx' | 'health') => (source === 'gps' ? GAP_MS : GPX_GAP_MS);
 /** Elevation changes below this are treated as noise. */
 const ELE_NOISE_M = 3;
 

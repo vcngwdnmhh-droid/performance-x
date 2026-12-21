@@ -58,7 +58,7 @@ Projektstruktur · Dev-Umgebung · Architektur · Designsystem · Logo · App-Ic
 - Kochbuch (Suche, Filter, Favoriten, Portionen, Zeiten, Alternativen, Timer), eigene Rezepte, regelbasierter Rezeptgenerator; Wochen-/Monatsplanung, Meal Prep, einfache Einkaufsliste, Kochmodus.
 - Schnittstelle für KI-Essensscanner (Umsetzung V8). Keine Diäten, kein Ernährungstagebuch, keine Vorratsverwaltung.
 
-## V8 – AI COACH
+## V8 – AI COACH ⏸ auf Wunsch übersprungen (ADR-046)
 - Offline Coach (regelbasiert, als solcher gekennzeichnet).
 - Chat-Bereich; Provider-Schnittstelle; Ollama über **eigenen Gateway** (`ai-server/`): Token-Auth, CORS-Allowlist, HTTPS im privaten Netz (z. B. Tailscale Serve oder eigene CA), nie öffentlich.
 - KI-Control-Center: Status, Server, Verbindungstest, Modelle, Fähigkeiten (Text/Bild/Dokument/Video), Kontext, Parameter, Timeout, Abbruch, Fehler, Offline-Modus.
@@ -66,7 +66,7 @@ Projektstruktur · Dev-Umgebung · Architektur · Designsystem · Logo · App-Ic
 - Wissensdatenbank mit echten Quellen. Dokument-/Bildanalyse, KI-Essensscanner (nur Vorschläge, keine Mengen/Allergene aus Fotos).
 - Action-System: KI-Vorschlag → typisiertes JSON → Zod + Berechtigung → Vorschau → Bestätigung → Ausführung → Protokoll → Undo. Keine Code-/Shell-/SQL-Ausführung.
 
-## V9 – 3D BODY LAB
+## V9 – 3D BODY LAB ✅ umgesetzt (0.9.0), wartet auf Abnahme – ADR-047 bis ADR-051
 - Anatomiemodell (lizenziert, z. B. Z-Anatomy/BodyParts3D, CC BY-SA) – reduziert & komprimiert (Draco/Meshopt, KTX2), lazy, LOD; Ebenen Muskeln/Skelett/Sehnen/Gelenke; Auswahl, Isolation, Erklärungen, passende Übungen, persönliche Historie.
 - Dynamische Muskelkarte aus dokumentierten Sätzen (keine Aussagen über Aktivierung/Regeneration).
 - Übungsanimationen auf eigenem Rig (Play/Pause/Loop/Zeitlupe/Phasen/Kamera/Muskelhighlight); fehlende Animationen ehrlich kennzeichnen.

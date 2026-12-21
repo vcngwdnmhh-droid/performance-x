@@ -40,7 +40,11 @@
 - **Unit:** Rezeptkatalog (Schema, jede Zutat kommt in einem Schritt vor, Ernährungsweise stimmt, Garhinweis bei Fleisch, keine Kalorienaussagen), Allergen-Hinweise mit Ausnahmen, Vorlieben, Suche/Filter, Mengen, Einkaufsliste ohne erfundene Mengen, Haltbarkeit, Barcode-Prüfziffer, Generator (je 200–300 Zufallsfälle: Zeitlimit, Vorlieben, nichts Rohes ohne Herd), Etikett-Text, Open-Food-Facts-Abbildung, Fehler und Begrenzung; Repository: eigene Kopien, Plan ohne Überschreiben, Backup-Rundlauf. Migration v5→v6.
 - **E2E (Produktions-Build):** Kochbuch → Portionen → Liste → Plan → Startseite; eigenes Rezept, Kochmodus mit Timer nach Neuladen; Meal Prep mit Haltbarkeitswarnung; Vorlieben und Generator; echter EAN-13 aus Foto und aus simuliertem Kamerabild, Kamera verweigert; Produkt offline aus dem Cache; echte Texterkennung ohne fremde Netzwerkzugriffe; kein horizontales Überlaufen. Open Food Facts ist in Tests simuliert.
 
-### Ab V8 zusätzlich geplant
+### V9-Abdeckung
+- **Unit:** Anatomiedateien (alle Strukturen vorhanden, richtige Seite und Lage, Größe, beschädigte Dateien), Muskelkarte, jede Animation in 40 Bildern (Reichweite, Boden, Gelenkgrenzen, Kontaktpunkte), Technikanalyse gegen die eigenen Animationen als Referenz (genaue Zahl bei 10, 15 und 30 Bildern/s, falsche Übungen, schlechte Sicht, Aussetzer, Teilbewegungen), keine Protokolladresse in der Pose-Bibliothek. Migration v6→v7.
+- **E2E (Produktions-Build):** Anatomie bedienen und offline laden; Muskelkarte aus echter Einheit; Animation steuern; echte Pose-Erkennung in Video und simulierter Kamera mit abgefilmter App-Animation, Korrektur, nur Zahlen gespeichert, keine fremden Verbindungen; Vergleich; kein horizontales Überlaufen.
+
+### Ab V8/V10 zusätzlich geplant
  Zeitzonen, Einheiten, Migrationen v1→vN mit Echtdaten-Fixtures, Health-Import (große Dateien, Duplikate), Backup/Restore, KI-Action-Validierung (manipulierte Antworten, unzulässige Aktionen), Performance (große Historien, 3D-Speicher).
 
 ## Manuelle iPhone-Praxistests
@@ -58,7 +62,7 @@ Automatisierte Tests in Chromium ersetzen **keine** Tests in Safari auf einem ec
 | P8 | JSON-Backup speichern (Dateien-App) | V1 |
 | P9 | Timer nach Sperren des Geräts, Wake Lock, Signalton (Details: docs/TESTANLEITUNG-V2-V3.md) | V2 |
 | P10 | Kamera, Barcode, OCR (Details: docs/TESTANLEITUNG-V7.md) | V7/V9 |
-| P11 | Pose-Erkennung, 3D-Anatomie, Charakteranimation (FPS, Wärme, Speicher) | V5/V9 |
+| P11 | Pose-Erkennung, 3D-Anatomie, Charakteranimation (FPS, Wärme, Speicher; Details: docs/TESTANLEITUNG-V9.md) | V5/V9 |
 | P12 | Große Health-Importe | V6 |
 | P13 | Kurzbefehle, Scriptable-Widgets (Home/Sperrbildschirm), Erinnerungen | V6/V10 |
 | P14 | GPS im Vordergrund und mit gesperrtem Display (Details: docs/TESTANLEITUNG-V4.md) | V4 |

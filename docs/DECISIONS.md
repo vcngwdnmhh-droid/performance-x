@@ -179,3 +179,25 @@ Format: Kontext → Entscheidung → Konsequenzen. Neue Entscheidungen anhängen
 
 ## ADR-045 – Rezeptgenerator mit Regeln, KI-Essensscanner als Schnittstelle (18.12.2026)
 **Entscheidung:** Der Generator kombiniert Beilage, Eiweißquelle, Gemüse und Würzung nach festen Regeln (Zeit, Vorlieben, Allergene; ohne Herd nie rohes Fleisch, Fisch oder Ei). Er ist als regelbasiert und „nicht probegekocht“ gekennzeichnet. Für V8 gibt es nur die typisierte Schnittstelle `MealAnalyzer`; ihr Ergebnis enthält absichtlich keine Mengen, Nährwerte oder Allergene. Bis dahin bietet die App die Suche nach Zutaten von Hand.
+
+## ADR-046 – V8 (KI) übersprungen, V9 vorgezogen (21.12.2026)
+**Entscheidung des Nutzers:** Die KI wird vorerst nicht gebaut. Der Coach-Bereich zeigt weiter „geplant für V8“. V9 hängt nicht von V8 ab. Die Pose-Erkennung im Techniklabor ist ein kleines lokales Erkennungsmodell, kein Sprachmodell.
+
+## ADR-047 – Anatomiemodell aus BodyParts3D (21.12.2026)
+**Kontext:** Vorgesehen war Z-Anatomy (CC BY-SA 4.0, Blender-Datei). Die Grundlage BodyParts3D steht laut Anbieter seit 27.02.2025 unter **CC BY 4.0**.
+**Entscheidung:** 237 Teile direkt aus BodyParts3D (STL-Spiegel, Commit `2c83c69`), mit Zustimmung des Nutzers geladen. `scripts/build-anatomy.mjs` verkleinert sie wiederholbar: Auswahl, 75 Strukturteile, rechte Hälfte (die App spiegelt), Vereinfachung mit meshoptimizer, Quantisierung, gzip. 343 MB werden zu 137, 329 und 681 KB für die Grafikstufen. Eigener JavaScript-Leser statt Draco oder Meshopt, daher kein weiterer WASM-Decoder.
+**Grenzen:** Von den Sehnen und Bändern gibt es nur die im Datensatz vorhandenen (fünf). Schulter, Ellenbogen, Handgelenk, Hüfte, Knie und Sprunggelenk sind Markierungen, berechnet aus der Stelle, an der die Knochen am nächsten liegen. Keine Texturen, daher keine Texturkompression nötig.
+
+## ADR-048 – Muskelkarte nur aus dokumentierten Sätzen (21.12.2026)
+**Entscheidung:** Gezählt werden erledigte Sätze abgeschlossener Einheiten je Hauptmuskel der Übung. Farben sind relativ zur meisttrainierten Gruppe im Zeitraum. Unterstützende Muskeln stehen getrennt. Muskeln ohne eigene Gruppe in der Bibliothek (z. B. Rotatorenmanschette) bleiben neutral. Der Text schließt Aussagen über Aktivierung, Muskelmasse und Erholung aus.
+
+## ADR-049 – Ein Rig, eigene Keyframes, geprüfte Geometrie (21.12.2026)
+**Entscheidung:** Alle Animationen nutzen ein gemeinsames Skelett mit fester Knochenlänge. Beschrieben werden nur Becken, Hände und Füße, Ellenbogen und Knie folgen per inverser Kinematik. Tests prüfen jede Bewegung in 40 Bildern: Ziele erreichbar, nichts im Boden, keine überbeugten Gelenke, Kontaktpunkte rutschen nicht. Fachlich sind die Bewegungen eigene Beschreibungen, **nicht** extern geprüft und keine Bewegungsmessung. Übungen ohne Animation behalten die Textanleitung und sagen das.
+
+## ADR-050 – MediaPipe Pose 0.10.21, fest angeheftet (21.12.2026)
+**Kontext:** Die aktuelle Version 1.5.0 sendet jede Minute Nutzungsdaten an `odml.pa.googleapis.com`. Das verstößt gegen „keine Tracker“.
+**Entscheidung:** Version **0.10.21** exakt angeheftet; sie enthält keine Protokolladresse. Ein Test bricht ab, sobald eine Google-Adresse in der Bibliothek auftaucht. Zusätzlich blockiert die CSP fremde Ziele. Laufzeit und Modell („lite“, 5,8 MB) kommen von der eigenen Adresse und werden erst bei Bedarf geladen. Die CSP erlaubt dafür `'wasm-unsafe-eval'` (nur WebAssembly, kein JavaScript-`eval`).
+**Auswertung:** eigene, reine Logik (`analyzer.ts`) mit Sichtbarkeitsschwelle: unter 0,5 wird nichts gezählt, unter 0,65 keine Technikhinweise.
+
+## ADR-051 – Keine Aufnahmen speichern (21.12.2026)
+**Entscheidung:** Das Techniklabor nimmt nichts auf. Importierte Videos bleiben eine Datei des Nutzers und werden nur im Speicher abgespielt. Gespeichert werden auf Knopfdruck ausschließlich Zahlen (Wiederholungen, Zeiten, geschätzte Winkel, Korrektur). Analysen geben keine XP und zählen nicht als Training.

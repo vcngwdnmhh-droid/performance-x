@@ -1,3 +1,56 @@
+# Release Report – V9 3D Body Lab
+
+| | |
+|---|---|
+| Version | 0.9.0 (V9 – 3D Body Lab; V8 auf Wunsch übersprungen) |
+| Datum | 21.12.2026 |
+| Kanal | Development (Deployment erst nach Zustimmung) |
+| Status | **Automatisierte Tests bestanden. iPhone-Praxistests nicht durchgeführt. Wartet auf Abnahme.** |
+
+## Implementierte Funktionen
+- **3D-Anatomie** mit 80 Strukturen in vier Ebenen, Auswahl, Isolieren, Erklärungen, Übungen, Verlauf.
+- **Muskelkarte** aus dokumentierten Sätzen.
+- **Übungsanimationen:** 67 Bewegungen für 82 Übungen, Zeitlupe, Phasen, freie Kamera.
+- **Techniklabor:** sechs Übungen, Kamera und Video, Zählen, Haltezeit, geschätzte Winkel und Tempo, Hinweise, Korrektur, Videovergleich.
+
+## Abnahmekriterien
+| Kriterium | Ergebnis |
+|---|---|
+| 3D-Modelle frei steuerbar | ✅ |
+| Anatomische Strukturen sinnvoll zugeordnet | ✅ automatisch geprüft und angesehen; keine fachliche Prüfung durch Dritte |
+| Animationen lassen sich bedienen | ✅ |
+| Kameraanalyse bei unterstützten Übungen | ✅ simuliert mit abgefilmter App-Figur (Kniebeuge); übrige Übungen nur mit berechneten Gelenkpunkten; **nie mit echten Menschen** |
+| Geringe Erkennungssicherheit wird angezeigt | ✅ |
+
+## Testergebnisse (21.12.2026, Windows 11)
+| Prüfung | Ergebnis |
+|---|---|
+| TypeScript strict, ESLint | ✅ 0 Fehler |
+| Unit-/Integrationstests | ✅ 341/341 |
+| E2E (Desktop + Mobil) | ✅ 108/108 |
+| Lizenzen | ✅ 29 Produktionspakete (neu: MediaPipe 0.10.21) |
+| npm audit (Produktion) | ✅ 0 Schwachstellen |
+
+### Während der Entwicklung gefunden und behoben
+- **Datenschutz:** Die aktuelle MediaPipe-Version sendet Nutzungsdaten an Google. Auf eine Version ohne diese Funktion festgelegt (ADR-050).
+- Neun Animationen hatten unmögliche Armwege oder den Kopf im Boden – durch die Geometrietests gefunden und korrigiert.
+- Beim hoch erhöhten Liegestütz lag die Brust weit vor den Händen – korrigiert.
+- Videos ohne Längenangabe wurden abgelehnt – die Länge wird jetzt ermittelt.
+
+## Performance
+Start-Bundle 174 KB gzip (unverändert). Anatomie 137–681 KB, Pose-Erkennung etwa 15 MB (übertragen rund 9 MB), alles erst bei Bedarf. 3D zeichnet nur bei Bewegung. **Nicht gemessen:** Bildrate, Wärme und Speicher auf dem iPhone.
+
+## Praxistests iPhone – **nicht durchgeführt**
+B1–B12 (docs/TESTANLEITUNG-V9.md), dazu die offenen Tests aus V1–V7.
+
+## Bekannte Grenzen
+- Eine Kamera schätzt Winkel nur in der Bildebene. Von der Seite filmen, sonst sind die Werte ungenau.
+- Animationen sind vereinfacht, der Handstand wird ohne Wand gezeigt. 229 Übungen haben noch keine Animation.
+- Nur wenige Sehnen und Bänder; große Gelenke als Markierung.
+- Modell einer erwachsenen männlichen Person, ohne Gesichtsmuskeln und Organe.
+
+---
+
 # Release Report – V7 Nutrition Center
 
 | | |

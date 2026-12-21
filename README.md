@@ -4,7 +4,7 @@
 
 Persönliches Fitness-, Gesundheits- und Calisthenics-System als Progressive Web App – für iPhone und PC, ohne Abo, ohne Konto, ohne Werbung, ohne Tracker. Alle persönlichen Daten bleiben lokal auf dem Gerät.
 
-> **Status:** V7 Nutrition Center (0.7.0, in Abnahme) auf Basis von V2–V6: Training, 311 Übungen, Statistik/GPS, RPG mit 3D-Charakter, dazu Apple-Health-Import, Sleep Lab, Erholung, Tagebuch, Analyselabor, Kochbuch, Mahlzeitenplan, Einkaufsliste und Produkt-Scanner. KI und Body Lab folgen in V8–V10, siehe [ROADMAP.md](ROADMAP.md) und [TASKS.md](TASKS.md).
+> **Status:** V9 3D Body Lab (0.9.0, in Abnahme) auf Basis von V2–V7: Training, 311 Übungen, Statistik/GPS, RPG mit 3D-Charakter, dazu Apple-Health-Import, Sleep Lab, Erholung, Tagebuch, Analyselabor, Kochbuch, Mahlzeitenplan, Einkaufsliste, Produkt-Scanner, 3D-Anatomie, Übungsanimationen und Techniklabor. V8 (KI) ist auf Wunsch zurückgestellt, V10 folgt, siehe [ROADMAP.md](ROADMAP.md) und [TASKS.md](TASKS.md).
 
 ## Schnellstart (PC)
 
@@ -33,7 +33,7 @@ Beim ersten E2E-Lauf einmalig: `npx playwright install chromium`.
 
 ## Auf dem iPhone installieren
 
-Siehe [docs/TESTANLEITUNG-V1.md](docs/TESTANLEITUNG-V1.md), für Training und Bibliothek [docs/TESTANLEITUNG-V2-V3.md](docs/TESTANLEITUNG-V2-V3.md), für die Analyse [docs/TESTANLEITUNG-V4.md](docs/TESTANLEITUNG-V4.md), für das RPG [docs/TESTANLEITUNG-V5.md](docs/TESTANLEITUNG-V5.md), für Gesundheit [docs/TESTANLEITUNG-V6.md](docs/TESTANLEITUNG-V6.md), für Ernährung [docs/TESTANLEITUNG-V7.md](docs/TESTANLEITUNG-V7.md). Kurz: Adresse in **Safari** öffnen → **Teilen** → **Zum Home-Bildschirm** → **Als Web-App öffnen** aktiviert lassen → **Hinzufügen**.
+Siehe [docs/TESTANLEITUNG-V1.md](docs/TESTANLEITUNG-V1.md), für Training und Bibliothek [docs/TESTANLEITUNG-V2-V3.md](docs/TESTANLEITUNG-V2-V3.md), für die Analyse [docs/TESTANLEITUNG-V4.md](docs/TESTANLEITUNG-V4.md), für das RPG [docs/TESTANLEITUNG-V5.md](docs/TESTANLEITUNG-V5.md), für Gesundheit [docs/TESTANLEITUNG-V6.md](docs/TESTANLEITUNG-V6.md), für Ernährung [docs/TESTANLEITUNG-V7.md](docs/TESTANLEITUNG-V7.md), für das Body Lab [docs/TESTANLEITUNG-V9.md](docs/TESTANLEITUNG-V9.md). Kurz: Adresse in **Safari** öffnen → **Teilen** → **Zum Home-Bildschirm** → **Als Web-App öffnen** aktiviert lassen → **Hinzufügen**.
 
 ## Persönliches Profil
 

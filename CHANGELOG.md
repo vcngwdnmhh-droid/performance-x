@@ -2,6 +2,15 @@
 
 Format angelehnt an „Keep a Changelog“. Versionen: 0.x = Entwicklungsversionen V1–V9, 1.0.0 = V10 Final Release.
 
+## [0.9.0] – 2026-12-21 – V9 3D Body Lab
+V8 (KI) wurde auf Wunsch übersprungen, deshalb gibt es keine Version 0.8.
+### Neu
+- **3D-Anatomie:** 47 Muskeln und Muskelgruppen, 20 Knochen, 5 Sehnen und Bänder, 8 Gelenkbereiche. Drehen, zoomen, antippen, Ebenen, allein zeigen, Erklärungen, passende Übungen und dein Verlauf.
+- **Muskelkarte:** Verteilung deiner eingetragenen Sätze in 3D für 7, 30, 90 Tage oder alles.
+- **Übungsanimationen** für 82 Übungen direkt auf der Übungsseite: Zeitlupe, einzelne Phasen, freie Kamera, Hauptmuskeln farbig.
+- **Techniklabor** für Liegestütz, Kniebeuge, Klimmzug, Pike Push-up, Ausfallschritt und Plank: zählt über Kamera oder eigenes Video, schätzt Winkel und Tempo, Ergebnis korrigierbar, zwei Videos vergleichen. Nichts wird aufgenommen oder übertragen.
+- Datenbank-Schema v7, im Backup enthalten.
+
 ## [0.7.0] – 2026-12-18 – V7 Nutrition Center
 ### Neu
 - **Kochbuch** mit 26 Rezepten: Suche, Filter (Anlass, Dauer, Zubereitung), Favoriten, Portionen umrechnen, Alternativen, mögliche Allergene. Eigene Rezepte anlegen, vorhandene als Kopie anpassen.

@@ -179,5 +179,20 @@ Legende: [x] erledigt & getestet · [~] erledigt, Praxistest ausstehend · [ ] o
 - [x] 94 E2E-Tests (Desktop + Mobil)
 - [ ] iPhone-Praxistests (docs/TESTANLEITUNG-V7.md)
 
-## V8 – AI Coach — Status: nicht begonnen (wartet auf Freigabe)
+## V9 – 3D Body Lab (Version 0.9.0) — Status: umgesetzt, wartet auf Abnahme
+- [x] Anatomiemodell mit geklärter Lizenz, drei Detailstufen, bei Bedarf geladen (ADR-047)
+- [x] Ebenen, Auswahl, Isolieren, Erklärungen, Übungen, Verlauf
+- [x] Muskelkarte (ADR-048)
+- [x] Animationssystem mit 67 Bewegungen für 82 Übungen (ADR-049)
+- [~] Übrige Übungen ohne Animation, in der App gekennzeichnet
+- [x] Techniklabor: Kamera, Video, Zählen, Haltezeit, Winkel, Tempo, Hinweise, Korrektur, Vergleich (ADR-050/051)
+- [x] Grafikstufen wirken auf Modell, Auflösung und Bildrate; Speicher wird freigegeben
+- [ ] Praxistest P11 auf dem iPhone (Bildrate, Wärme, Kamera)
+
+### Tests
+- [x] 341 Unit-/Integrationstests
+- [x] 108 E2E-Tests (Desktop + Mobil)
+- [ ] iPhone-Praxistests (docs/TESTANLEITUNG-V9.md)
+
+## V8 – AI Coach — Status: auf Wunsch übersprungen (ADR-046), kann nachgeholt werden
 Aufgaben siehe ROADMAP.md → V8.

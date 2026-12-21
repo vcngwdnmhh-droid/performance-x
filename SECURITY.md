@@ -18,7 +18,7 @@
 Jede neue Verbindung: Eintrag hier, gezielte CSP-Erweiterung in `vite.config.ts`, Kennzeichnung in der App (App-Info).
 
 ## Umgesetzte Maßnahmen (V1)
-- **Content Security Policy** (Produktions-Build, Meta-Tag): `default-src 'self'; script-src 'self'; connect-src 'self' + Open Food Facts (ab V7); img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'` u. a. Inline-Skripte sind nicht erlaubt. `style-src` erlaubt `'unsafe-inline'` für React-Style-Attribute und das Splash-CSS. (GitHub Pages erlaubt keine eigenen HTTP-Header; `frame-ancestors` ist per Meta-Tag nicht wirksam.)
+- **Content Security Policy** (Produktions-Build, Meta-Tag): `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' (ab V9, nur WebAssembly); connect-src 'self' + Open Food Facts (ab V7); img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'` u. a. Inline-Skripte sind nicht erlaubt. `style-src` erlaubt `'unsafe-inline'` für React-Style-Attribute und das Splash-CSS. (GitHub Pages erlaubt keine eigenen HTTP-Header; `frame-ancestors` ist per Meta-Tag nicht wirksam.)
 - `referrer: no-referrer`.
 - **Eingabevalidierung:** Alle gespeicherten Strukturen über Zod; unbekannte Felder werden verworfen; Größenlimit für Profil-Importdateien (64 KB); JSON-Parsing-Fehler werden abgefangen.
 - **Kein HTML aus Daten:** React escaped alle Texte; `dangerouslySetInnerHTML` wird nicht verwendet (Lint-Regel ab V3 geplant).
@@ -42,6 +42,8 @@ Jede neue Verbindung: Eintrag hier, gezielte CSP-Erweiterung in `vite.config.ts`
 - **Gesundheitsdaten (V6):** Import-Dateien gelten als nicht vertrauenswürdig – ZIP-Größen/Offsets geprüft, Streaming ohne DOM, unbekannte Typen übersprungen, jeder gespeicherte Wert per Zod geprüft. Datensparsamkeit: keine Körper-, Kalorien- oder Identitätsdaten (ADR-034). Keine Netzwerkverbindung; der Web Worker stammt aus dem eigenen Bundle (CSP `'self'`). Berichte enthalten einen Hinweis zur Weitergabe.
 
 - **Ernährung (V7):** Open-Food-Facts-Antworten gelten als nicht vertrauenswürdig – Zod, HTML entfernt, Grenzwerte, Zeitlimit 12 s, ohne Cookies und Referrer, eigene Abfragebegrenzung. Scanner und Texterkennung laufen vollständig auf dem Gerät mit Dateien der eigenen Adresse (kein CDN); Kamerabilder und Fotos werden weder gespeichert noch übertragen. Unverträglichkeiten bleiben lokal.
+
+- **Body Lab (V9):** keine neue Netzwerkverbindung. Die Pose-Bibliothek ist auf 0.10.21 angeheftet, weil neuere Versionen Nutzungsdaten an Google senden (ADR-050); ein Test und die CSP sichern das ab. Kamerabilder und Videos werden nur im Arbeitsspeicher ausgewertet, nie gespeichert oder übertragen. Die Kamera startet nur auf Knopfdruck und wird beim Beenden abgeschaltet.
 
 ## Geplante Maßnahmen
 - V2+: Integritätsprüfungen für Trainingsdaten, Idempotenz-Schlüssel gegen Doppelbuchungen.

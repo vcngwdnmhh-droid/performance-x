@@ -16,6 +16,7 @@ import type { Goal, ManualRecord, Track } from '@/validation/performance';
 import type { RpgProfile, SkillConfirmation, XpTransaction } from '@/validation/rpg';
 import type { DiaryEntry, HealthDay, HealthImport, HealthWorkout, SleepNight } from '@/validation/health';
 import type { FoodPrefs, MealPlan, Product, Recipe, RecipeFavorite, ShoppingItem } from '@/validation/nutrition';
+import type { TechniqueResult } from '@/validation/bodylab';
 
 export interface MetaEntry {
   key: string;
@@ -64,6 +65,8 @@ export class PxDatabase extends Dexie {
   foodPrefs!: EntityTable<FoodPrefs, 'id'>;
   mealPlans!: EntityTable<MealPlan, 'id'>;
   shoppingItems!: EntityTable<ShoppingItem, 'id'>;
+  // V9 (schema v7)
+  techniqueResults!: EntityTable<TechniqueResult, 'id'>;
 
   constructor(name: string) {
     super(name);
@@ -112,11 +115,13 @@ export class PxDatabase extends Dexie {
       mealPlans: 'id, date, recipeId, prepGroup',
       shoppingItems: 'id, createdAt',
     });
+    // V9 – additive only: confirmed technique analyses (numbers only, no pictures or videos).
+    this.version(7).stores({ techniqueResults: 'id, date, exercise' });
   }
 }
 
 /** One database per release channel – development data never touches stable data. */
 export const DB_NAME = `performance-x-${APP_CHANNEL}`;
-export const DB_SCHEMA_VERSION = 6;
+export const DB_SCHEMA_VERSION = 7;
 
 export const db = new PxDatabase(DB_NAME);

@@ -9,6 +9,7 @@ import { goalSchema, manualRecordSchema, trackSchema } from '@/validation/perfor
 import { rpgProfileSchema, skillConfirmationSchema, xpTransactionSchema } from '@/validation/rpg';
 import { diaryEntrySchema, healthDaySchema, healthImportSchema, healthWorkoutSchema, sleepNightSchema } from '@/validation/health';
 import { foodPrefsSchema, mealPlanSchema, productSchema, recipeFavoriteSchema, recipeSchema, shoppingItemSchema } from '@/validation/nutrition';
+import { techniqueResultSchema } from '@/validation/bodylab';
 
 /**
  * Restoring a JSON backup (pulled forward from V10). The file is untrusted:
@@ -55,6 +56,7 @@ const TABLES: readonly TableSpec[] = [
   { name: 'foodPrefs', label: 'Essensvorlieben', key: 'id', schema: foodPrefsSchema },
   { name: 'mealPlans', label: 'Geplante Mahlzeiten', key: 'id', schema: mealPlanSchema },
   { name: 'shoppingItems', label: 'Einkaufsliste', key: 'id', schema: shoppingItemSchema },
+  { name: 'techniqueResults', label: 'Technikanalysen', key: 'id', schema: techniqueResultSchema },
 ];
 
 /** Only these app-state keys are restored (e.g. never an unfinished onboarding draft). */

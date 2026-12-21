@@ -54,7 +54,10 @@ export const MODULES: readonly ModuleManifest[] = [
   { id: 'shopping', title: 'Einkaufsliste', description: 'Einfache Liste, auf Wunsch aus Rezepten befüllt.', icon: 'list', release: 'V7', status: 'available', route: '/ernaehrung/einkauf' },
   { id: 'foodscan', title: 'Produkte & Scanner', description: 'Barcode, Produktsuche und Etikett lesen.', icon: 'search', release: 'V7', status: 'available', route: '/ernaehrung/scan' },
   { id: 'coach', title: 'Coach & KI-Control-Center', description: 'Regelbasierter Offline Coach und optionale lokale PC-KI.', icon: 'coach', release: 'V8', status: 'planned' },
-  { id: 'bodylab', title: 'Body Lab & Techniklabor', description: '3D-Anatomie, Muskelkarte, Animationen, Pose-Erkennung.', icon: 'sparkle', release: 'V9', status: 'planned' },
+  { id: 'bodylab', title: '3D Body Lab', description: 'Muskeln, Knochen, Sehnen und Gelenke zum Drehen und Antippen.', icon: 'sparkle', release: 'V9', status: 'available', route: '/bodylab' },
+  { id: 'musclemap', title: 'Muskelkarte', description: 'Welche Muskelgruppen du wie oft trainiert hast.', icon: 'flame', release: 'V9', status: 'available', route: '/bodylab/muskelkarte' },
+  { id: 'animations', title: 'Übungsanimationen', description: 'Bewegungen in 3D mit Zeitlupe und Phasen.', icon: 'play', release: 'V9', status: 'available', route: '/bodylab/animationen' },
+  { id: 'technique', title: 'Techniklabor', description: 'Wiederholungen zählen und Winkel schätzen, ohne Aufnahme.', icon: 'target', release: 'V9', status: 'available', route: '/bodylab/technik' },
   { id: 'widgets', title: 'Widgets & Erinnerungen', description: 'Scriptable-Widgets, Kurzbefehle, Erinnerungen, Backups.', icon: 'sliders', release: 'V10', status: 'planned' },
 ];
 

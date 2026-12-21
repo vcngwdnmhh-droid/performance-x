@@ -64,6 +64,11 @@ const ShoppingPage = lazy(() => import('@/modules/nutrition/ui/PlanShopping').th
 const ScanPage = lazy(() => import('@/modules/nutrition/ui/Products').then((m) => ({ default: m.ScanPage })));
 const ProductPage = lazy(() => import('@/modules/nutrition/ui/Products').then((m) => ({ default: m.ProductPage })));
 const ProductEditorPage = lazy(() => import('@/modules/nutrition/ui/Products').then((m) => ({ default: m.ProductEditorPage })));
+const AnatomyPage = lazy(() => import('@/modules/bodylab/ui/BodyLab').then((m) => ({ default: m.AnatomyPage })));
+const MuscleMapPage = lazy(() => import('@/modules/bodylab/ui/BodyLab').then((m) => ({ default: m.MuscleMapPage })));
+const MotionListPage = lazy(() => import('@/modules/bodylab/ui/MotionPages').then((m) => ({ default: m.MotionListPage })));
+const TechniquePage = lazy(() => import('@/modules/bodylab/ui/Technique').then((m) => ({ default: m.TechniquePage })));
+const ComparePage = lazy(() => import('@/modules/bodylab/ui/Technique').then((m) => ({ default: m.ComparePage })));
 const XpSync = lazy(() => import('@/modules/rpg/ui/XpSync'));
 const AreasPage = lazy(() => import('@/modules/menu/AreasPage').then((m) => ({ default: m.AreasPage })));
 
@@ -133,6 +138,11 @@ function AppRoutes() {
           <Route path="/ernaehrung/scan" element={<ScanPage />} />
           <Route path="/ernaehrung/produkte/neu" element={<ProductEditorPage />} />
           <Route path="/ernaehrung/produkte/:id" element={<ProductPage />} />
+          <Route path="/bodylab" element={<AnatomyPage />} />
+          <Route path="/bodylab/muskelkarte" element={<MuscleMapPage />} />
+          <Route path="/bodylab/animationen" element={<MotionListPage />} />
+          <Route path="/bodylab/technik" element={<TechniquePage />} />
+          <Route path="/bodylab/technik/vergleich" element={<ComparePage />} />
           <Route path="/rpg" element={<RpgHome />} />
           <Route path="/rpg/missionen" element={<MissionsPage />} />
           <Route path="/rpg/erfolge" element={<AchievementsPage />} />

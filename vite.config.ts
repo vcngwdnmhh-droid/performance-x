@@ -35,7 +35,8 @@ const channelLabel: Record<Channel, string> = {
 function contentSecurityPolicy(): Plugin {
   const policy = [
     "default-src 'self'",
-    "script-src 'self'",
+    // 'wasm-unsafe-eval' only allows compiling WebAssembly (pose detection, V9) – JavaScript eval stays blocked.
+    "script-src 'self' 'wasm-unsafe-eval'",
     // Inline style attributes (React style props) and the inline splash <style>.
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
@@ -76,20 +77,31 @@ function contentSecurityPolicy(): Plugin {
     'tesseract-core-relaxedsimd-lstm.wasm.js': () => join(moduleDir('tesseract.js-core'), 'tesseract-core-relaxedsimd-lstm.wasm.js'),
     'deu.traineddata.gz': () => join(moduleDir('@tesseract.js-data/deu'), '4.0.0_best_int/deu.traineddata.gz'),
   };
-  function ocrAssets(): Plugin {
+  /** Pose detection runtime (SIMD build only: iOS 16.4+), also from our own origin. */
+  const poseVersion = (JSON.parse(readFileSync(join('node_modules/@mediapipe/tasks-vision', 'package.json'), 'utf-8')) as { version: string }).version;
+  const POSE_DIR = `pose/${poseVersion}`;
+  const POSE_FILES: Record<string, () => string> = {
+    'vision_wasm_internal.js': () => 'node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.js',
+    'vision_wasm_internal.wasm': () => 'node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm',
+  };
+  const RUNTIMES = [
+    { dir: OCR_DIR, files: OCR_FILES },
+    { dir: POSE_DIR, files: POSE_FILES },
+  ];
+  function runtimeAssets(): Plugin {
     return {
-      name: 'px-ocr-assets',
+      name: 'px-runtime-assets',
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
           const path = (req.url ?? '').split('?')[0] ?? '';
-          const file = path.includes(`/${OCR_DIR}/`) ? OCR_FILES[path.slice(path.lastIndexOf('/') + 1)] : undefined;
+          const file = RUNTIMES.find((r) => path.includes(`/${r.dir}/`))?.files[path.slice(path.lastIndexOf('/') + 1)];
           if (!file) return next();
-          res.setHeader('Content-Type', path.endsWith('.js') ? 'text/javascript' : 'application/octet-stream');
+          res.setHeader('Content-Type', path.endsWith('.js') ? 'text/javascript' : path.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream');
           res.end(readFileSync(file()));
         });
       },
       generateBundle() {
-        for (const [name, file] of Object.entries(OCR_FILES)) this.emitFile({ type: 'asset', fileName: `${OCR_DIR}/${name}`, source: readFileSync(file()) });
+        for (const r of RUNTIMES) for (const [name, file] of Object.entries(r.files)) this.emitFile({ type: 'asset', fileName: `${r.dir}/${name}`, source: readFileSync(file()) });
       },
     };
   }
@@ -113,6 +125,7 @@ function contentSecurityPolicy(): Plugin {
       __APP_CHANNEL__: JSON.stringify(channel),
       __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
       __OCR_PATH__: JSON.stringify(`${base}${OCR_DIR}`),
+      __POSE_PATH__: JSON.stringify(`${base}${POSE_DIR}`),
     },
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
@@ -121,7 +134,7 @@ function contentSecurityPolicy(): Plugin {
       react(),
       tailwindcss(),
       contentSecurityPolicy(),
-      ocrAssets(),
+      runtimeAssets(),
       VitePWA({
         // Updates are never activated silently: the user confirms them (no
         // interruption of an active training, see ROADMAP V10 update system).
@@ -155,13 +168,13 @@ function contentSecurityPolicy(): Plugin {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
-          // Scanner and OCR files are large: cached on first use instead of at installation.
-          globIgnores: ['ocr/**'],
+          // Scanner, OCR, pose and 3D files are large: cached on first use instead of at installation.
+          globIgnores: ['ocr/**', 'pose/**', 'bodylab/**'],
           runtimeCaching: [
             {
-              urlPattern: /\/(ocr\/[^?]+|assets\/[^/?]+\.wasm)$/,
+              urlPattern: /\/((?:ocr|pose|bodylab)\/[^?]+|assets\/[^/?]+\.wasm)$/,
               handler: 'CacheFirst',
-              options: { cacheName: `performance-x-${channel}-scan`, expiration: { maxEntries: 12 }, cacheableResponse: { statuses: [200] } },
+              options: { cacheName: `performance-x-${channel}-scan`, expiration: { maxEntries: 24 }, cacheableResponse: { statuses: [200] } },
             },
           ],
           navigateFallback: 'index.html',

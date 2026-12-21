@@ -15,6 +15,8 @@ import { PageHeader } from '@/ui/PageHeader';
 import { useToast } from '@/ui/Toast';
 import { availableEquipment, emptyFilter, filterExercises, isAvailable, progressionOf, type ExerciseFilter } from './library';
 import { ExerciseDetails, ExerciseRow, FilterBar } from './ui';
+import { motionForExercise } from '@/modules/bodylab/motion/motions';
+import { MotionViewer } from '@/modules/bodylab/ui/MotionViewer';
 
 const Loading = () => <div className="h-40 animate-pulse rounded-3xl bg-surface/60" aria-busy="true" aria-label="Lädt" />;
 const PAGE = 60;
@@ -113,6 +115,7 @@ export function ExercisePage() {
   const equipment = availableEquipment(profile?.equipment ?? []);
   const prog = progressionOf(ex, index, equipment);
   const archived = ex.custom && (ex as CustomExercise).archived;
+  const motion = motionForExercise(ex.id);
   return (
     <div>
       <PageHeader eyebrow={ex.custom ? 'Eigene Übung' : 'Übung'} title={ex.name}>
@@ -121,10 +124,16 @@ export function ExercisePage() {
       </PageHeader>
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2">
+          {motion && (
+            <section className="mb-6">
+              <h3 className="px-eyebrow mb-2">Animation</h3>
+              <MotionViewer motion={motion} exercise={ex} />
+            </section>
+          )}
           <ExerciseDetails ex={ex} />
-          {media.length === 0 ? (
+          {media.length === 0 && motion ? null : media.length === 0 ? (
             <p className="mt-5 rounded-xl border border-dashed border-line-strong px-4 py-3 text-xs text-faint">
-              Keine Fotos oder Videos hinterlegt – die Ausführung ist nur als Text beschrieben. {ex.custom ? 'Medien kannst du beim Bearbeiten hinzufügen.' : 'Animationen und Technikvideos sind für V9 geplant.'}
+              Keine Fotos oder Videos hinterlegt – die Ausführung ist nur als Text beschrieben. {ex.custom ? 'Medien kannst du beim Bearbeiten hinzufügen.' : 'Für diese Übung gibt es noch keine geprüfte 3D-Animation.'}
             </p>
           ) : (
             <section className="mt-5">

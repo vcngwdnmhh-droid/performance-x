@@ -4,7 +4,8 @@ const PORT = 4173;
 
 export default defineConfig({
   testDir: 'tests/e2e',
-  fullyParallel: false,
+  // Every test has its own browser context and database.
+  fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {

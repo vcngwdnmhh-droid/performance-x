@@ -64,7 +64,7 @@ test('exercise library: search, details, progression links', async ({ page }) =>
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Klimmzug');
   await expect(page.getByRole('heading', { name: 'Progression' })).toBeVisible();
   await expect(page.getByText('Noch nicht trainiert.')).toBeVisible();
-  await expect(page.getByText(/Keine Fotos oder Videos hinterlegt/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Animation' })).toBeVisible();
 });
 
 test('custom exercise: validation, save, appears in library', async ({ page }) => {

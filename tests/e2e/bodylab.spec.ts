@@ -105,10 +105,14 @@ test('exercise animation: play, phases, speed; missing ones are marked honestly'
   await page.getByRole('link', { name: /Pike/ }).first().click();
   await expect(page.getByText('Animation wird geladen …')).toHaveCount(0, { timeout: 20_000 });
   await page.getByRole('button', { name: 'Pause' }).click();
-  await page.getByRole('button', { name: 'Nächste Phase' }).click();
-  const first = await page.getByText(/^[12]\/2/).textContent();
-  await page.getByRole('button', { name: 'Nächste Phase' }).click();
-  await expect(page.getByText(/^[12]\/2/)).not.toHaveText(first!);
+  // Let the label settle after pausing, then every click moves exactly one phase.
+  await page.waitForTimeout(150);
+  const label = page.getByText(/^[12]\/2/);
+  const other = (await label.textContent())!.startsWith('1') ? [/^2\/2/, /^1\/2/] : [/^1\/2/, /^2\/2/];
+  for (const expected of other) {
+    await page.getByRole('button', { name: 'Nächste Phase' }).click();
+    await expect(label).toHaveText(expected);
+  }
   await page.getByRole('radio', { name: '¼×' }).click();
   await page.getByRole('button', { name: 'Abspielen' }).click();
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();

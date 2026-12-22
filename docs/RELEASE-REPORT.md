@@ -4,7 +4,7 @@
 |---|---|
 | Version | 0.9.0 (V9 – 3D Body Lab; V8 auf Wunsch übersprungen) |
 | Datum | 21.12.2026 |
-| Kanal | Development (Deployment erst nach Zustimmung) |
+| Kanal | Development – veröffentlicht unter https://vcngwdnmhh-droid.github.io/performance-x/dev/ (22.12.2026, nach Zustimmung) |
 | Status | **Automatisierte Tests bestanden. iPhone-Praxistests nicht durchgeführt. Wartet auf Abnahme.** |
 
 ## Implementierte Funktionen
@@ -49,6 +49,14 @@ B1–B12 (docs/TESTANLEITUNG-V9.md), dazu die offenen Tests aus V1–V7.
 - Animationen sind vereinfacht, der Handstand wird ohne Wand gezeigt. 229 Übungen haben noch keine Animation.
 - Nur wenige Sehnen und Bänder; große Gelenke als Markierung.
 - Modell einer erwachsenen männlichen Person, ohne Gesichtsmuskeln und Organe.
+
+## Live-Prüfung Development (22.12.2026, nach Deployment mit Zustimmung)
+Chromium (Playwright, Desktop und Mobil-Ansicht 390 px) gegen die Dev-Seite:
+- Version 0.9.0; eine nachgebaute Datenbank von 0.7.0 (Schema v6) mit Profil und Einkaufsliste bleibt beim Wechsel erhalten; Offline-Start; keine Konsolenfehler, keine fremden Verbindungen.
+- E2E-Tests von Body Lab, Ernährung, Gesundheit und Backup: im ersten Lauf 49 von 50. Der Fehlschlag (Phasenanzeige der Animation) war ein Zeitproblem des Tests: 360 Phasenschritte live ohne Abweichung; nach Korrektur des Tests bestanden.
+- Kamera (nachgestellt) und Video nutzen die abgefilmte App-Figur, nicht echte Menschen.
+
+**Nicht geprüft:** echtes iPhone (Safari/Home-Bildschirm).
 
 ---
 

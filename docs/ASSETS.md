@@ -8,6 +8,7 @@
 | Splashscreen | `index.html` | Eigenentwicklung | MIT |
 | Anatomiemodell | `public/bodylab/anatomy-*.bin` | BodyParts3D, © The Database Center for Life Science; bearbeitet mit `scripts/build-anatomy.mjs` (Teileliste dort) | CC BY 4.0 |
 | Übungsanimationen, Trainingsfigur | `src/modules/bodylab/motion/`, `ui/motionScene.ts` | Eigenentwicklung | MIT |
+| Testvideo | `tests/fixtures/squat-figure.webm` | Eigene Trainingsfigur, abgefilmt (nicht ausgeliefert) | MIT |
 | Pose-Modell | `public/pose/pose_landmarker_lite.task` | Google MediaPipe, unverändert | Apache-2.0 |
 | Schrift Barlow Condensed | via `@fontsource/barlow-condensed` | The Barlow Project Authors | OFL-1.1 |
 

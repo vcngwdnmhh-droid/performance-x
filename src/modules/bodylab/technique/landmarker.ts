@@ -14,6 +14,48 @@ export interface PoseDetector {
 
 export class PoseError extends Error {}
 
+/** Above this time per picture the GPU path is not worth it. */
+const SLOW_MS = 60;
+
+/** Time per picture after a warm-up (the first call compiles shaders). */
+function speed(task: PoseLandmarker): number {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  c.getContext('2d')?.fillRect(0, 0, 256, 256);
+  let ms = 0;
+  for (let i = 1; i <= 3; i++) {
+    const t = performance.now();
+    task.detectForVideo(c, i);
+    ms = performance.now() - t;
+  }
+  return ms;
+}
+
+/**
+ * Prefers the GPU, but devices without a real one emulate it – then the plain
+ * CPU path is several times faster. Measured, not guessed.
+ */
+async function fastest(create: (d: 'GPU' | 'CPU') => Promise<PoseLandmarker>): Promise<PoseLandmarker> {
+  let gpu: PoseLandmarker;
+  let gpuMs: number;
+  try {
+    gpu = await create('GPU');
+    gpuMs = speed(gpu);
+  } catch {
+    return create('CPU');
+  }
+  if (gpuMs <= SLOW_MS) return gpu;
+  const cpu = await create('CPU').catch(() => null);
+  if (!cpu) return gpu;
+  if (speed(cpu) < gpuMs) {
+    gpu.close();
+    return cpu;
+  }
+  cpu.close();
+  return gpu;
+}
+
 export async function createPoseDetector(): Promise<PoseDetector> {
   let task: PoseLandmarker;
   try {
@@ -28,12 +70,13 @@ export async function createPoseDetector(): Promise<PoseDetector> {
         minPosePresenceConfidence: 0.5,
         minTrackingConfidence: 0.5,
       });
-    task = await create('GPU').catch(() => create('CPU'));
+    task = await fastest(create);
   } catch {
     throw new PoseError('Die Bewegungserkennung konnte nicht geladen werden. Beim ersten Mal ist eine Internetverbindung nötig (ca. 15 MB). Auf sehr alten Geräten läuft sie nicht.');
   }
   // The detector requires strictly increasing timestamps, also across seeks and new videos.
-  let last = 0;
+  // It starts above the timestamps used for the speed check.
+  let last = 10;
   return {
     detect(source, timeMs) {
       last = Math.max(last + 1, Math.round(timeMs));

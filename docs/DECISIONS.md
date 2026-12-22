@@ -197,6 +197,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Neue Entscheidungen anhängen
 ## ADR-050 – MediaPipe Pose 0.10.21, fest angeheftet (21.12.2026)
 **Kontext:** Die aktuelle Version 1.5.0 sendet jede Minute Nutzungsdaten an `odml.pa.googleapis.com`. Das verstößt gegen „keine Tracker“.
 **Entscheidung:** Version **0.10.21** exakt angeheftet; sie enthält keine Protokolladresse. Ein Test bricht ab, sobald eine Google-Adresse in der Bibliothek auftaucht. Zusätzlich blockiert die CSP fremde Ziele. Laufzeit und Modell („lite“, 5,8 MB) kommen von der eigenen Adresse und werden erst bei Bedarf geladen. Die CSP erlaubt dafür `'wasm-unsafe-eval'` (nur WebAssembly, kein JavaScript-`eval`).
+**Geschwindigkeit:** Beim Start misst die App den Grafik- und bei Bedarf den Prozessor-Weg und nimmt den schnelleren (ohne echte Grafikkarte 20 statt 160 ms je Bild gemessen).
 **Auswertung:** eigene, reine Logik (`analyzer.ts`) mit Sichtbarkeitsschwelle: unter 0,5 wird nichts gezählt, unter 0,65 keine Technikhinweise.
 
 ## ADR-051 – Keine Aufnahmen speichern (21.12.2026)

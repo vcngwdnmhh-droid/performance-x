@@ -1,5 +1,5 @@
 import { chromium, expect, test, type Page } from '@playwright/test';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -15,63 +15,35 @@ async function onboard(page: Page) {
 const model = (page: Page) => page.getByRole('img', { name: /3D-Anatomiemodell/ });
 const loaded = (page: Page) => expect(page.getByText('3D-Modell wird geladen …')).toHaveCount(0, { timeout: 20_000 });
 
-/** Films the app's own squat animation: no pictures of real people are needed for the tests. */
-async function filmSquat(page: Page, seconds: number): Promise<{ webm: Buffer; frames: string[] }> {
-  await page.goto('./#/uebungen/bodyweight-squat');
-  await expect(page.getByText('Animation wird geladen …')).toHaveCount(0, { timeout: 20_000 });
-  await page.getByRole('button', { name: 'Pause' }).click();
-  await page.getByRole('button', { name: 'Nächste Phase' }).click();
-  await page.getByRole('button', { name: 'Nächste Phase' }).click();
-  await page.getByRole('button', { name: 'Abspielen' }).click();
-  return page
-    .evaluate(async (sec) => {
-      const src = document.querySelector('canvas')!;
-      const v = document.createElement('video');
-      v.muted = true;
-      v.srcObject = src.captureStream(30);
-      await v.play();
-      const c = document.createElement('canvas');
-      c.width = 480;
-      c.height = 480;
-      const x = c.getContext('2d', { willReadFrequently: true })!;
-      const rec = new MediaRecorder(c.captureStream(30), { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: 4_000_000 });
-      const parts: Blob[] = [];
-      rec.ondataavailable = (e) => parts.push(e.data);
-      const frames: string[] = [];
-      const t0 = performance.now();
-      let next = 0;
-      rec.start();
-      await new Promise<void>((done) => {
-        const draw = () => {
-          const t = (performance.now() - t0) / 1000;
-          x.fillStyle = '#c9ced8';
-          x.fillRect(0, 0, 480, 480);
-          const f = Math.min(480 / v.videoWidth, 480 / v.videoHeight) * 0.95;
-          x.drawImage(v, (480 - v.videoWidth * f) / 2, (480 - v.videoHeight * f) / 2, v.videoWidth * f, v.videoHeight * f);
-          // Ten pictures per second for the fake camera (luma only).
-          if (t >= next) {
-            next += 0.1;
-            const d = x.getImageData(0, 0, 480, 480).data;
-            let s = '';
-            for (let i = 0; i < d.length; i += 4) s += String.fromCharCode(16 + Math.round((d[i]! * 0.3 + d[i + 1]! * 0.59 + d[i + 2]! * 0.11) * 0.86));
-            frames.push(btoa(s));
-          }
-          if (t < sec) requestAnimationFrame(draw);
-          else done();
-        };
-        draw();
+/** The app's own figure doing squats (8 s, own asset): no pictures of real people are needed. */
+const FILM = join(import.meta.dirname, '../fixtures/squat-figure.webm');
+
+/** Decodes the film to luma pictures for Chromium's fake camera. */
+async function decode(page: Page): Promise<string[]> {
+  await page.route('**/film.webm', (r) => r.fulfill({ contentType: 'video/webm', body: readFileSync(FILM) }));
+  return page.evaluate(async () => {
+    const v = document.createElement('video');
+    v.muted = true;
+    v.src = URL.createObjectURL(await (await fetch('./film.webm')).blob());
+    await new Promise((r) => (v.onloadeddata = r));
+    const c = document.createElement('canvas');
+    c.width = 320;
+    c.height = 320;
+    const x = c.getContext('2d', { willReadFrequently: true })!;
+    const out: string[] = [];
+    for (let t = 0.2; t < 7.4; t += 0.1) {
+      await new Promise((r) => {
+        v.onseeked = r;
+        v.currentTime = t;
       });
-      const stopped = new Promise((r) => (rec.onstop = r));
-      rec.stop();
-      await stopped;
-      const url = await new Promise<string>((r) => {
-        const f = new FileReader();
-        f.onload = () => r(f.result as string);
-        f.readAsDataURL(new Blob(parts));
-      });
-      return { webm: url.slice(url.indexOf(',') + 1), frames };
-    }, seconds)
-    .then((r) => ({ webm: Buffer.from(r.webm, 'base64'), frames: r.frames }));
+      x.drawImage(v, 0, 0, 320, 320);
+      const d = x.getImageData(0, 0, 320, 320).data;
+      let s = '';
+      for (let i = 0; i < d.length; i += 4) s += String.fromCharCode(16 + Math.round((d[i]! * 0.3 + d[i + 1]! * 0.59 + d[i + 2]! * 0.11) * 0.86));
+      out.push(btoa(s));
+    }
+    return out;
+  });
 }
 
 test('anatomy: choose, isolate, layers, tap in the model, works offline afterwards', async ({ page, context }) => {
@@ -150,11 +122,10 @@ test('technique lab: video analysis counts, can be corrected and saves numbers o
   await onboard(page);
   const own = new URL(page.url()).origin;
   page.on('request', (r) => !/^(blob|data):/.test(r.url()) && new URL(r.url()).origin !== own && foreign.push(r.url()));
-  const { webm } = await filmSquat(page, 8);
   await page.goto('./#/bodylab/technik');
   await page.getByRole('radio', { name: 'Kniebeuge' }).click();
   await page.getByRole('radio', { name: 'Video' }).click();
-  await page.getByLabel('Eigenes Video auswählen').setInputFiles({ name: 'squat.webm', mimeType: 'video/webm', buffer: webm });
+  await page.getByLabel('Eigenes Video auswählen').setInputFiles(FILM);
   await page.getByRole('button', { name: 'Video auswerten' }).click();
   await expect(page.getByText('Auswertung', { exact: true })).toBeVisible({ timeout: 90_000 });
   await expect(page.getByText('Automatisch erkannt: 2')).toBeVisible();
@@ -180,7 +151,7 @@ test('technique lab: live camera counts; denied camera is explained', async ({ b
   const helper = await chromium.launch();
   const p = await (await helper.newContext({ baseURL: baseURL! })).newPage();
   await onboard(p);
-  const { frames } = await filmSquat(p, 7);
+  const frames = await decode(p);
   await p.goto('./#/bodylab/technik');
   await p.getByRole('button', { name: 'Kamera starten' }).click();
   await expect(p.getByRole('alert')).toContainText('wähle', { ignoreCase: true });
@@ -188,8 +159,8 @@ test('technique lab: live camera counts; denied camera is explained', async ({ b
 
   const dir = mkdtempSync(join(tmpdir(), 'px-'));
   const file = join(dir, 'cam.y4m');
-  const chroma = Buffer.alloc(2 * 240 * 240, 128);
-  writeFileSync(file, Buffer.concat([Buffer.from('YUV4MPEG2 W480 H480 F10:1 Ip A1:1 C420jpeg\n'), ...frames.flatMap((f) => [Buffer.from('FRAME\n'), Buffer.from(f, 'base64'), chroma])]));
+  const chroma = Buffer.alloc(2 * 160 * 160, 128);
+  writeFileSync(file, Buffer.concat([Buffer.from('YUV4MPEG2 W320 H320 F10:1 Ip A1:1 C420jpeg\n'), ...frames.flatMap((f) => [Buffer.from('FRAME\n'), Buffer.from(f, 'base64'), chroma])]));
   const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${file}`] });
   try {
     const context = await browser.newContext({ baseURL: baseURL!, permissions: ['camera'] });
@@ -212,10 +183,9 @@ test('technique lab: live camera counts; denied camera is explained', async ({ b
 test('technique lab: two videos side by side with the same phase', async ({ page }) => {
   test.setTimeout(150_000);
   await onboard(page);
-  const { webm } = await filmSquat(page, 4.6);
   await page.goto('./#/bodylab/technik/vergleich');
   await page.getByRole('radio', { name: 'Kniebeuge' }).click();
-  for (const l of ['Erstes Video', 'Zweites Video']) await page.locator('label', { hasText: l }).locator('input').setInputFiles({ name: 'a.webm', mimeType: 'video/webm', buffer: webm });
+  for (const l of ['Erstes Video', 'Zweites Video']) await page.locator('label', { hasText: l }).locator('input').setInputFiles(FILM);
   await page.getByRole('button', { name: 'Bewegungen auswerten' }).click();
   const slider = page.getByRole('slider');
   await expect(slider).toBeVisible({ timeout: 120_000 });

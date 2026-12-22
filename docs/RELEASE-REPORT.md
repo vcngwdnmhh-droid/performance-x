@@ -35,6 +35,7 @@
 - **Datenschutz:** Die aktuelle MediaPipe-Version sendet Nutzungsdaten an Google. Auf eine Version ohne diese Funktion festgelegt (ADR-050).
 - Neun Animationen hatten unmögliche Armwege oder den Kopf im Boden – durch die Geometrietests gefunden und korrigiert.
 - Beim hoch erhöhten Liegestütz lag die Brust weit vor den Händen – korrigiert.
+- Ohne echte Grafikkarte war die Pose-Erkennung achtmal langsamer als nötig (in der CI aufgefallen) – die App wählt jetzt den schnelleren Weg.
 - Videos ohne Längenangabe wurden abgelehnt – die Länge wird jetzt ermittelt.
 
 ## Performance
